@@ -1,0 +1,15 @@
+node_modules
+dist
+*.tsbuildinfo
+.env
+.env.*
+**/.env
+**/.env.*
+.npmrc
+.pypirc
+.secrets
+secrets
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
