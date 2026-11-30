@@ -73,6 +73,7 @@ appelle directement l’API sur une autre origine, adapter `CORS_ORIGINS`.
 
 ```powershell
 docker desktop start
+.\backend\.venv\Scripts\python.exe scripts/init_secrets.py
 docker compose config --quiet
 docker compose --profile ai config --quiet
 docker compose up --build -d --wait
@@ -86,14 +87,38 @@ Ne pas supprimer les volumes sans intention explicite de perdre leurs données.
 Modifier le mot de passe `.env` ne modifie pas celui d’un volume PostgreSQL déjà
 initialisé : utiliser une procédure de rotation appropriée.
 
+Créer le premier administrateur avec saisie masquée, après disponibilité des services :
+
+```powershell
+docker compose exec backend python -m app.cli bootstrap-admin
+```
+
+Le script de clé est standard Python, sans dépendance : si le venv n’existe pas,
+utiliser `$Python311` défini plus haut ou `py -3.11`. La clé privée générée dans
+`.secrets/jwt.key` n’est ni affichée ni remplacée si elle existe. `.env` est préservé.
+Voir [AUTHENTICATION.md](AUTHENTICATION.md) pour les sessions, cookies et permissions.
+
+En cas d’accès perdu à un compte existant, sans recréer le bootstrap ni la base :
+
+```powershell
+docker compose exec backend python -m app.cli reset-password --username admin@stockpilot.local
+```
+
+Deux saisies masquées dans un terminal interactif, sans `-T`, ni mot de passe
+dans la commande. Le compte garde son rôle et son activation, ses sessions sont
+révoquées et les limites de tentatives restent actives. Voir le
+[diagnostic de connexion](AUTH_LOGIN_FIX.md) pour la procédure et les vérifications.
+
 ## Mode natif avec PostgreSQL Docker
 
 ```powershell
 docker compose up -d postgres --wait
 .\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.lock
+.\backend\.venv\Scripts\python.exe scripts/init_secrets.py
 Set-Location backend
 .\.venv\Scripts\python.exe -m alembic upgrade head
 .\.venv\Scripts\python.exe -m alembic current
+.\.venv\Scripts\python.exe -m app.cli bootstrap-admin
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
@@ -124,22 +149,32 @@ de registre n’est nécessaire.
 
 ## Tests
 
-Depuis `backend/` :
+Tests complets depuis la racine, exclusivement dans une base dédiée :
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m pip check
+.\backend\.venv\Scripts\python.exe scripts/prepare_test_database.py
+.\backend\.venv\Scripts\python.exe scripts/run_backend_tests.py
+.\backend\.venv\Scripts\python.exe -m pip check
+# Depuis backend, vérification SQL sans application de migration :
+Set-Location backend
 .\.venv\Scripts\python.exe -m alembic upgrade head --sql
-# Avec une vraie base démarrée et les migrations appliquées
-$env:RUN_DB_INTEGRATION = '1'
-.\.venv\Scripts\python.exe -m pytest -q
-Remove-Item Env:RUN_DB_INTEGRATION
 ```
 
-Les tests standards simulent la réussite et l’échec de la vérification SQL ;
-le test d’intégration activé vérifie une vraie base PostgreSQL et sa baseline.
-Un test ignoré n’est pas un test passé. Les tests frontend vérifient API disponible
-avec base indisponible, panne réseau, navigation future et validation du contrat.
+`prepare_test_database.py` crée seulement `stockpilot_test` si elle manque, sans
+modifier les tables de développement. Le compte PostgreSQL local doit pouvoir
+créer une base ; sinon préparer cette base avec un compte autorisé et fournir
+`TEST_DATABASE_URL` par environnement privé. Le runner impose un nom `*_test`,
+applique les migrations dans cette base et utilise une clé JWT de test aléatoire.
+Chaque test de données est isolé par transaction externe et savepoints, annulés
+à la fin. Le jeu de 4 000 références est lui aussi annulé. Aucun reset ni
+effacement de volume de développement. Un Pytest direct sans base dédiée ignore
+les tests d’intégration ; cela ne constitue pas une validation complète.
+
+La régression Phase 0 reste couverte : health, readiness positive/négative,
+erreurs sanitisées, CORS et OpenAPI. Les assertions de version suivent la release
+0.2.0 et le head Alembic courant. Les nouveaux tests couvrent authentification,
+permissions, révocation, CSRF, catalogue, conversions, images, décodage Code 128,
+bootstrap et idempotence des données fictives. Voir le rapport pour les résultats.
 
 Depuis `frontend/` :
 
@@ -180,6 +215,47 @@ CPU et temps supplémentaire ; il n’a pas été exécuté dans la validation P
 Le dépôt communautaire est archivé ; réévaluer ce choix avant exploitation.
 
 ## Migrations et conventions
+
+La Phase 1A ajoute `5c644a5165ac` après `0001_baseline`, sans modifier cette baseline.
+Elle crée `pg_trgm`, les tables et les contraintes de catalogue/authentification.
+Le rôle de migration doit pouvoir installer cette extension ou elle doit être
+préparée par l’administrateur PostgreSQL. Ne pas utiliser `downgrade` sur des
+données à conserver : le rollback de schéma supprime les tables Phase 1A.
+
+## Données fictives et revue manuelle
+
+```powershell
+docker compose exec backend python -m app.cli seed-demo --confirm-fictitious
+```
+
+Commande facultative, réservée à `development`/`test`, 30 produits fictifs,
+idempotente par SKU. Aucun utilisateur, stock, prix ni historique de vente créé.
+
+1. Créer le premier administrateur avec la commande masquée, puis se connecter
+   sur http://localhost:5173 ; vérifier Profil et Déconnexion.
+2. Dans Utilisateurs, créer un gestionnaire et un commercial. Vérifier que le
+   commercial ne dispose pas de boutons d’écriture et reçoit 403 sur les API
+   d’administration ; désactiver son compte et vérifier que son token est refusé.
+3. Créer catégorie et marque ; vérifier le refus d’un doublon de nom normalisé.
+4. Créer un produit avec SKU unique, boîte de référence facteur 1 et carton
+   facteur 20 explicitement saisi. Vérifier 3 cartons = 60 boîtes et
+   2 cartons + 5 boîtes = 45 boîtes dans la fiche.
+5. Ajouter un code fabricant en conservant les zéros initiaux, ou laisser vide
+   pour obtenir un code SP-. Rechercher par douchette/Entrée et par recherche exacte.
+6. Ouvrir l’aperçu d’étiquettes individuel puis groupé ; imprimer à 100 %,
+   choisir A4, thermique 80 × 45 ou 100 × 50 mm et désactiver les en-têtes/pieds
+   de page du navigateur. Vérifier les marges, le papier dans le pilote et tester
+   une vraie douchette sur l’impression finale. Un code trop large doit être
+   refusé sur un support thermique trop étroit, puis rester imprimable en A4.
+7. Ajouter puis remplacer une image PNG/JPEG/WebP. Vérifier le refus d’un faux
+   fichier image et d’un fichier >5 Mo, puis archiver le produit.
+8. Tester mobile et tablette : menu, recherche, formulaire et tableau défilable.
+
+La revue automatisée utilise exclusivement des comptes et documents fictifs.
+Les résultats effectivement observés, distincts des procédures proposées, sont
+dans [PHASE_1A_REPORT.md](PHASE_1A_REPORT.md).
+
+## Conventions de développement
 
 Importer les futurs modèles dans `alembic/env.py`, puis :
 

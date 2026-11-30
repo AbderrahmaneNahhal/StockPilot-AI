@@ -3,9 +3,9 @@
 ## Architecture effectivement implémentée
 
 Un seul backend FastAPI et une seule base PostgreSQL : monolithe modulaire.
-Le frontend est une SPA React/TypeScript. Aucun microservice métier, moteur
-d’agents ou modèle IA n’est installé. Les dossiers `modules/` et `ai/` documentent
-les frontières futures sans multiplier des abstractions inutilisées.
+Le frontend est une SPA React/TypeScript. Les modules `auth` et `catalog` contiennent
+routes, services, permissions, modèles, schémas et accès aux données. Aucun
+microservice, moteur d’agents ou modèle IA n’est installé. La Phase 0 est conservée.
 
 ```mermaid
 flowchart TB
@@ -31,9 +31,11 @@ flowchart TB
 | Modules futurs | `backend/app/modules`, `ai` | Contrats d’extension documentés |
 
 Les petits sous-dossiers Python sont des namespaces ; `app` dispose d’un
-`__init__.py`. Il n’existe pas encore de modèles métier ni de tables de stock.
-La seule table initiale est `alembic_version`, créée lors de l’application de
-la baseline. Aucune création automatique de schéma au démarrage par SQLAlchemy.
+`__init__.py`. Les tables Phase 1A sont `users`, `auth_sessions`, `login_buckets`,
+`audit_events`, `categories`, `brands`, `products`, `product_packagings` et
+`barcodes`, en plus de `alembic_version`. Aucune table de stock ni création
+automatique de schéma par SQLAlchemy. Migration additive `5c644a5165ac`, baseline
+inchangée. Voir [le diagramme entité-relation](CATALOG.md).
 
 ## Santé et disponibilité
 
@@ -110,16 +112,19 @@ un job de migration unique. Nginx sert le build et relaie les API/Swagger.
 
 ## Sécurité actuelle et cible
 
-CORS local sans wildcard ni cookies, uniquement GET pour les endpoints actuels.
-Étendre explicitement les méthodes lors de l’authentification. Les logs incluent
+CORS local sans wildcard, origines explicites, cookies autorisés pour le
+renouvellement de session, méthodes REST et header CSRF explicitement autorisés.
+Les logs incluent
 méthode, chemin sans query string, statut, durée et identifiant de requête ; pas
 de corps, headers d’authentification ou paramètres SQL. Les erreurs inattendues
 renvoient un message générique et un identifiant. Ce journal technique ne remplace
 pas le futur journal d’audit métier.
 
-JWT/RBAC est **prévu, non implémenté**. Avant l’exposition des modules : matrice
-de permissions validée, contrôle des identités et du client propriétaire côté
-backend, tests de non accès croisé, secrets réels, TLS et sauvegarde/restauration.
+JWT/RBAC est **implémenté en Phase 1A** : contrôle de l’utilisateur actif et de la
+session en base à chaque requête, permissions côté serveur et limitation du client
+à son propre profil. [Stratégie et matrice](AUTHENTICATION.md). Le futur espace B2B
+exigera aussi des tests de non accès croisé aux commandes/prix/créances. TLS et
+sauvegarde/restauration restent nécessaires avant tout déploiement terrain.
 Les mots de passe d’exemple servent exclusivement au développement local.
 Un mot de passe inclus dans une URL doit être encodé ; la composition automatique
 Compose suppose des identifiants de développement sans caractères réservés.
@@ -157,3 +162,20 @@ Versions et compatibilités consultées le 30 novembre 2026 :
 [SQLAlchemy, versions maintenues](https://www.sqlalchemy.org/download.html),
 [dialecte PostgreSQL/Psycopg](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html).
 Les versions réellement résolues sont celles des fichiers de verrouillage.
+
+## Extensions effectivement livrées en Phase 1A
+
+- JWT HS256 avec clé aléatoire privée, Argon2id, sessions/limitation de connexion
+  PostgreSQL, refresh rotatif HttpOnly et contrôle CSRF. Aucun Redis nécessaire.
+- Transactions métier dans les services ; collisions SQL renvoyées en 409, pas
+  de détails de base retournés au client. Erreurs 422 sans copie des entrées secrètes.
+- Conditionnements versionnés et audit avant/après. Index partiel unique et
+  triggers différés PostgreSQL imposant exactement une référence par produit.
+- Index GIN `pg_trgm` pour les noms, index uniques SKU/code et clés étrangères.
+  Recherche, tri et pagination au serveur, taille de page bornée à 100.
+- Images privées validées par Pillow, transcodées sans métadonnées, fichiers
+  nommés par UUID ; aucune publication statique des fichiers. Volume `product_images`.
+- Corps HTTP borné à 6 Mo avant parsing, image bornée à 5 Mo. Nginx dispose de la
+  même limite globale et d’une résolution DNS permettant de recréer le backend.
+- Clé JWT montée via secret Compose ; aucun secret embarqué dans une image.
+  Les tests d’intégration utilisent une base dédiée `*_test` et des rollbacks.

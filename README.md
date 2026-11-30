@@ -8,20 +8,22 @@ Projet académique de cinquième année d’ingénierie Big Data et IA et de Mas
 L’objectif est une application exploitable sur le terrain ; la réutilisation dans
 le projet d’innovation reste soumise aux règles académiques applicables.
 
-## État actuel : Phase 0
+## État actuel : Phase 1A — Authentification et catalogue
 
-**Implémenté :** API FastAPI versionnée, configuration, SQLAlchemy/PostgreSQL,
-Alembic et baseline sans tables métier, logs avec identifiant de requête, erreurs
-sanitisées, CORS local explicite, dashboard français responsive, états de santé
-réels, navigation des modules futurs, tests et configuration Docker Compose.
+**Implémenté :** socle Phase 0 conservé, authentification JWT/Argon2id avec sessions
+révocables, RBAC serveur, utilisateurs, profil, catégories, marques, catalogue
+paginé, conditionnements et conversions, codes fabricants/internes Code 128,
+étiquettes individuelles/groupées et images privées sur volume persistant.
+Les opérations sensibles sont journalisées sans mots de passe ni tokens.
 
-**Prévu, non implémenté :** authentification JWT/RBAC, catalogue, stocks,
+**Prévu, non implémenté :** stocks, clients/fournisseurs métier,
 transactions commerciales, IA, espace B2B et application mobile. Le dashboard
 n’affiche aucune statistique commerciale fictive. Aucun modèle IA ni compte
 payant n’est requis. Cette version sert au développement local.
 
 Les résultats d’exécution et limites de validation figurent dans
-[le rapport Phase 0](docs/PHASE_0_REPORT.md).
+[le rapport Phase 1A](docs/PHASE_1A_REPORT.md). Le
+[rapport Phase 0](docs/PHASE_0_REPORT.md) conserve l’historique de l’initialisation.
 
 ## Architecture et stack
 
@@ -61,6 +63,9 @@ Depuis la racine du dépôt, dans PowerShell :
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+# Sur ce poste ; autre installation : py -3.11 scripts/init_secrets.py
+$Python311 = "$env:LOCALAPPDATA\Python\pythoncore-3.11-64\python.exe"
+& $Python311 scripts/init_secrets.py
 docker compose config --quiet
 docker compose up --build -d --wait
 docker compose ps
@@ -84,6 +89,22 @@ Les ports sont configurables dans `.env`. Compose attend PostgreSQL, applique
 Alembic, démarre l’API et attend sa readiness avant le frontend. Le frontend
 Docker est compilé et servi par Nginx, avec proxy vers le backend.
 
+Créer ensuite le **premier administrateur**, avec saisie masquée du mot de passe :
+
+```powershell
+docker compose exec backend python -m app.cli bootstrap-admin
+```
+
+Aucun administrateur n’est créé automatiquement. La clé `.secrets/jwt.key` est
+aléatoire et ignorée par Git ; `init_secrets.py` préserve une clé déjà présente et
+ne modifie pas `.env`. Connexion dans l’interface après création du compte.
+
+Pour une démonstration explicitement fictive (facultative, 30 produits idempotents) :
+
+```powershell
+docker compose exec backend python -m app.cli seed-demo --confirm-fictitious
+```
+
 ```powershell
 # Services IA préparés, non utilisés par l’application actuelle
 docker compose --profile ai up --build -d
@@ -101,9 +122,9 @@ modification système n’est nécessaire avec les outils déjà installés.
 # Backend, depuis la racine
 py -3.11 -m venv backend/.venv
 .\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.lock
-Set-Location backend
-.\.venv\Scripts\python.exe -m pytest -q
-Set-Location ../frontend
+.\backend\.venv\Scripts\python.exe scripts/prepare_test_database.py
+.\backend\.venv\Scripts\python.exe scripts/run_backend_tests.py
+Set-Location frontend
 npm.cmd ci
 npm.cmd test
 npm.cmd run build
@@ -120,6 +141,10 @@ Sur cette machine, utiliser le chemin Python 3.11 indiqué dans
 - [Roadmap](docs/ROADMAP.md) : phases 0 à 10 et dépendances.
 - [Développement](docs/DEVELOPMENT.md) : Windows, Docker, tests et conventions.
 - [Rapport Phase 0](docs/PHASE_0_REPORT.md) : résultats réellement exécutés.
+- [Authentification](docs/AUTHENTICATION.md) : sessions, CSRF et permissions.
+- [Récupération de connexion](docs/AUTH_LOGIN_FIX.md) : diagnostic et réinitialisation locale à saisie masquée.
+- [Catalogue](docs/CATALOG.md) : modèle relationnel, conditionnements, codes et images.
+- [Rapport Phase 1A](docs/PHASE_1A_REPORT.md) : livraison et vérifications actuelles.
 
 ## Confidentialité
 
@@ -129,5 +154,7 @@ Ils sont fictifs et publics, comme les valeurs de secours de Compose et du backe
 ils ne doivent pas être réutilisés pour un service exposé ou en production.
 Les véritables secrets doivent être définis uniquement dans `.env` ou l’environnement.
 Aucune donnée commerciale réelle, clé API ou identité client n’est incluse.
-L’autorisation backend et l’isolation des données clients seront des prérequis
-avant toute ouverture des futurs modules métier.
+Les routes internes exigent une session active et les permissions serveur ;
+`CUSTOMER` est limité à son profil jusqu’au futur espace B2B. Aucun historique
+commercial, stock ou prix n’est inventé. Ne jamais versionner `.env`, `.secrets/`
+ou les images réelles de `backend/storage/`.

@@ -7,11 +7,20 @@ import {
   Menu,
   PanelLeftClose,
   X,
+  LogOut,
+  UserCircle,
 } from "lucide-react";
-import { navigation } from "../features/navigation";
+import {
+  navigation,
+  implementedNavigation,
+  visibleNavigation,
+} from "../features/navigation";
 import type { NavigationItem } from "../features/navigation";
 import type { ServiceState } from "../types/system";
 import { StatusBadge } from "../components/StatusBadge";
+import { useSession } from "../features/auth/SessionContext";
+import { logout } from "../services/client";
+import { roleLabels } from "../types/catalog";
 
 export function AppLayout({
   current,
@@ -25,6 +34,10 @@ export function AppLayout({
   children: ReactNode;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user } = useSession();
+  const [logoutError, setLogoutError] = useState("");
+  const [loggingOut, setLoggingOut] = useState(false);
+  const navItems = user ? visibleNavigation(user.role) : [];
   return (
     <div className="app-shell">
       <a href="#main" className="skip-link">
@@ -75,9 +88,9 @@ export function AppLayout({
           <ChevronDown size={15} aria-hidden="true" />
         </div>
         <nav>
-          {navigation.map((item, index) => (
+          {navItems.map((item, index) => (
             <div key={item.id}>
-              {(index === 0 || navigation[index - 1].group !== item.group) && (
+              {(index === 0 || navItems[index - 1].group !== item.group) && (
                 <p className="nav-group">{item.group}</p>
               )}
               <a
@@ -91,7 +104,7 @@ export function AppLayout({
               >
                 <item.icon size={18} strokeWidth={1.7} />
                 <span>{item.label}</span>
-                {item.phase > 0 && (
+                {!implementedNavigation.has(item.id) && (
                   <span className="nav-soon" aria-label="À venir">
                     À venir
                   </span>
@@ -108,13 +121,13 @@ export function AppLayout({
             <br />
             L’intelligence artificielle demain.
           </p>
-          <span>PHASE 0 · INITIALISATION</span>
+          <span>PHASE 1A · CATALOGUE</span>
         </div>
         <div className="sidebar-footer">
           <span className="workspace-avatar">SP</span>
           <div>
-            <strong>Environnement local</strong>
-            <span>Version 0.1.0 · Développement</span>
+            <strong>{user?.display_name || "Environnement local"}</strong>
+            <span>{user ? roleLabels[user.role] : "Version 0.2.0"}</span>
           </div>
           <PanelLeftClose size={17} aria-hidden="true" />
         </div>
@@ -150,6 +163,36 @@ export function AppLayout({
               }
             />
           </div>
+          <details className="profile-menu">
+            <summary aria-label="Menu du profil">
+              <UserCircle size={25} />
+            </summary>
+            <div>
+              <strong>{user?.display_name}</strong>
+              <small>{user && roleLabels[user.role]}</small>
+              <button
+                onClick={() =>
+                  onNavigate(navigation.find((item) => item.id === "profile")!)
+                }
+              >
+                Mon profil
+              </button>
+              <button
+                disabled={loggingOut}
+                onClick={() => {
+                  setLoggingOut(true);
+                  setLogoutError("");
+                  void logout()
+                    .catch((err) => setLogoutError(err.message))
+                    .finally(() => setLoggingOut(false));
+                }}
+              >
+                <LogOut size={15} />
+                {loggingOut ? "Déconnexion…" : "Se déconnecter"}
+              </button>
+              {logoutError && <p role="alert">{logoutError}</p>}
+            </div>
+          </details>
         </header>
         <main id="main" tabIndex={-1}>
           {children}
@@ -158,7 +201,7 @@ export function AppLayout({
           <span>© {new Date().getFullYear()} StockPilot AI</span>
           <span>
             Pensé pour les grossistes de Derb Omar.
-            <span className="footer-dot">·</span>Phase 0
+            <span className="footer-dot">·</span>Phase 1A
           </span>
         </footer>
       </div>

@@ -22,16 +22,16 @@ import { apiBaseUrl } from "../services/api";
 
 const milestones = [
   {
-    phase: "Phase 0",
+    phase: "Phase 0 · Validée",
     title: "Les fondations",
     detail: "Architecture, infrastructure et interface",
-    current: true,
+    current: false,
   },
   {
-    phase: "Phase 1",
+    phase: "Phase 1A",
     title: "Le socle métier",
-    detail: "Catalogue, utilisateurs et stocks",
-    current: false,
+    detail: "Authentification, catalogue et codes-barres",
+    current: true,
   },
   {
     phase: "Phases 2–4",
@@ -73,7 +73,7 @@ export function Dashboard({
           </p>
         </div>
         <span className="phase-pill">
-          <Layers3 size={15} /> Phase 0 · Socle technique
+          <Layers3 size={15} /> Phase 1A · Catalogue
         </span>
       </div>
       <section className="welcome-banner" aria-labelledby="welcome-title">
@@ -175,7 +175,7 @@ export function Dashboard({
             <h3>Un socle en construction</h3>
             <p>Les modules métier et l’IA seront ajoutés progressivement.</p>
             <div className="service-card-bottom">
-              <span>Version 0.1.0</span>
+              <span>Version 0.2.0</span>
               <Layers3 size={16} />
             </div>
           </article>
@@ -190,10 +190,10 @@ export function Dashboard({
         <section className="modules-section" aria-labelledby="modules-title">
           <div className="section-heading">
             <div>
-              <h2 id="modules-title">Votre activité, bientôt réunie</h2>
+              <h2 id="modules-title">Votre espace de travail</h2>
               <p>Des outils conçus pour votre quotidien.</p>
             </div>
-            <span className="neutral-badge">À venir</span>
+            <span className="neutral-badge">Développement progressif</span>
           </div>
           <div className="module-grid">
             {[
@@ -239,8 +239,9 @@ export function Dashboard({
                 <strong>{module.title}</strong>
                 <span className="module-description">{module.text}</span>
                 <span className="module-phase">
-                  PHASE{" "}
-                  {navigation.find((item) => item.id === module.id)!.phase}
+                  {module.id === "products"
+                    ? "DISPONIBLE"
+                    : `À VENIR · PHASE ${navigation.find((item) => item.id === module.id)!.phase}`}
                   <CircleDashed size={14} />
                 </span>
               </button>
@@ -260,7 +261,7 @@ export function Dashboard({
             <Layers3 size={21} />
           </div>
           <div className="milestones">
-            {milestones.map((item, index) => (
+            {milestones.map((item) => (
               <div
                 className={`milestone ${item.current ? "current" : ""}`}
                 key={item.phase}
@@ -271,7 +272,7 @@ export function Dashboard({
                 <div>
                   <span className="milestone-phase">
                     {item.phase}
-                    {index === 0 && <b>EN COURS</b>}
+                    {item.current && <b>EN COURS</b>}
                   </span>
                   <h3>{item.title}</h3>
                   <p>{item.detail}</p>
@@ -294,10 +295,10 @@ export function Dashboard({
           <FileCode2 size={21} />
         </span>
         <div>
-          <strong>Un espace prêt à accueillir vos données</strong>
+          <strong>Un catalogue prêt à accueillir vos références</strong>
           <p>
-            Aucune donnée commerciale n’est encore intégrée. Les indicateurs
-            d’activité apparaîtront avec les premiers modules métier.
+            Le catalogue est disponible. Les stocks, ventes et indicateurs
+            commerciaux seront ajoutés dans les phases suivantes.
           </p>
         </div>
       </section>

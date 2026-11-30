@@ -1,7 +1,9 @@
 # Règles de gestion — cible à implémenter
 
 Les règles ci-dessous viennent du brief ou sont des propositions techniques
-explicitement marquées. **Aucune transaction métier n’est implémentée en Phase 0.**
+explicitement marquées. La Phase 1A implémente authentification et catalogue,
+conditionnements, conversions, codes et images. Les règles de stock, vente,
+réservation, tournée et retours restent une cible, sans transaction commerciale livrée.
 
 ## Produits et conditionnements
 
@@ -11,10 +13,14 @@ ne peuvent partager un même code interne. Le format et l’unicité des codes
 fabricants par variante restent à confirmer.
 
 Boîte et carton sont des conditionnements ; les facteurs sont configurables par
-produit et strictement positifs. Proposition : unité de base explicite par SKU,
+produit et strictement positifs. Décision Phase 1A : référence boîte proposée
+par défaut, exceptions configurables par produit, exactement une référence active
+de facteur 1 et conversions directes vers cette référence. Pas de vente à la pièce.
+La suite du modèle stock demeure à préciser : unité de base explicite par SKU,
 quantités converties avant mouvement, conservation du conditionnement vendu et
 du facteur utilisé dans l’historique. Une modification de facteur ne doit pas
-réinterpréter une ancienne vente. Les fractions autorisées restent à valider.
+réinterpréter une ancienne vente. Les quantités de conditionnements sont des entiers
+positifs en Phase 1A ; les fractions de facteurs représentent des exceptions à confirmer.
 
 Exemple **fictif uniquement** : 1 carton = 10 boîtes, 1 boîte = 12 unités ;
 2 cartons = 240 unités. Ces facteurs ne décrivent aucun produit réel du grossiste.
@@ -89,7 +95,9 @@ pas un retour commercial client et ne crée pas automatiquement un remboursement
 Un client n’accède jamais aux prix négociés, commandes ni créances d’un autre.
 L’identité client vient de l’authentification serveur, pas d’un identifiant libre
 fourni au frontend. Administrateur, gestionnaire de stock, commercial et client
-sont des rôles proposés à valider, pas une matrice de permissions approuvée.
+sont les rôles implémentés selon la [matrice Phase 1A](AUTHENTICATION.md).
+Les délégations terrain restent à confirmer ; le client n’accède qu’à son profil
+tant que l’espace B2B n’est pas livré.
 
 Toute donnée structurée citée par l’IA vient d’un service fiable. Aucun agent
 n’écrit directement en base. Propositions de devis, commandes et extractions

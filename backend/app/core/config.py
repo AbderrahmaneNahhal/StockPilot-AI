@@ -22,6 +22,27 @@ class Settings(BaseSettings):
     cors_origins: list[str] = Field(
         default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"]
     )
+    jwt_secret: SecretStr | None = None
+    jwt_secret_file: Path = PROJECT_ROOT / ".secrets" / "jwt.key"
+    access_token_minutes: int = Field(default=10, ge=1, le=60)
+    refresh_session_hours: int = Field(default=12, ge=1, le=168)
+    media_root: Path = PROJECT_ROOT / "backend" / "storage" / "products"
+
+    def signing_key(self) -> str:
+        if self.jwt_secret is not None:
+            key = self.jwt_secret.get_secret_value()
+        else:
+            try:
+                key = self.jwt_secret_file.read_text(encoding="ascii").strip()
+            except OSError:
+                raise RuntimeError("Clé JWT absente. Exécuter scripts/init_secrets.py.") from None
+        if len(key) < 48:
+            raise RuntimeError("La clé JWT doit contenir au moins 48 caractères aléatoires.")
+        return key
+
+    @property
+    def secure_cookies(self) -> bool:
+        return self.app_env == "production"
 
     @field_validator("database_url")
     @classmethod

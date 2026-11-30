@@ -1,0 +1,15 @@
+[
+  { "input": "STY-BIC-001", "valid": true, "canonical": "STY-BIC-001" },
+  { "input": "STY_BIC_001", "valid": true, "canonical": "STY_BIC_001" },
+  { "input": "STYBIC001", "valid": true, "canonical": "STYBIC001" },
+  { "input": "sty-bic_001", "valid": true, "canonical": "STY-BIC_001" },
+  { "input": "A1", "valid": true, "canonical": "A1" },
+  { "input": " sty-bic-001 ", "valid": true, "canonical": "STY-BIC-001" },
+  { "input": "-STY", "valid": false },
+  { "input": "_STY", "valid": false },
+  { "input": "STY BIC", "valid": false },
+  { "input": "STY/BIC", "valid": false },
+  { "input": "STY.BIC", "valid": false },
+  { "input": "STY–BIC", "valid": false },
+  { "input": "A", "valid": false }
+]

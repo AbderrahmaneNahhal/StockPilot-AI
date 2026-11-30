@@ -12,6 +12,9 @@ import {
   Sparkles,
   Files,
   Settings,
+  Tags,
+  Bookmark,
+  UserCircle,
 } from "lucide-react";
 
 export const navigation = [
@@ -124,9 +127,55 @@ export const navigation = [
     icon: Settings,
     group: "CONFIGURATION",
     phase: 1,
-    description:
-      "Utilisateurs, rôles et configuration métier. Authentification à implémenter.",
+    description: "Configuration métier avancée prévue ultérieurement.",
+  },
+  {
+    id: "categories",
+    label: "Catégories",
+    icon: Tags,
+    group: "CATALOGUE",
+    phase: 1,
+    description: "Classement des produits.",
+  },
+  {
+    id: "brands",
+    label: "Marques",
+    icon: Bookmark,
+    group: "CATALOGUE",
+    phase: 1,
+    description: "Référentiel des marques.",
+  },
+  {
+    id: "users",
+    label: "Utilisateurs",
+    icon: Users,
+    group: "ADMINISTRATION",
+    phase: 1,
+    description: "Comptes et permissions.",
+  },
+  {
+    id: "profile",
+    label: "Mon profil",
+    icon: UserCircle,
+    group: "MON COMPTE",
+    phase: 1,
+    description: "Informations et sécurité du compte.",
   },
 ];
 
 export type NavigationItem = (typeof navigation)[number];
+export const implementedNavigation = new Set([
+  "dashboard",
+  "products",
+  "categories",
+  "brands",
+  "users",
+  "profile",
+]);
+export function visibleNavigation(role: import("../types/catalog").Role) {
+  return navigation.filter((item) =>
+    role === "CUSTOMER"
+      ? item.id === "profile"
+      : item.id !== "users" || role === "ADMIN",
+  );
+}

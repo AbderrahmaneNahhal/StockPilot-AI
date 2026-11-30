@@ -18,10 +18,11 @@ def client():
 def test_health_is_independent_of_database(client, monkeypatch):
     def fail():
         raise AssertionError("La liveness ne doit pas interroger PostgreSQL")
+
     monkeypatch.setattr(health_module, "check_database", fail)
     response = client.get("/api/v1/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "service": "stockpilot-api", "version": "0.1.0"}
+    assert response.json() == {"status": "ok", "service": "stockpilot-api", "version": "0.2.0"}
     assert response.headers["x-request-id"]
 
 
@@ -35,6 +36,7 @@ def test_ready_when_database_responds(client, monkeypatch):
 def test_ready_returns_503_without_leaking_secrets(client, monkeypatch):
     def fail():
         raise OperationalError("SELECT 1", {}, Exception("password=private-secret"))
+
     monkeypatch.setattr(health_module, "check_database", fail)
     response = client.get("/api/v1/ready")
     assert response.status_code == 503
@@ -58,9 +60,11 @@ def test_openapi_documents_readiness_failure(client):
 
 def test_unexpected_errors_are_sanitized(caplog):
     application = create_app()
+
     @application.get("/test-error")
     def fail():
         raise RuntimeError("private-secret")
+
     with TestClient(application, raise_server_exceptions=False) as client:
         response = client.get("/test-error")
     assert response.status_code == 500

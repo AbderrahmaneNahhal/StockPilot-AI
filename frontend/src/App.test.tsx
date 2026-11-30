@@ -1,6 +1,20 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import App from "./App";
+import { Workspace as App } from "./App";
+vi.mock("./features/auth/SessionContext", () => ({
+  useSession: () => ({
+    user: {
+      id: "admin-test",
+      username: "admin",
+      display_name: "Administrateur fictif",
+      role: "ADMIN",
+    },
+    loading: false,
+    error: "",
+    retry: vi.fn(),
+  }),
+  SessionProvider: ({ children }: { children: unknown }) => children,
+}));
 
 describe("État réel des services", () => {
   it("distingue une API disponible et une base indisponible", async () => {
@@ -35,7 +49,7 @@ describe("État réel des services", () => {
       vi.fn().mockRejectedValue(new TypeError("Network error")),
     );
     render(<App />);
-    fireEvent.click(screen.getByRole("link", { name: /Produits/ }));
+    fireEvent.click(screen.getByRole("link", { name: /Stocks/ }));
     expect(
       await screen.findByText(/Ce module n’est pas encore implémenté/),
     ).toBeInTheDocument();

@@ -15,7 +15,7 @@ logger = logging.getLogger("stockpilot.health")
 class HealthResponse(BaseModel):
     status: Literal["ok"] = "ok"
     service: str = "stockpilot-api"
-    version: str = "0.1.0"
+    version: str = "0.2.0"
 
 
 class ReadyResponse(BaseModel):
@@ -29,7 +29,8 @@ def health() -> HealthResponse:
 
 
 @router.get(
-    "/ready", response_model=ReadyResponse,
+    "/ready",
+    response_model=ReadyResponse,
     responses={503: {"model": ReadyResponse, "description": "PostgreSQL indisponible"}},
     summary="Vérifier la disponibilité de PostgreSQL",
 )

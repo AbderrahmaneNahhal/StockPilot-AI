@@ -39,3 +39,4 @@ id_ed25519
 *.backup
 *.sqlite
 *.sqlite3
+backend/storage/

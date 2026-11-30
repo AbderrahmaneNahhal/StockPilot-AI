@@ -14,12 +14,10 @@ describe("Contrat de santé", () => {
   it("confirme PostgreSQL uniquement lorsque ready et database sont positifs", async () => {
     vi.stubGlobal(
       "fetch",
-      vi
-        .fn()
-        .mockResolvedValue({
-          ok: true,
-          json: async () => ({ status: "ready", database: "up" }),
-        }),
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ status: "ready", database: "up" }),
+      }),
     );
     expect(await checkService("ready", new AbortController().signal)).toBe(
       "up",

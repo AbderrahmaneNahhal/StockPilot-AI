@@ -5,6 +5,14 @@ import { ComingSoon } from "./pages/ComingSoon";
 import { navigation } from "./features/navigation";
 import type { NavigationItem } from "./features/navigation";
 import { useSystemStatus } from "./hooks/useSystemStatus";
+import { Products } from "./pages/Products";
+import { Taxonomies } from "./pages/Taxonomies";
+import { Users } from "./pages/Users";
+import { Profile } from "./pages/Profile";
+import { Login } from "./pages/Login";
+import { Loading } from "./components/feedback";
+import { visibleNavigation } from "./features/navigation";
+import { SessionProvider, useSession } from "./features/auth/SessionContext";
 
 function getCurrentPage() {
   return (
@@ -13,7 +21,8 @@ function getCurrentPage() {
   );
 }
 
-export default function App() {
+export function Workspace() {
+  const { user, loading, error, retry } = useSession();
   const [current, setCurrent] = useState(getCurrentPage);
   const { status, refreshing, refresh } = useSystemStatus();
   useEffect(() => {
@@ -22,24 +31,73 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
   useEffect(() => {
-    document.title = `StockPilot AI · ${current.label}`;
-  }, [current]);
+    document.title = `StockPilot AI · ${user ? current.label : "Connexion"}`;
+  }, [current, user]);
   const navigate = (item: NavigationItem) => {
     window.location.hash = item.id;
     setCurrent(item);
   };
+  if (loading) return <Loading />;
+  if (error)
+    return (
+      <div className="session-error">
+        <h1>Connexion à vérifier</h1>
+        <p role="alert">{error}</p>
+        <button className="primary-button" onClick={retry}>
+          Réessayer
+        </button>
+      </div>
+    );
+  if (!user) return <Login />;
+  const allowed = visibleNavigation(user.role).some(
+    (item) => item.id === current.id,
+  );
+  let content;
+  if (user.role === "CUSTOMER" && current.id === "dashboard")
+    content = <Profile />;
+  else if (!allowed)
+    content = (
+      <div className="empty-state">
+        <h1>Accès non autorisé</h1>
+        <p>Votre rôle ne permet pas de consulter cette page.</p>
+        <button
+          className="primary-button"
+          onClick={() =>
+            navigate(navigation.find((item) => item.id === "profile")!)
+          }
+        >
+          Ouvrir mon profil
+        </button>
+      </div>
+    );
+  else if (current.id === "dashboard")
+    content = (
+      <Dashboard
+        status={status}
+        refreshing={refreshing}
+        onRefresh={() => void refresh()}
+        onNavigate={navigate}
+      />
+    );
+  else if (current.id === "products") content = <Products />;
+  else if (current.id === "categories" || current.id === "brands")
+    content = <Taxonomies key={current.id} kind={current.id} />;
+  else if (current.id === "users") content = <Users />;
+  else if (current.id === "profile") content = <Profile />;
+  else
+    content = (
+      <ComingSoon item={current} onBack={() => navigate(navigation[0])} />
+    );
   return (
     <AppLayout current={current} onNavigate={navigate} apiState={status.api}>
-      {current.id === "dashboard" ? (
-        <Dashboard
-          status={status}
-          refreshing={refreshing}
-          onRefresh={() => void refresh()}
-          onNavigate={navigate}
-        />
-      ) : (
-        <ComingSoon item={current} onBack={() => navigate(navigation[0])} />
-      )}
+      {content}
     </AppLayout>
+  );
+}
+export default function App() {
+  return (
+    <SessionProvider>
+      <Workspace />
+    </SessionProvider>
   );
 }

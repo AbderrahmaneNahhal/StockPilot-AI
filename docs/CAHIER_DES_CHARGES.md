@@ -65,12 +65,14 @@ latence et coût sur CPU/API ; aucune valeur de performance n’est annoncée ic
 Les modèles prédictifs attendront des historiques suffisants ; les données
 synthétiques seront explicitement identifiées.
 
-## Livraison immédiate : Phase 0 uniquement
+## Livraison actuelle : Phase 1A
 
-API FastAPI, configuration, PostgreSQL/SQLAlchemy, Alembic, santé/readiness,
-interface française responsive connectée à l’API, infrastructure Compose,
-tests essentiels et documentation. Les modules futurs sont marqués « À venir ».
-Aucun stock, prix, client, paiement ou modèle IA n’est implémenté à ce stade.
+La Phase 0 est conservée. La Phase 1A livre authentification JWT/Argon2id,
+sessions révocables, RBAC, administration des utilisateurs et profil, catalogue
+produits/catégories/marques, conditionnements, conversions, codes-barres et
+étiquettes Code 128, recherche/pagination serveur et images privées.
+Les modules hors périmètre restent « À venir ». Aucun stock, prix, client métier,
+achat, vente, paiement ou modèle IA n’est implémenté.
 
 ## Contraintes non fonctionnelles
 
@@ -85,16 +87,16 @@ opérations sensibles ; secrets par environnement et données réelles hors Git.
 
 | Sujet | Proposition ou question ouverte |
 | --- | --- |
-| Unité de stock | Choisir l’unité de base par produit et la politique de fractions ; facteurs boîte/carton à recueillir |
+| Unité de référence | Boîte par défaut, autres conditionnements configurables ; facteurs par produit à recueillir, pièces non vendues dans cette phase |
 | Retours | Circuit de contrôle, états autorisés, responsable et destination physique |
 | Réservations | Moment de réservation/libération, durée, priorités et autorité de dérogation |
 | Crédit | Plafonds, échéances, règles de blocage et remboursement après paiement partiel |
-| Rôles | Administrateur, gestionnaire de stock, commercial, client proposés, matrice à valider |
+| Rôles | ADMIN, STOCK_MANAGER, SALES_AGENT, CUSTOMER implémentés selon la matrice Phase 1A ; validation terrain des délégations à poursuivre |
 | Commerce | Fiscalité, TVA, numérotation, documents et arrondis à confirmer avant facturation |
 | Historique | Qualité, volume et méthode de reprise des documents papier à évaluer |
 | Mobile | Durée hors connexion et résolution des conflits stock/prix/droits à définir |
 | Langues et accès | Français demandé pour l’interface ; autres langues, hébergement et comptes à confirmer |
-| Code interne | Format et périmètre d’unicité à décider ; aucune prétention d’identifiant officiel GS1 |
+| Code interne | SP- suivi de 12 caractères hexadécimaux, unicité PostgreSQL ; Code 128, sans prétention GS1 |
 
 ## Acceptation
 

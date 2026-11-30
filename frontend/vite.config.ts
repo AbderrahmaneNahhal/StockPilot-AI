@@ -13,6 +13,9 @@ export default defineConfig(({ mode }) => {
     server: {
       port: Number(env.FRONTEND_PORT || 5173),
       strictPort: true,
+      fs: {
+        deny: [".env", ".env.*", "*.{crt,pem,key,p12,pfx}", "**/.git/**", "**/.secrets/**", "**/storage/**", "**/data/private/**"],
+      },
       proxy: Object.fromEntries(
         ["/api", "/docs", "/openapi.json"].map((path) => [
           path,

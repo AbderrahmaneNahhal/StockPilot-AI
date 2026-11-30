@@ -30,6 +30,13 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-stockpilot}:${POSTGRES_PASSWORD:-stockpilot_dev_only}@postgres:5432/${POSTGRES_DB:-stockpilot}"
       CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:5173","http://127.0.0.1:5173"]}'
+      JWT_SECRET_FILE: /run/secrets/jwt_key
+      MEDIA_ROOT: /app/storage/products
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-10}
+      REFRESH_SESSION_HOURS: ${REFRESH_SESSION_HOURS:-12}
+    secrets: [jwt_key]
+    volumes:
+      - product_images:/app/storage/products
     command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
@@ -94,6 +101,11 @@ volumes:
   postgres_data:
   qdrant_data:
   minio_data:
+  product_images:
+
+secrets:
+  jwt_key:
+    file: ./.secrets/jwt.key
 
 networks:
   internal:
