@@ -27,8 +27,8 @@ def create_app() -> FastAPI:
     configure_logging(settings.log_level)
     application = FastAPI(
         title="StockPilot AI",
-        description="Gestion spécialisée pour les grossistes en fournitures scolaires et bureautiques. Authentification et catalogue — Phase 1A.",
-        version="0.2.0",
+        description="Gestion spécialisée pour les grossistes en fournitures scolaires et bureautiques. Authentification et catalogue — Phase 1C.",
+        version="0.4.0",
         docs_url="/docs",
         redoc_url="/redoc",
         openapi_url="/openapi.json",

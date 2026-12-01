@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     access_token_minutes: int = Field(default=10, ge=1, le=60)
     refresh_session_hours: int = Field(default=12, ge=1, le=168)
     media_root: Path = PROJECT_ROOT / "backend" / "storage" / "products"
+    import_max_bytes: int = Field(default=5 * 1024 * 1024, ge=1024, le=5 * 1024 * 1024)
+    import_max_rows: int = Field(default=10000, ge=1, le=20000)
+    import_expiry_minutes: int = Field(default=60, ge=5, le=1440)
 
     def signing_key(self) -> str:
         if self.jwt_secret is not None:

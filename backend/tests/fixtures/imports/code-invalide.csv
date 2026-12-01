@@ -1,0 +1,2 @@
+﻿"SKU";"Nom";"Description";"Catégorie";"Marque";"Pièces par boîte";"Caractéristiques JSON";"Conditionnements JSON";"Fournisseurs JSON";"Actif";"Référence fournisseur provisoire"
+"IMP-FICTIF-00001";"[FICTIF] Stylo de démonstration 1";"Exemple fictif, sans stock ni transaction";"Démo · Écriture";"";"50";"{""Couleur"": ""Bleu""}";"[{""name"": ""Bo\u00eete"", ""unit"": ""BOX"", ""factor"": ""1"", ""is_reference"": true, ""manufacturer_barcodes"": [{""value"": ""4006381333932"", ""format"": ""EAN13""}]}]";"[]";"true";""

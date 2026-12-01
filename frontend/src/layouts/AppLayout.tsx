@@ -127,7 +127,7 @@ export function AppLayout({
           <span className="workspace-avatar">SP</span>
           <div>
             <strong>{user?.display_name || "Environnement local"}</strong>
-            <span>{user ? roleLabels[user.role] : "Version 0.2.0"}</span>
+            <span>{user ? roleLabels[user.role] : "Version 0.4.0"}</span>
           </div>
           <PanelLeftClose size={17} aria-hidden="true" />
         </div>
@@ -201,7 +201,7 @@ export function AppLayout({
           <span>© {new Date().getFullYear()} StockPilot AI</span>
           <span>
             Pensé pour les grossistes de Derb Omar.
-            <span className="footer-dot">·</span>Phase 1A
+            <span className="footer-dot">·</span>Phase 1C
           </span>
         </footer>
       </div>

@@ -65,14 +65,19 @@ latence et coût sur CPU/API ; aucune valeur de performance n’est annoncée ic
 Les modèles prédictifs attendront des historiques suffisants ; les données
 synthétiques seront explicitement identifiées.
 
-## Livraison actuelle : Phase 1A
+## Livraison actuelle : Phases 1A, 1B et 1C
 
 La Phase 0 est conservée. La Phase 1A livre authentification JWT/Argon2id,
 sessions révocables, RBAC, administration des utilisateurs et profil, catalogue
 produits/catégories/marques, conditionnements, conversions, codes-barres et
 étiquettes Code 128, recherche/pagination serveur et images privées.
-Les modules hors périmètre restent « À venir ». Aucun stock, prix, client métier,
-achat, vente, paiement ou modèle IA n’est implémenté.
+La Phase 1B ajoute clients et fournisseurs, associations multiples au catalogue,
+prix et conditions de référence facultatifs, imports prévalidés CSV/Excel et
+exports filtrés. Le champ fournisseur provisoire reste conservé sans attribution
+arbitraire. La Phase 1C livre la logistique décrite dans [STOCK_MANAGEMENT.md](STOCK_MANAGEMENT.md) : emplacements, quantités par état, réservations, transferts et inventaires.
+Les modules hors périmètre restent « À venir » : aucun achat,
+vente, encaissement, créance ni modèle IA n’est implémenté. Les classifications,
+plafonds, modes de paiement et règles de délégation sont des propositions à valider.
 
 ## Contraintes non fonctionnelles
 

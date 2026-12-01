@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 import secrets
+from datetime import datetime, timezone
 
 os.environ["JWT_SECRET"] = secrets.token_urlsafe(64)
 
@@ -49,7 +50,25 @@ def db(integration_engine, tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def api_client(db):
+def api_client(db, monkeypatch):
+    # Horloge déterministe : les pauses de la machine ne doivent pas expirer un
+    # JWT entre deux assertions. Les tests d'expiration déplacent leurs dates.
+    import jwt.api_jwt
+    from app.modules.auth import security
+
+    instant = datetime.now(timezone.utc)
+
+    class TestDateTimeMeta(type):
+        def __instancecheck__(cls, instance):
+            return isinstance(instance, datetime)
+
+    class TestDateTime(datetime, metaclass=TestDateTimeMeta):
+        @classmethod
+        def now(cls, tz=None):
+            return instant.astimezone(tz) if tz else instant.replace(tzinfo=None)
+
+    monkeypatch.setattr(security, "datetime", TestDateTime)
+    monkeypatch.setattr(jwt.api_jwt, "datetime", TestDateTime)
     application = create_app()
     application.dependency_overrides[get_session] = lambda: db
     with TestClient(application) as client:

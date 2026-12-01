@@ -1,9 +1,33 @@
-# Règles de gestion — cible à implémenter
+# Règles de gestion — livraisons et cible
 
 Les règles ci-dessous viennent du brief ou sont des propositions techniques
 explicitement marquées. La Phase 1A implémente authentification et catalogue,
-conditionnements, conversions, codes et images. Les règles de stock, vente,
-réservation, tournée et retours restent une cible, sans transaction commerciale livrée.
+conditionnements, conversions, codes et images. La Phase 1C applique les règles
+de stock et réservation détaillées dans [STOCK_MANAGEMENT.md](STOCK_MANAGEMENT.md).
+Ventes, tournées commerciales et retours clients restent une cible, sans transaction commerciale livrée.
+
+## Référentiels et échanges — livrés en Phase 1B
+
+Clients et fournisseurs ont un code unique stable, des coordonnées facultatives,
+un statut actif/archivé et une version pour les modifications concurrentes. Les
+noms et téléphones partagés ne sont pas des contraintes d’unicité. Les classifications
+sont libres ; les exemples commerciaux ne sont pas présentés comme des règles confirmées.
+
+Un client peut avoir zéro ou un compte CUSTOMER, et réciproquement. Aucune fiche
+ni import ne crée de compte automatiquement. Les notes/conditions fiscales et de
+crédit sont réservées à ADMIN ; le commercial lit seulement les coordonnées des actifs.
+Les plafonds et délais sont des références, sans solde ni calcul de créance.
+
+Les associations produits-fournisseurs sont multiples, avec référence unique
+normalisée chez un fournisseur et prix rattaché à son conditionnement. La
+référence fournisseur provisoire existante reste conservée, sans rapprochement automatique.
+
+Un import a un aperçu privé, une expiration et une confirmation explicite. La
+prévisualisation n’écrit pas de données métier. Les erreurs bloquent le lot ; les
+noms proches avertissent sans fusion. Une transaction applique le lot intégralement
+ou annule ses écritures. Les champs stables, images, codes internes et statuts
+existants ne sont pas modifiés implicitement. Les permissions, formats et hypothèses
+sont détaillés dans [PARTNERS.md](PARTNERS.md) et [IMPORT_EXPORT.md](IMPORT_EXPORT.md).
 
 ## Produits et conditionnements
 
@@ -33,26 +57,26 @@ dans la même transaction. Le stock global reste identique. Seule une sortie
 définitive justifiée diminue le stock global : vente livrée, retour fournisseur,
 perte validée, etc. Le moment exact de sortie commerciale sera confirmé en Phase 6.
 
-Proposition de convention : `disponible = physique - réservé - non commercialisable`
-si les deux dernières catégories sont disjointes et incluses dans le physique.
-Cette convention et la localisation des réservations doivent être validées.
+Convention implémentée en 1C : `physique = commercialisable + endommagé + quarantaine`
+et `disponible = commercialisable - réservé`. Le réservé est inclus dans le
+commercialisable ; les états non commercialisables restent physiquement localisés.
 Ne jamais compter deux fois une quantité endommagée et réservée.
 
-Chaque mouvement futur conservera identifiant, SKU, quantité de base, source,
+Chaque mouvement livré conserve identifiant, produit, quantité de référence, source,
 destination, type, motif, document d’origine, horodatage et acteur. Les inventaires
-produiront des ajustements justifiés ; aucune réécriture silencieuse de l’historique.
-Proposition : corriger un mouvement validé par contre mouvement lié à l’original.
+produisent des ajustements justifiés ; aucune réécriture silencieuse de l’historique.
+Un mouvement validé se corrige par une contrepassation liée à l’original.
 
 ## Concurrence et idempotence
 
-Les services contrôleront disponibilité et réservations sous transaction SQL,
+Les services 1C contrôlent disponibilité et réservations sous transaction SQL,
 avec verrouillage cohérent des emplacements/produits et contraintes en base.
 Un transfert doit réussir intégralement ou être annulé intégralement.
-Proposition : clé d’idempotence unique par opération, empreinte de la requête,
+Implémentation : clé d’idempotence unique par opération, empreinte de la requête,
 rejeu identique renvoyant le même résultat ; même clé avec contenu différent
 refusée. Les retries et synchronisations mobiles ne doivent pas doubler le stock,
-les ventes ou les encaissements. Les tests concurrents PostgreSQL seront requis
-dès les premières écritures de stock, pas remplacés par SQLite.
+les ventes ou les encaissements futurs. Les tests concurrents sont exécutés avec
+deux connexions PostgreSQL dans une base exclusivement dédiée, sans SQLite.
 
 ## Réservations et tournées
 

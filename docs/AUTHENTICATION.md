@@ -141,6 +141,11 @@ Diagnostic de l’incident : [AUTH_LOGIN_FIX.md](AUTH_LOGIN_FIX.md).
 
 ## Limites et décisions
 
+Les permissions Phase 1B s’ajoutent à cette matrice, avec projections des réponses
+clients pour SALES_AGENT, fournisseurs/prix réservés à ADMIN/STOCK_MANAGER,
+imports/exports interdits aux comptes CUSTOMER et lots privés au propriétaire.
+Voir [PARTNERS.md](PARTNERS.md) pour la matrice complète des partenaires.
+
 Pas d’inscription publique, d’email de récupération, de MFA ou d’intégration SSO
 dans cette phase. L’administrateur peut définir un nouveau mot de passe dans
 l’interface ; un opérateur local peut utiliser la CLI ci-dessus. La remise

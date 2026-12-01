@@ -22,7 +22,7 @@ def test_health_is_independent_of_database(client, monkeypatch):
     monkeypatch.setattr(health_module, "check_database", fail)
     response = client.get("/api/v1/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "service": "stockpilot-api", "version": "0.2.0"}
+    assert response.json() == {"status": "ok", "service": "stockpilot-api", "version": "0.4.0"}
     assert response.headers["x-request-id"]
 
 

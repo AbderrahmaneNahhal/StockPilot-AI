@@ -232,6 +232,9 @@ def cleanup_images(apply: bool) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Administration locale StockPilot AI")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser(
+        "reconcile-stock", help="Comparer le registre, les soldes et les réservations sans écriture"
+    )
     bootstrap = commands.add_parser("bootstrap-admin")
     bootstrap.add_argument("--username")
     bootstrap.add_argument("--display-name")
@@ -239,16 +242,44 @@ def main() -> None:
     reset.add_argument("--username", required=True)
     demo = commands.add_parser("seed-demo")
     demo.add_argument("--confirm-fictitious", action="store_true", required=True)
+    partners = commands.add_parser("seed-partners")
+    partners.add_argument("--confirm-fictitious", action="store_true", required=True)
+    imports = commands.add_parser("cleanup-imports")
+    imports.add_argument("--apply", action="store_true")
     cleanup = commands.add_parser("cleanup-images")
     cleanup.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:
-        if args.command == "bootstrap-admin":
+        if args.command == "reconcile-stock":
+            from app.modules.stocks.service import reconcile
+
+            with Session(
+                get_engine().execution_options(isolation_level="REPEATABLE READ")
+            ) as session:
+                result = reconcile(session)
+                print(
+                    f"Rapprochement : {result['balances_checked']} solde(s), {len(result['mismatches'])} écart(s). Aucune écriture."
+                )
+                if not result["consistent"]:
+                    raise ValueError(
+                        "Incohérence détectée : investigation nécessaire, aucun solde modifié."
+                    )
+        elif args.command == "bootstrap-admin":
             bootstrap_admin(args.username, args.display_name)
         elif args.command == "reset-password":
             reset_password(args.username)
         elif args.command == "seed-demo":
             seed_demo()
+        elif args.command == "seed-partners":
+            from app.modules.partners.demo import seed_partners
+
+            with Session(get_engine()) as session:
+                seed_partners(session)
+        elif args.command == "cleanup-imports":
+            from app.modules.partners.demo import cleanup_batches
+
+            with Session(get_engine()) as session:
+                cleanup_batches(session, args.apply)
         else:
             cleanup_images(args.apply)
     except Exception as error:

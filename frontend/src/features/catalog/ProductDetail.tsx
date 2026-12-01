@@ -6,6 +6,7 @@ import { useSession } from "../auth/SessionContext";
 import { api } from "../../services/client";
 import { Modal, ErrorMessage } from "../../components/feedback";
 import { ProductImage } from "../../components/ProductImage";
+import { SuppliersPanel } from "./SuppliersPanel";
 
 export function ProductDetail({
   product,
@@ -205,6 +206,7 @@ export function ProductDetail({
           </strong>
         )}
       </section>
+      {user && canWrite(user.role) && <SuppliersPanel product={product} />}
       <div className="form-actions">
         <button className="secondary-button" onClick={onClose}>
           Fermer

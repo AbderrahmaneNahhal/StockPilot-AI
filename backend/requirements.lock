@@ -1,4 +1,7 @@
 # Runtime resolu et teste sous Python 3.11
+defusedxml==0.7.1
+et_xmlfile==2.0.0
+openpyxl==3.1.5
 alembic==1.20.1
 annotated-doc==0.0.7
 annotated-types==0.8.0

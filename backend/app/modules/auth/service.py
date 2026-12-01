@@ -9,7 +9,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.core.domain import audit, commit
+from app.core.domain import audit, commit, database_conflicts
 from app.modules.auth.models import AuthSession, LoginBucket, User
 from app.modules.auth.permissions import unauthorized
 from app.modules.auth.repository import find_user, revoke_user_sessions
@@ -160,6 +160,7 @@ def create_user(session: Session, data: UserCreate, actor_id: UUID | None) -> Us
     return user
 
 
+@database_conflicts
 def update_user(session: Session, user_id: UUID, data: UserUpdate, actor: User) -> User:
     # Une seule modification administrative concurrente pour protéger le dernier admin.
     session.execute(text("SELECT pg_advisory_xact_lock(71001)"))

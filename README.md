@@ -8,7 +8,14 @@ Projet académique de cinquième année d’ingénierie Big Data et IA et de Mas
 L’objectif est une application exploitable sur le terrain ; la réutilisation dans
 le projet d’innovation reste soumise aux règles académiques applicables.
 
-## État actuel : Phase 1A — Authentification et catalogue
+## État actuel : Phase 1C — Stocks et logistique
+
+Recette automatisée 1B/1C : **27 scénarios Playwright Chromium headless réussis**,
+avec **136 tests backend et 55 tests frontend**. Les validations humaines et
+matérielles restent distinctes. Voir [le rapport E2E](docs/PHASE_1B_1C_E2E_REPORT.md).
+Relance depuis la racine :
+`.\backend\.venv\Scripts\python.exe scripts/run_e2e.py`.
+L’exécuteur crée une nouvelle base fictive isolée et conserve les données principales.
 
 **Implémenté :** socle Phase 0 conservé, authentification JWT/Argon2id avec sessions
 révocables, RBAC serveur, utilisateurs, profil, catégories, marques, catalogue
@@ -16,13 +23,25 @@ paginé, conditionnements et conversions, codes fabricants/internes Code 128,
 étiquettes individuelles/groupées et images privées sur volume persistant.
 Les opérations sensibles sont journalisées sans mots de passe ni tokens.
 
-**Prévu, non implémenté :** stocks, clients/fournisseurs métier,
+**Phase 1B :** fiches clients/fournisseurs, association facultative à un compte
+CUSTOMER, relations produits-fournisseurs avec prix de référence et unités,
+import CSV/Excel prévalidé et confirmé, exports filtrés, historique privé des lots.
+Les références fournisseurs provisoires et toutes les données Phase 1A sont conservées.
+
+La Phase 1C ajoute emplacements configurables, stock camion, registre immuable,
+transferts atomiques, réservations, dommages/quarantaines, inventaires, seuils,
+import initial compté, exports et tableau de bord logistique calculé.
+Voir [la gestion des stocks](docs/STOCK_MANAGEMENT.md),
+[le rapport Phase 1C](docs/PHASE_1C_REPORT.md) et
+[la recette combinée 1B/1C](docs/PHASE_1B_1C_MANUAL_TESTS.md).
+
+**Prévu, non implémenté :**
 transactions commerciales, IA, espace B2B et application mobile. Le dashboard
 n’affiche aucune statistique commerciale fictive. Aucun modèle IA ni compte
 payant n’est requis. Cette version sert au développement local.
 
 Les résultats d’exécution et limites de validation figurent dans
-[le rapport Phase 1A](docs/PHASE_1A_REPORT.md). Le
+[le rapport Phase 1B](docs/PHASE_1B_REPORT.md). Le
 [rapport Phase 0](docs/PHASE_0_REPORT.md) conserve l’historique de l’initialisation.
 
 ## Architecture et stack
@@ -145,6 +164,9 @@ Sur cette machine, utiliser le chemin Python 3.11 indiqué dans
 - [Récupération de connexion](docs/AUTH_LOGIN_FIX.md) : diagnostic et réinitialisation locale à saisie masquée.
 - [Catalogue](docs/CATALOG.md) : modèle relationnel, conditionnements, codes et images.
 - [Rapport Phase 1A](docs/PHASE_1A_REPORT.md) : livraison et vérifications actuelles.
+- [Partenaires](docs/PARTNERS.md) : clients, fournisseurs, prix de référence et permissions.
+- [Import/export](docs/IMPORT_EXPORT.md) : modèles, prévisualisation, confirmation et confidentialité.
+- [Rapport Phase 1B](docs/PHASE_1B_REPORT.md) : résultats réels et mesure sur 4 001 produits.
 
 ## Confidentialité
 

@@ -22,11 +22,27 @@ describe("État réel des services", () => {
       "fetch",
       vi.fn(async (url: string) => ({
         ok: !url.endsWith("/ready"),
-        json: async () => ({ status: "ok", service: "stockpilot-api" }),
+        json: async () =>
+          url.endsWith("/stock/dashboard")
+            ? {
+                in_stock: 0,
+                out_of_stock: 0,
+                low_stock: 0,
+                reserved: 0,
+                damaged: 0,
+                pending_inventories: 0,
+                locations: [],
+                recent_movements: [],
+                recent_transfers: [],
+              }
+            : { status: "ok", service: "stockpilot-api" },
       })),
     );
     render(<App />);
     expect(await screen.findByText("API connectée")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Gestion des stocks/ }),
+    ).toHaveTextContent("DISPONIBLE");
     expect(
       await screen.findByText("Connexion PostgreSQL non confirmée."),
     ).toBeInTheDocument();
@@ -49,7 +65,7 @@ describe("État réel des services", () => {
       vi.fn().mockRejectedValue(new TypeError("Network error")),
     );
     render(<App />);
-    fireEvent.click(screen.getByRole("link", { name: /Stocks/ }));
+    fireEvent.click(screen.getByRole("link", { name: /Achats/ }));
     expect(
       await screen.findByText(/Ce module n’est pas encore implémenté/),
     ).toBeInTheDocument();

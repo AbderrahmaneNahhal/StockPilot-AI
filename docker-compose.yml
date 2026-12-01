@@ -34,6 +34,9 @@ services:
       MEDIA_ROOT: /app/storage/products
       ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-10}
       REFRESH_SESSION_HOURS: ${REFRESH_SESSION_HOURS:-12}
+      IMPORT_MAX_BYTES: ${IMPORT_MAX_BYTES:-5242880}
+      IMPORT_MAX_ROWS: ${IMPORT_MAX_ROWS:-10000}
+      IMPORT_EXPIRY_MINUTES: ${IMPORT_EXPIRY_MINUTES:-60}
     secrets: [jwt_key]
     volumes:
       - product_images:/app/storage/products

@@ -52,7 +52,15 @@ def new_internal_barcode(session: Session, packaging: ProductPackaging) -> Barco
     # Espace SP- distinct ; contrainte UNIQUE en base, aucune revendication GS1.
     for _ in range(5):
         value = "SP-" + secrets.token_hex(6).upper()
-        if not session.scalar(select(Barcode.id).where(Barcode.value == value)):
+        registry = session.info.get("import_barcode_values")
+        available = (
+            value not in registry
+            if registry is not None
+            else not session.scalar(select(Barcode.id).where(Barcode.value == value))
+        )
+        if available:
+            if registry is not None:
+                registry.add(value)
             item = Barcode(
                 id=uuid4(), packaging=packaging, value=value, kind="INTERNAL", format="CODE128"
             )

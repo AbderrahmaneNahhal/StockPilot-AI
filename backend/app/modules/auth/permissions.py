@@ -13,9 +13,19 @@ from app.modules.auth.security import decode_access_token, now
 
 bearer = HTTPBearer(auto_error=False)
 PERMISSIONS = {
-    "ADMIN": {"catalog.read", "catalog.write", "users.manage"},
-    "STOCK_MANAGER": {"catalog.read", "catalog.write"},
-    "SALES_AGENT": {"catalog.read"},
+    "ADMIN": {
+        "catalog.read",
+        "catalog.write",
+        "users.manage",
+        "customers.read",
+        "customers.write",
+        "suppliers.manage",
+        "imports.manage",
+        "stocks.read",
+        "stocks.write",
+    },
+    "STOCK_MANAGER": {"catalog.read", "catalog.write", "suppliers.manage", "imports.manage", "stocks.read", "stocks.write"},
+    "SALES_AGENT": {"catalog.read", "customers.read", "stocks.read"},
     "CUSTOMER": set(),
 }
 
@@ -69,3 +79,7 @@ def require(permission: str) -> Callable:
 CatalogReader = Annotated[User, Depends(require("catalog.read"))]
 CatalogWriter = Annotated[User, Depends(require("catalog.write"))]
 Admin = Annotated[User, Depends(require("users.manage"))]
+CustomerReader = Annotated[User, Depends(require("customers.read"))]
+CustomerWriter = Annotated[User, Depends(require("customers.write"))]
+SupplierManager = Annotated[User, Depends(require("suppliers.manage"))]
+ImportManager = Annotated[User, Depends(require("imports.manage"))]

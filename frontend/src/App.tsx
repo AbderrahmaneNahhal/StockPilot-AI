@@ -10,6 +10,9 @@ import { Taxonomies } from "./pages/Taxonomies";
 import { Users } from "./pages/Users";
 import { Profile } from "./pages/Profile";
 import { Login } from "./pages/Login";
+import { Contacts } from "./pages/Contacts";
+import { ImportExport } from "./pages/ImportExport";
+import { Stocks } from "./pages/Stocks";
 import { Loading } from "./components/feedback";
 import { visibleNavigation } from "./features/navigation";
 import { SessionProvider, useSession } from "./features/auth/SessionContext";
@@ -80,6 +83,21 @@ export function Workspace() {
       />
     );
   else if (current.id === "products") content = <Products />;
+  else if (current.id === "customers" || current.id === "suppliers")
+    content = <Contacts key={current.id} kind={current.id} />;
+  else if (current.id === "transfers") content = <ImportExport />;
+  else if (
+    [
+      "stocks",
+      "stock-locations",
+      "movements",
+      "stock-transfers",
+      "reservations",
+      "inventories",
+      "vehicle-stock",
+    ].includes(current.id)
+  )
+    content = <Stocks key={current.id} view={current.id} />;
   else if (current.id === "categories" || current.id === "brands")
     content = <Taxonomies key={current.id} kind={current.id} />;
   else if (current.id === "users") content = <Users />;

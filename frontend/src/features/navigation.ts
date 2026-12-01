@@ -42,7 +42,7 @@ export const navigation = [
     group: "ESPACE DE TRAVAIL",
     phase: 1,
     description:
-      "Stocks des deux dépôts, transferts et traçabilité des mouvements.",
+      "Stocks des emplacements configurés, transferts et traçabilité des mouvements.",
   },
   {
     id: "purchases",
@@ -161,21 +161,65 @@ export const navigation = [
     phase: 1,
     description: "Informations et sécurité du compte.",
   },
+  {
+    id: "transfers",
+    label: "Import / Export",
+    icon: Files,
+    group: "CATALOGUE",
+    phase: 1,
+    description: "Reprise contrôlée et échanges de données.",
+  },
+  ...[
+    ["stock-locations", "Emplacements", Warehouse],
+    ["movements", "Mouvements", ClipboardList],
+    ["stock-transfers", "Transferts internes", Warehouse],
+    ["reservations", "Réservations", Bookmark],
+    ["inventories", "Inventaires", ClipboardList],
+    ["vehicle-stock", "Stock camion", Truck],
+  ].map(([id, label, icon]) => ({
+    id: id as string,
+    label: label as string,
+    icon: icon as typeof Warehouse,
+    group: "LOGISTIQUE",
+    phase: 1,
+    description: "Gestion logistique traçable.",
+  })),
 ];
 
 export type NavigationItem = (typeof navigation)[number];
 export const implementedNavigation = new Set([
+  "stocks",
+  "stock-locations",
+  "movements",
+  "stock-transfers",
+  "reservations",
+  "inventories",
+  "vehicle-stock",
   "dashboard",
   "products",
   "categories",
   "brands",
   "users",
   "profile",
+  "customers",
+  "suppliers",
+  "transfers",
 ]);
 export function visibleNavigation(role: import("../types/catalog").Role) {
   return navigation.filter((item) =>
     role === "CUSTOMER"
       ? item.id === "profile"
-      : item.id !== "users" || role === "ADMIN",
+      : item.id === "users"
+        ? role === "ADMIN"
+        : item.id === "customers"
+          ? role === "ADMIN" || role === "SALES_AGENT"
+          : [
+                "inventories",
+                "stock-transfers",
+                "suppliers",
+                "transfers",
+              ].includes(item.id)
+            ? role === "ADMIN" || role === "STOCK_MANAGER"
+            : true,
   );
 }

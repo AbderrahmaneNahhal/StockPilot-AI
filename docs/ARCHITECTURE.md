@@ -1,10 +1,19 @@
 # Architecture technique
 
+La version courante est **0.4.0, Phase 1C**. Le module `stocks` complète les
+modules existants ; voir [son modèle et ses transactions](STOCK_MANAGEMENT.md).
+Neuf tables `stock_*` sont ajoutées par `c3dd31a7f104` après `b2aa0cb28c92`.
+Registre et audit sont atomiques avec les soldes. Les mouvements, opérations et
+libérations validés sont immuables par trigger PostgreSQL. Les écritures passent
+par des services réutilisables, sans accès direct d’une future IA aux soldes.
+Les métriques logistiques sont calculées ; aucun service IA supplémentaire n’est lancé.
+
 ## Architecture effectivement implémentée
 
 Un seul backend FastAPI et une seule base PostgreSQL : monolithe modulaire.
 Le frontend est une SPA React/TypeScript. Les modules `auth` et `catalog` contiennent
-routes, services, permissions, modèles, schémas et accès aux données. Aucun
+routes, services, permissions, modèles, schémas et accès aux données. Les modules
+`partners` et `transfers` réutilisent ces frontières en Phase 1B. Aucun
 microservice, moteur d’agents ou modèle IA n’est installé. La Phase 0 est conservée.
 
 ```mermaid
@@ -33,8 +42,8 @@ flowchart TB
 Les petits sous-dossiers Python sont des namespaces ; `app` dispose d’un
 `__init__.py`. Les tables Phase 1A sont `users`, `auth_sessions`, `login_buckets`,
 `audit_events`, `categories`, `brands`, `products`, `product_packagings` et
-`barcodes`, en plus de `alembic_version`. Aucune table de stock ni création
-automatique de schéma par SQLAlchemy. Migration additive `5c644a5165ac`, baseline
+`barcodes`, en plus de `alembic_version`. Les extensions 1B et 1C sont décrites
+plus bas. Aucune création automatique de schéma par SQLAlchemy. Migration additive `5c644a5165ac`, baseline
 inchangée. Voir [le diagramme entité-relation](CATALOG.md).
 
 ## Santé et disponibilité
@@ -179,3 +188,73 @@ Les versions réellement résolues sont celles des fichiers de verrouillage.
   même limite globale et d’une résolution DNS permettant de recréer le backend.
 - Clé JWT montée via secret Compose ; aucun secret embarqué dans une image.
   Les tests d’intégration utilisent une base dédiée `*_test` et des rollbacks.
+
+## Extension effective Phase 1B
+
+Migration additive `b2aa0cb28c92`, quatre tables supplémentaires : `customers`,
+`suppliers`, `product_suppliers`, `import_batches`. Les migrations Phase 0/1A
+restent inchangées. Une unicité composite ajoutée à `product_packagings` permet
+de garantir qu’un conditionnement fournisseur/prix appartient au bon produit.
+
+```mermaid
+erDiagram
+    USERS o|--o| CUSTOMERS : "compte CUSTOMER facultatif"
+    USERS ||--o{ IMPORT_BATCHES : "lots privés"
+    PRODUCTS ||--o{ PRODUCT_SUPPLIERS : "références"
+    SUPPLIERS ||--o{ PRODUCT_SUPPLIERS : "fournit"
+    PRODUCT_PACKAGINGS o|--o{ PRODUCT_SUPPLIERS : "unité fournisseur et prix"
+    CUSTOMERS {
+        uuid id PK
+        string code UK
+        uuid user_id FK,UK
+        string classification
+        decimal credit_limit
+        boolean is_active
+        int version
+    }
+    SUPPLIERS {
+        uuid id PK
+        string code UK
+        string country
+        boolean is_active
+        int version
+    }
+    PRODUCT_SUPPLIERS {
+        uuid id PK
+        uuid product_id FK
+        uuid supplier_id FK
+        string reference
+        uuid packaging_id FK
+        decimal last_purchase_price
+        uuid price_packaging_id FK
+        boolean is_preferred
+    }
+    IMPORT_BATCHES {
+        uuid id PK
+        uuid user_id FK
+        string status
+        string integrity
+        datetime expires_at
+        json payload
+        json report
+        json result
+    }
+```
+
+Les contacts et montants ne sont pas copiés dans les logs applicatifs. Les réponses
+SALES_AGENT sont projetées côté backend ; les conditions fournisseurs sont dans
+des routes séparées protégées. Des triggers empêchent le changement de rôle
+incompatible d’un compte associé à un client.
+
+Le module `transfers` lit CSV/XLSX en mémoire, construit un lot signé sans écriture
+métier, puis applique les services du catalogue sous transaction après confirmation.
+L’empreinte des tables détecte les changements depuis l’aperçu. Les écritures
+concurrentes sont verrouillées pendant l’exécution, les codes internes restent
+protégés par l’unicité PostgreSQL ; un registre local sous ce verrou et des flush
+par groupes de 200 évitent les lectures/flush répétés à chaque allocation.
+
+Les fichiers bruts ne persistent pas. Les lignes temporaires sont effacées après
+succès/échec transactionnel et les lots périmés ont une commande de nettoyage.
+L’historique conserve compteurs et résultats privés. Pas de Celery, Kafka, LLM,
+stock, MinIO ou Qdrant activé. Les délais proxy/HTTP sont bornés mais adaptés aux
+imports synchrones (15 minutes) et exports (5 minutes).

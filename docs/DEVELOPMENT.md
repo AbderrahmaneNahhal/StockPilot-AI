@@ -1,5 +1,60 @@
 # Guide de développement Windows
 
+## Recette End-to-End des Phases 1B et 1C
+
+Playwright local et Chromium headless, indépendants des fenêtres Chrome ouvertes.
+L’environnement Python de développement et les services Docker principaux doivent
+être disponibles. Le compte PostgreSQL local doit pouvoir créer une base dédiée.
+
+```powershell
+npm.cmd --prefix frontend ci --registry=https://registry.yarnpkg.com --cache .cache/npm
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path (Get-Location) '.cache/playwright'
+node frontend/node_modules/@playwright/test/cli.js install chromium
+.\backend\.venv\Scripts\python.exe scripts/run_e2e.py
+```
+
+Chaque exécution crée `stockpilot_e2e_*_test`, applique les migrations, prépare
+quatre comptes fictifs à mots de passe aléatoires et exécute les 27 scénarios UI.
+Les huit fichiers de `.cache/phase1c-fixtures/` sont réutilisés, ou générés s’ils
+manquent. Les contrôles SQL, Code 128/PDF/exports et `reconcile-stock` sont inclus.
+Les services de recette s’arrêtent et les comptes sont désactivés à la fin ;
+aucune base n’est supprimée. Le répertoire de résultats est annoncé et référencé
+par `.cache/e2e/last-run.json` ; sa configuration privée ne doit pas être publiée.
+
+Commandes, résultats, captures et limites :
+[PHASE_1B_1C_E2E_REPORT.md](PHASE_1B_1C_E2E_REPORT.md).
+Audit relançable : `.\backend\.venv\Scripts\python.exe scripts/audit_git_secrets.py`.
+
+## Phase 1C : logistique et tests isolés
+
+```powershell
+.\backend\.venv\Scripts\python.exe scripts/run_backend_tests.py -q
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
+docker compose config --quiet
+docker compose exec backend alembic current
+docker compose exec backend python -m app.cli reconcile-stock
+.\backend\.venv\Scripts\python.exe scripts/generate_stock_fixtures.py
+```
+
+Les tests transactionnels utilisent `stockpilot_test` et annulent leurs données
+fictives en fin de test. Les courses réelles utilisent deux connexions à
+`stockpilot_stock_race_test` exclusivement, créée si absente avec migrations
+additives. Les essais de course y gardent leurs lignes fictives distinctes ;
+aucun DROP, TRUNCATE ou nettoyage des données préexistantes. L’utilisateur SQL
+de test doit pouvoir créer cette base lors de la première exécution. Les scripts
+refusent une base cible dont le nom ne finit pas par `_test`.
+
+`test_stock_volume.py` crée 4 001 références, 8 002 conditionnements et trois
+emplacements, mesure réellement les lectures, l’import initial et le transfert
+de 100 produits, puis annule sa transaction. Résultats techniques dans `.cache/`
+ignoré Git ; aucun fichier commercial ni mot de passe dans les fixtures.
+
+Les fichiers de recette générés sont seulement des CSV/Excel FICTIFS : le
+générateur ne charge rien dans PostgreSQL. Voir
+[la recette combinée](PHASE_1B_1C_MANUAL_TESTS.md) et
+[la gestion des stocks](STOCK_MANAGEMENT.md). La Phase 2 n’est pas démarrée.
+
 Toutes les commandes partent de `C:\Users\HP\StockPilot-AI`, sauf indication.
 Ne pas modifier la politique PowerShell pour ce projet. Utiliser `npm.cmd` plutôt
 que `npm` si `npm.ps1` est bloqué ; utiliser directement le Python du venv sans
@@ -277,3 +332,51 @@ concurrence, autorisations et idempotence.
 regénérer les verrous runtime/test sans inclure des outils inutiles au runtime,
 et exécuter les vérifications avant livraison. Docker installe le verrou runtime
 et `npm ci` installe le lockfile. Aucun commit ou push automatique.
+
+## Phase 1B : partenaires et échanges
+
+Migration additive `b2aa0cb28c92` après `5c644a5165ac`, sans changement des migrations
+historiques ni des données existantes. Les nouvelles dépendances runtime sont
+openpyxl, et-xmlfile et defusedxml, figées dans les verrous. Installer le nouveau
+verrou dans le venv avant les tests natifs ; Docker le fait au build.
+
+```powershell
+# Depuis la racine ; .env est conservé, aucun down -v ni reset
+.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.lock
+docker compose config --quiet
+docker compose up --build -d --wait
+docker compose exec backend alembic current
+.\backend\.venv\Scripts\python.exe scripts/run_backend_tests.py
+.\backend\.venv\Scripts\python.exe scripts/generate_import_fixtures.py --volume
+Set-Location frontend
+npm.cmd test
+npm.cmd run typecheck
+npm.cmd run build
+```
+
+Les clients et fournisseurs de démonstration sont facultatifs et explicitement fictifs :
+
+```powershell
+docker compose exec backend python -m app.cli seed-partners --confirm-fictitious
+docker compose exec backend python -m app.cli cleanup-imports
+```
+
+La seconde commande simule le nettoyage de contenu temporaire expiré ; `--apply`
+est une action opérateur distincte et conserve l’historique. Aucun fichier brut
+d’import n’est stocké. `IMPORT_MAX_BYTES`, `IMPORT_MAX_ROWS` et
+`IMPORT_EXPIRY_MINUTES` sont transmis par Compose avec des valeurs locales bornées.
+
+Parcours manuel proposé : créer un client sans compte, associer explicitement
+un CUSTOMER, créer deux fournisseurs, associer au même produit deux références
+et un prix de référence avec unité. Vérifier archivage/réactivation, refus du
+commercial sur fournisseurs/prix et absence des notes clients dans sa réponse API.
+Télécharger le modèle, analyser le CSV valide-30, corriger les référentiels puis
+confirmer ; vérifier le résultat et l’historique. Relancer en CREATE pour vérifier
+les références ignorées, puis en UPDATE avec le seul nom coché. Contrôler que
+codes internes, images, statut et unités restent inchangés. Tester erreur de fichier,
+formule Excel, lot périmé et double confirmation, puis les exports filtrés.
+
+Les tests ont une horloge d’authentification déterministe pour rester fiables
+lors des pauses du poste ; les protections et durées de production ne changent pas.
+La volumétrie utilise la base dédiée et annule les 4 001 produits après l’essai.
+Résultats et limites : [PHASE_1B_REPORT.md](PHASE_1B_REPORT.md).

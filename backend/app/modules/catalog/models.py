@@ -10,6 +10,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    UniqueConstraint,
     text,
     true,
 )
@@ -90,6 +91,7 @@ class ProductPackaging(Timestamps, Base):
         back_populates="packaging", lazy="selectin", order_by="Barcode.created_at"
     )
     __table_args__ = (
+        UniqueConstraint("id", "product_id", name="uq_packaging_id_product"),
         CheckConstraint("factor > 0", name="positive_factor"),
         CheckConstraint("NOT is_reference OR (factor = 1 AND is_active)", name="reference_factor"),
         CheckConstraint("unit IN ('BOX','CARTON','PACK','REAM','OTHER')", name="valid_unit"),

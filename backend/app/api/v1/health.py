@@ -15,7 +15,7 @@ logger = logging.getLogger("stockpilot.health")
 class HealthResponse(BaseModel):
     status: Literal["ok"] = "ok"
     service: str = "stockpilot-api"
-    version: str = "0.2.0"
+    version: str = "0.4.0"
 
 
 class ReadyResponse(BaseModel):

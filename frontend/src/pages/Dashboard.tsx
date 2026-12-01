@@ -19,6 +19,7 @@ import { navigation } from "../features/navigation";
 import type { NavigationItem } from "../features/navigation";
 import type { SystemStatus } from "../types/system";
 import { apiBaseUrl } from "../services/api";
+import { StockDashboard } from "./Stocks";
 
 const milestones = [
   {
@@ -28,7 +29,7 @@ const milestones = [
     current: false,
   },
   {
-    phase: "Phase 1A",
+    phase: "Phase 1C",
     title: "Le socle métier",
     detail: "Authentification, catalogue et codes-barres",
     current: true,
@@ -73,9 +74,10 @@ export function Dashboard({
           </p>
         </div>
         <span className="phase-pill">
-          <Layers3 size={15} /> Phase 1A · Catalogue
+          <Layers3 size={15} /> Phase 1C · Stocks
         </span>
       </div>
+      <StockDashboard />
       <section className="welcome-banner" aria-labelledby="welcome-title">
         <div className="banner-content">
           <span className="banner-kicker">
@@ -175,7 +177,7 @@ export function Dashboard({
             <h3>Un socle en construction</h3>
             <p>Les modules métier et l’IA seront ajoutés progressivement.</p>
             <div className="service-card-bottom">
-              <span>Version 0.2.0</span>
+              <span>Version 0.4.0</span>
               <Layers3 size={16} />
             </div>
           </article>
@@ -239,7 +241,7 @@ export function Dashboard({
                 <strong>{module.title}</strong>
                 <span className="module-description">{module.text}</span>
                 <span className="module-phase">
-                  {module.id === "products"
+                  {["products", "stocks"].includes(module.id)
                     ? "DISPONIBLE"
                     : `À VENIR · PHASE ${navigation.find((item) => item.id === module.id)!.phase}`}
                   <CircleDashed size={14} />
@@ -297,8 +299,8 @@ export function Dashboard({
         <div>
           <strong>Un catalogue prêt à accueillir vos références</strong>
           <p>
-            Le catalogue est disponible. Les stocks, ventes et indicateurs
-            commerciaux seront ajoutés dans les phases suivantes.
+            Le catalogue et les stocks sont disponibles. Les ventes et
+            indicateurs commerciaux seront ajoutés dans les phases suivantes.
           </p>
         </div>
       </section>

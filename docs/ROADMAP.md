@@ -7,8 +7,8 @@ et les retours terrain. Aucune date de soutenance n’a été fournie.
 | --- | --- | --- | --- |
 | 0 — Initialisation | API, interface, PostgreSQL, migrations, Compose, tests, documentation | Outils locaux et moteur Docker | Implémentation livrée ; validation d’exécution détaillée dans le rapport |
 | 1A — Authentification et catalogue | JWT/RBAC, utilisateurs, produits/conditionnements/codes-barres, images, étiquettes et pagination | Phase 0 | Implémentée ; résultats dans PHASE_1A_REPORT.md |
-| 1B — Partenaires | Clients et fournisseurs, modèle métier et accès adaptés | Phase 1A, validation du grossiste | Prévue, non commencée |
-| 1C — Stocks | Emplacements, mouvements, inventaires et idempotence | Phases 1A–1B, règles de réservation/unités | Prévue, non commencée |
+| 1B — Partenaires et échanges | Clients, fournisseurs, associations, imports CSV/Excel confirmés et exports filtrés | Phase 1A, validation du grossiste | Implémentée ; résultats dans PHASE_1B_REPORT.md |
+| 1C — Stocks | Emplacements, mouvements, camion, réservations, inventaires et idempotence | Phases 1A–1B, recette combinée et validation terrain | Implémentée ; recette utilisateur et matériel à valider |
 | 2 — IA visuelle | OCR/VLM, extraction structurée de factures et écran de validation, candidats visuels | Catalogue minimal, documents annotés et anonymisés | Prévue, priorité académique |
 | 3 — IA textuelle | LLM configurable, RAG sourcé, ingestion et outils de lecture métier | Phase 1, autorisations et corpus | Prévue, priorité académique |
 | 4 — IA agentique | LangGraph/MCP, workflows de propositions et validations | Services métier fiables, phases 2–3 | Prévue, priorité académique |
@@ -40,8 +40,7 @@ soutenance sans implémentation et tests correspondants.
 
 ## Prochaine étape recommandée
 
-Après revue de la Phase 1A, préparer la Phase 1B : fiches clients/fournisseurs,
-identifiants métier nécessaires, dédoublonnage, confidentialité et périmètres
-d’accès. Recueillir les unités/facteurs réels et les règles de réservation pour la
-Phase 1C. Aucun stock, partenaire métier, mouvement ou document commercial n’est
-ajouté automatiquement par la livraison Phase 1A.
+Après revue de la Phase 1B, confirmer les classifications, portefeuilles clients,
+unités/facteurs réels et règles de réservation pour la Phase 1C. Tester les modèles
+d’import avec un extrait autorisé du catalogue réel. Aucun stock, mouvement ni
+document commercial n’est ajouté automatiquement. La Phase 1C n’est pas commencée.
