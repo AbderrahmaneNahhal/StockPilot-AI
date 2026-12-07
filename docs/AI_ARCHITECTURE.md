@@ -1,8 +1,14 @@
 # Architecture IA cible
 
-**Phase 2.0 · 5 décembre 2026.** Cette cible prolonge le monolithe modulaire.
-Les éléments IA sont des propositions. Statuts et critères de bascule figurent
-dans [les ADR](AI_TECHNOLOGY_DECISIONS.md).
+**Phase 2.3 · 7 décembre 2026.** Le monolithe modulaire FastAPI, React,
+TypeScript et PostgreSQL 17 conserve ses règles, son authentification et ses
+transactions. Les extensions pgvector et pg_trgm sont installées dans la pile
+principale. La recherche vectorielle exacte reste le choix du pilote. Le
+worker, la compréhension des commandes et les écrans de revue restent des
+cibles de réalisation. Le laboratoire `ai_lab/` versionne les expériences
+séparément du backend.
+[Rapport de bascule](PHASE_2_3_REPORT.md) ·
+[Registre des décisions](AI_TECHNOLOGY_DECISIONS.md)
 
 ## Vue globale
 
@@ -19,7 +25,7 @@ flowchart LR
     DOC --> PG[("PostgreSQL · métier, ACL, tâches, audit")]
     APP --> PG
     SEARCH --> PG
-    SEARCH --> V[("Embeddings versionnés · candidat pgvector")]
+    SEARCH --> V[("Embeddings versionnés · pgvector exact")]
     DOC --> OBJ[("Fichiers privés · volume local")]
     DOC --> W["Worker séparé · CPU et mémoire bornés"]
     W --> OBJ
@@ -154,6 +160,12 @@ apportent des preuves séparées. Les variantes quasi identiques restent
 distinctes. Les photos multiples par SKU sont un besoin de collecte et une
 évolution du modèle média actuel.
 
+Ajouter les alias métier autorisés au lexical pg_trgm. Une correction validée
+peut proposer un alias, avec preuve, langue, contexte fournisseur, modèle,
+révision et date de validation. Détecter les conflits entre SKU, variantes et
+conditionnements avant activation. Garder les alias révocables. Geler l’instantané
+d’alias de chaque expérience et exclure les corrections des jeux tenus à part.
+
 Agrégation par article en limitant l’avantage des SKU plus photographiés.
 Appliquer les filtres ACL/catégorie/emplacement en amont, puis vérifier le
 disponible et le conditionnement en SQL au moment de servir. Le disponible
@@ -163,6 +175,24 @@ une confirmation opérateur ou une demande de nouvelle photo pour les ambiguït�
 La classification supervisée peut reconnaître une famille stable. La recherche
 par proximité accepte de nouvelles références sans réentraîner une tête à
 4 000 classes et constitue la cible initiale.
+
+## Commandes multicanaux et prédiction sélective
+
+Recevoir un message WhatsApp copié manuellement, un PDF commercial, une facture,
+un bon de livraison, une liste photographiée ou une photo de produit. Conserver
+la preuve source et les segments FR, arabe, Darija Latin et mixtes. Produire
+des propositions structurées de SKU, quantités et conditionnements, avec
+preuve et liste courte de candidats. Les règles Decimal, le catalogue, les
+alias validés et les contraintes d’unités bornent la proposition.
+
+Évaluer les ambiguïtés à partir des preuves, de la marge entre voisins,
+du désaccord entre modalités et des incohérences métier. Ajuster les
+seuils sur un jeu indépendant. Le score déclaré par un LLM est un signal
+brut. À faible couverture des preuves, s’abstenir ou proposer une question
+ciblée, par exemple préciser l’unité ou choisir entre deux variantes. Un
+agent de clarification est un candidat ultérieur après mesure d’un workflow
+déterministe. L’identité, les droits et l’approbation d’écriture appartiennent
+au serveur et à l’opérateur.
 
 ## RAG et outils métier
 
@@ -230,8 +260,11 @@ MCP apporte une interface standard de découverte/contrat pour un second client
 autonome autorisé. En interne, les outils Python et API typées sont plus simples.
 Si MCP est retenu, choisir une révision de protocole, authentification et
 audience dédiées, liste fermée d’outils et séparation lecture/approbation.
-Ni le protocole ni LangGraph ne remplacent les règles métier. Aucun accès
-arbitraire SQL en écriture et aucun outil de mutation initialement.
+Publier une liste fermée de contrats typés. Le worker et les agents
+n’exécutent aucun SQL arbitraire généré, en lecture comme en écriture. Le
+serveur résout l’identité à partir de la session et recontrôle les droits
+du cas d’usage au moment de l’exécution. Toute mutation dérivée de l’IA
+exige une validation humaine liée à la révision et à son contenu.
 [Spécification MCP 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25) · [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
 
 ## Persistance, index et files
@@ -253,6 +286,14 @@ FastAPI répond par état de tâche et polling borné. Les métriques comprennen
 âge et profondeur de file, temps par page et étape, échecs, CPU/mémoire I/O,
 p95 métier et coûts externes. Codes de logs et IDs de corrélation suffisent
 pour l’observabilité courante. Extraits, secrets et jetons sont exclus des logs.
+
+Le bail porte un jeton unique de tentative. Seul le titulaire du bail courant
+peut publier le résultat s’il présente la révision source attendue. Reprendre
+les baux expirés après un arrêt. Une clé d’idempotence unique empêche le double
+effet lors d’une republication. Borner CPU, mémoire, taille de fichiers,
+durée, connexions et nombre de tentatives. Le rôle SQL du worker accède à
+ses tâches et aux lectures explicitement autorisées. Les écritures métier
+passent par les services transactionnels existants sous identité humaine.
 
 Volume privé et fichiers adressés par clé opaque pour un seul hôte. Écrire par
 staging et promotion, garder un état d’intégrité et auditer les références
@@ -286,6 +327,14 @@ ruptures et demande non observée. Les volumes sont exprimés en unités stables
 Le solveur reçoit les capacités et inventaires autorisés à une date donnée,
 prend en compte les commandes déjà confirmées et évalue les scénarios de ventes
 directes. Il explique ses contraintes, son temps limite et la qualité de solution.
+Préparer un journal minimal avec type d’événement, dates de survenue et de
+saisie, canal, SKU, conditionnement, quantités, emplacement ou tournée,
+référence métier et lien de correction. Émettre dans la transaction métier ou
+dans une boîte d’envoi atomique, avec identifiant stable. Les événements
+confirmés alimentent ensuite les instantanés à date. La prévision, les
+anomalies et l’optimisation sont conditionnées à une profondeur et une
+qualité d’historique suffisantes. Flutter et le catalogue B2B restent dans
+la trajectoire produit.
 La roadmap et les données nécessaires sont dans [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md).
 
 Pour Flutter, prévoir API versionnée, file locale de commandes idempotentes et

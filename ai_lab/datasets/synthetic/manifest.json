@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "dataset_id": "stockpilot-phase21-fixtures",
+  "version": "1.0.0",
+  "annotation_version": "1.0.0",
+  "origin": "synthetic",
+  "purpose": "Tester le format et les contrôles du laboratoire",
+  "provenance": "Exemples pédagogiques inventés pour la phase 2.1",
+  "authorization": {"status": "synthetic_fixture", "external_sharing": false},
+  "pseudonymized": false,
+  "quality_review_ref": "ai_lab/tests/test_validate_dataset.py",
+  "records": "examples.jsonl",
+  "records_sha256": "1f9eba6003bdfa0e4410fe3929cfd80f1c26bf29e59422f6cbb42e5adaa3b956"
+}

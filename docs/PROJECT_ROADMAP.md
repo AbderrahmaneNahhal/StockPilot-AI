@@ -1,6 +1,6 @@
 # Roadmap StockPilot AI
 
-**5 décembre 2026.** Cette roadmap reflète l’audit 2.0. Les numéros historiques
+**7 décembre 2026.** Cette roadmap intègre la bascule PostgreSQL et pgvector. Les numéros historiques
 0–10 sont conservés et la phase visuelle est découpée en 2A et 2B. Les jalons
 suivent des critères de passage et la disponibilité des données. Les
 estimations sont des ordres de grandeur pour une personne, hors attente
@@ -16,19 +16,23 @@ d’accès aux données, recette grossiste et calendrier de soutenance.
 | 1C · Stocks | Livrée. Registre, inventaires, transferts, réservations et camion. | Recette terrain, décision sur archivage de produits ayant un solde et exploitation de l’historique. |
 | Recette 1B/1C | 27 scénarios Chromium, 136 backend, 55 frontend lors de la dernière recette. | Maintenir la référence de test et ajouter des droits par objet selon nouveaux parcours. |
 | 2.0 · Architecture | Audit, architecture, ADR, protocole et roadmap remis. | Valider le corpus autorisé et l’enveloppe de calcul du pilote. |
+| 2.1 · Qualification | Laboratoire CPU/CUDA, restaurations PostgreSQL 17 et mesures pgvector exact sur copies. Fixtures et collecte préparées. | Autoriser le corpus et valider l’axe académique. |
+| 2.2 · Répétition | Tri validé par le propriétaire, copies isolées, recette et retour arrière vérifiés. | Validation du corpus pour 2A. |
+| 2.3 · Bascule | PostgreSQL 17 Debian, pgvector et pg_trgm sur la pile principale. Graphe Alembic consolidé. | Maintenir les sauvegardes et la procédure de reprise. |
 
 Référence de preuve [rapport E2E](PHASE_1B_1C_E2E_REPORT.md) et
-[audit](PHASE_2_0_ARCHITECTURE_AUDIT.md).
+[audit 2.0](PHASE_2_0_ARCHITECTURE_AUDIT.md), [qualification 2.1](PHASE_2_1_REPORT.md) et
+[bascule 2.3](PHASE_2_3_REPORT.md).
 
 ## Module d’IA générative
 
 | Jalon | Priorité, dépendances et données | Sortie mesurable | Repli | Effort indicatif |
 | --- | --- | --- | --- | --- |
-| 2A.1 · Corpus et règles | Prioritaire. Autoriser 40–60 pièces FR/AR stratifiées. Annoter champs, lignes, unités, preuves et gabarits. Confirmer qui peut déposer et valider. | Manifeste et splits signés, champs critiques et attentes opérateur définis, baseline manuelle. | Documents entièrement fictifs pour interfaces et tests. Restreindre la généralisation annoncée. | 3–7 jours + collecte |
+| 2A.1 · Corpus et règles | Prioritaire. Autoriser 40–60 pièces et constituer un lot de commandes FR/arabe/Darija Latin/mixtes, dont WhatsApp copié manuellement. Annoter champs, unités, preuves, gabarits et ambiguïtés. | Manifeste et splits entraînement/validation/calibration/test gelés, champs critiques définis et saisie humaine mesurée. | Fixtures fictives pour interfaces et tests. Restreindre la généralisation annoncée. | 3–7 jours + collecte |
 | 2A.2 · Lecture PDF/image | Prioritaire. Dépôt privé, historique, lecture native, OCR CPU et tâches durables. Limites uploads et artefacts dimensionnées. | Récupération sans effet doublé, métriques E1 par strate, charge métier acceptée, dossier consultable par utilisateur autorisé. | Réduire concurrence ou limiter à PDF natifs et scans lisibles avec saisie manuelle. | 1–2 semaines |
 | 2A.3 · Revue de pièce | Prioritaire. Validation des champs et lignes, références/catalogue, preuves et contrôle fournis. | Parcours E2E fichier réel autorisé ou fictif → revue → brouillon approuvé. Zéro commande stock et ACL testées, exactitude critique et corrections mesurées. | Saisie structurée et lien vers la page source pour toute ambiguïté. | 1–2 semaines |
 | 2A option · Layout avancé/VLM | Sur preuves E1. Tables difficiles, arabe ou photos bruitées, préférence aux régions difficiles. | Gain mesuré sur erreurs critiques et temps de correction dans le budget CPU/GPU/coût. | OCR structuré et revue humaine. | 3–7 jours de comparaison |
-| 2B · Recherche multimodale | Priorité académique après 2A stable. Collecter photos, variantes et requêtes, coder la baseline exacte et lexicale puis E2/E3. | Top-K explicable avec conditionnement, abstention sur inconnus, Recall@K et faux rapprochements publiés. | Code interne, référence fournisseur et lexique. Réserver ANN et second service aux mesures favorables. | 1–2 semaines + collecte |
+| 2B · Recherche hybride et multimodale | Après 2A stable. Collecter photos et variantes, mesurer exact + pg_trgm + alias, puis texte et vision. S’appuyer sur pgvector déjà disponible. | Top-K explicable avec conditionnement, abstention sur inconnus, Recall@K et faux rapprochements publiés. | Code interne, référence fournisseur et lexique. Réserver ANN et second service aux mesures favorables. | 1–2 semaines + collecte |
 | 3 · RAG sourcé | Priorité académique. Procédures, doc et preuves autorisées, ACL et citations validées. Peut progresser sur documentation pendant collecte photo. | Comparaison extractif/local et distant autorisé au besoin. Cibles E4, aucun accès croisé et valeurs stock issues des services. | Extraits et lectures structurées dans l’interface. | 1–2 semaines |
 | 4 · Assistant à outils | Limité à un cas utile, par exemple expliquer une rupture avec procédure et stocks. Dépend des lectures typées, de 3 et du test E5. | outils bornés, refus d’accès, reprise sans doublon. LangGraph ou MCP restent conditionnels à un usage démontré. | Workflow déterministe ou bouton de lecture métier. | 3–7 jours |
 | 5 · Démonstration et évaluation | Préparer la soutenance du module génératif avec étapes 2A, 2B et 3 au niveau validé. | Scripts de mesure, récit action–preuve–correction humaine, métriques et limites, démo reproductible sans exposition de données réelles. | Mode hors ligne sur corpus fictif avec extraits, recherche et revue humaine. | 3–5 jours |
@@ -37,31 +41,35 @@ Référence de preuve [rapport E2E](PHASE_1B_1C_E2E_REPORT.md) et
 
 | Jalon | Priorité, dépendances et données | Sortie mesurable | Repli |
 | --- | --- | --- | --- |
-| M2.1 · Données et simulateur | En parallèle de 2A pour la conception. Inventorier papier, définir événements demandés/servis, unités, ruptures, coût et capacité. | Générateur versionné, scénarios de référence, baselines et détection des plans infaisables. | Réduire à une simulation transparente si le papier est indisponible. |
-| M2.2 · Chargement sous incertitude | Contribution principale après M2.1. Comparer point, scénarios et terme de risque sous contraintes communes. | Protocole gelé, comparaison appariée, temps solveur et faisabilité, effets et incertitudes publiés. | Glouton auditable ou solveur ponctuel si la variante robuste échoue aux critères. |
-| 6 · Commerce avancé | Prioriser achats/réceptions et capture des commandes/ventes pour la collecte réelle. Prix par client/quantité, documents, paiements, créances et retours par sous-jalons. | Transactions sûres et idempotentes, unités et prix figés dans l’historique, paiements et retours réconciliés, audit et non-régression. | Digitalisation contrôlée minimale et exports datés, sans déployer les actes financiers incomplets. |
+| M2.1 · Commandes et corpus | Valider le périmètre et la littérature avec l’encadrement. Couvrir WhatsApp, documents, photos et langues du commerce, avec groupes et splits indépendants. | Corpus autorisé, erreurs critiques définies, baselines de saisie et de rapprochement publiées. | Réduire le périmètre aux canaux et strates suffisamment représentés. |
+| M2.2 · Risque et clarification | Comparer hybride, alias appris, adaptation légère, prédiction sélective et clarification. Fixer la politique sur calibration indépendante. | Courbes risque-couverture, erreurs critiques, coût de revue, incertitudes et comparaison par langue/canal. | Workflow de revue et clarification déterministe. |
+| 6 · Commerce avancé | Prioriser achats/réceptions et capture des commandes/ventes pour la collecte réelle. Prix, documents, paiements, créances et retours par sous-jalons. | Transactions idempotentes, unités et prix figés, retours réconciliés. Journal minimal des commandes, ventes, ruptures, retours et événements de tournée. | Digitalisation contrôlée minimale et exports datés, sans déployer les actes financiers incomplets. |
 | 7 · Distribution mobile | Après services commerce et gouvernance du stock camion. Flutter, sync et conflits, tournée et clôture. | Tests hors connexion, reconnexion, doublons et révocation. Préparation/vente/retours alignés sur droits et contraintes réels. | Web responsive en ligne pour workflows déjà disponibles. |
 | 8 · Catalogue client B2B | Après commandes et prix autorisés, rattachement compte–client et tests croisés. | Prix/commandes et documents strictement isolés, parcours panier, suivi et accès révoqué vérifiés. | Vue catalogue sans prix négociés, si elle est autorisée, ou profil actuel. |
-| 9 · Décisionnel et évaluation réelle | Données temporelles suffisantes de 6/7, relevés de ruptures, ventes et saison. Connecter M2.2 et tester en conseil. | Validation glissante contre baselines puis observation prospective. Anomalies, réapprovisionnement et recommandations traçables. | Indicateurs déterministes et règles de seuil, résultats scientifiques synthétiques clairement identifiés. |
+| 9 · Décisionnel et évaluation réelle | Après historique suffisant de 6/7. Prévision de la demande, anomalies, réapprovisionnement et chargement du camion sous incertitude. | Validation glissante contre baselines puis observation prospective. Protocole et mesures de la phase 2.0 conservés pour le chargement. | Indicateurs déterministes et règles de seuil, simulations clairement identifiées. |
 | 10 · Terrain | Candidats validés, contrat d’hébergement, droits, sécurité et démarche utilisateur. | Restauration répétée, sauvegarde, observabilité, validation matérielle et humaine, procédure de support et de bascule. | Déploiement local et pilote restreint sur données autorisées. |
 
 ```mermaid
 flowchart LR
     S["Socle 0 → 1C et recette"] --> A["2.0 · audit"]
-    A --> D["2A · pièces et revue"]
-    A --> C["M2.1 · collecte et simulateur"]
+    A --> A1["2.1 · qualification isolée"]
+    A1 --> A2["2.2 · répétition et tri"]
+    A2 --> A3["2.3 · bascule PostgreSQL et pgvector"]
+    A3 --> D["2A · pièces, commandes et revue"]
+    A1 --> C["M2.1 · corpus des commandes"]
     D --> V["2B · recherche multimodale"]
     D --> R["3 · RAG et citations"]
     R --> G["4 · assistant à outils"]
     D --> E["5 · soutenance générative"]
     V --> E
     G -.-> E
-    C --> M["M2.2 · chargement sous incertitude"]
+    C --> M["M2.2 · risque et clarification"]
+    V --> M
     S --> B["6 · commerce et collecte numérique"]
     B --> F["7 · Flutter et distribution"]
     B --> W["8 · B2B"]
     B --> L["9 · évaluation décisionnelle réelle"]
-    M --> L
+    M --> E
     F -.-> L
     L --> T["10 · pilote terrain"]
 ```
@@ -77,13 +85,12 @@ flowchart LR
 - Si la démonstration doit être raccourcie, garder le parcours de pièce
   sourcée, la recherche à candidats et le RAG sur documentation. Les agents
   multiples, MCP et le commerce avancé restent optionnels pour cette démo.
-- Pour le Master 2, figer rapidement l’hypothèse, les baselines, la définition
-  du coût et les groupes de test. Éviter de retarder l’expérience en attendant
-  une application de vente complète. Comparer simulation et réel en deux chapitres.
+- Pour le Master 2, valider l’axe avec l’encadrement et figer l’hypothèse,
+  les baselines, le coût des erreurs et les groupes de calibration et de
+  test. Les résultats de simulation logistique restent documentés à part.
 
-**Prochaine étape concrète.** Constituer un lot autorisé de pièces FR/AR
-stratifiées et une grille d’annotation des champs critiques. Puis, dans
-une Phase 2A autorisée, chronométrer la saisie de référence et comparer
-extraction native et OCR CPU sur le même lot. En parallèle, cadrer la
-collecte temporelle et les contraintes du camion avec le grossiste.
+**Prochaine étape.** Dans la fenêtre approuvée pour 2A, constituer un lot
+autorisé de pièces et commandes FR/arabe/Darija Latin/mixtes, puis
+chronométrer la saisie de référence et comparer extraction native et OCR
+CPU. Cadrer la collecte du journal commercial avec le grossiste.
 [Critères de l’expérience E1](AI_EXPERIMENTATION_PLAN.md#3-expériences-ia-générative)

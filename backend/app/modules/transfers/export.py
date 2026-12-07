@@ -1,7 +1,6 @@
 import json
 from sqlalchemy import select
 from app.core.domain import audit, commit
-from app.modules.catalog.models import Product
 from app.modules.catalog.repository import product_page
 from app.modules.partners.models import Customer, Supplier, ProductSupplier
 from app.modules.partners.service import contact_page
@@ -22,11 +21,11 @@ def export_data(session, kind, file_format, actor, filters):
             category_id=filters.get("category_id"),
             brand_id=filters.get("brand_id"),
             status=filters.get("status", "active"),
-            sort="sku",
+            sort=filters.get("sort", "sku"),
         )
         suppliers = {item.id: item.code for item in session.scalars(select(Supplier))}
         links = {}
-        for link in session.scalars(select(ProductSupplier)):
+        for link in session.scalars(select(ProductSupplier).order_by(ProductSupplier.created_at, ProductSupplier.id)):
             links.setdefault(link.product_id, []).append(link)
         for item in items:
             packages = {package.id: package for package in item.packagings}
@@ -105,7 +104,7 @@ def export_data(session, kind, file_format, actor, filters):
             **{
                 key: value
                 for key, value in filters.items()
-                if key in {"q", "status", "city", "country", "customer_type", "classification"}
+                if key in {"q", "status", "city", "country", "customer_type", "classification", "sort"}
             }
         )
         for item in items:
@@ -140,7 +139,7 @@ def export_codes(session, actor, file_format, filters):
         category_id=filters.get("category_id"),
         brand_id=filters.get("brand_id"),
         status=filters.get("status", "active"),
-        sort="sku",
+        sort=filters.get("sort", "sku"),
     )
     if total > 10000:
         from fastapi import HTTPException

@@ -8,11 +8,18 @@ Projet académique de cinquième année d’ingénierie Big Data et IA et de Mas
 L’objectif est une application exploitable sur le terrain ; la réutilisation dans
 le projet d’innovation reste soumise aux règles académiques applicables.
 
-## État actuel : Phase 1C — Stocks et logistique
+## État actuel · Phase 2.3
 
-Recette automatisée 1B/1C : **27 scénarios Playwright Chromium headless réussis**,
-avec **136 tests backend et 55 tests frontend**. Les validations humaines et
-matérielles restent distinctes. Voir [le rapport E2E](docs/PHASE_1B_1C_E2E_REPORT.md).
+La pile principale utilise **PostgreSQL 17.12 avec pgvector 0.8.7 et
+pg_trgm 1.6**. Le catalogue métier de la phase 1C conserve ses données et
+utilise un tri déterministe. La pile PostgreSQL Alpine historique demeure
+arrêtée et ses volumes sont conservés. L’intégration fonctionnelle de l’IA
+est prévue dans les phases suivantes.
+[Rapport de bascule](docs/PHASE_2_3_REPORT.md)
+
+La recette automatisée de la phase 2.3 compte **141 tests backend**,
+**55 tests frontend** et **27 scénarios Chromium**. La recette historique
+reste documentée. [Rapport E2E 1B/1C](docs/PHASE_1B_1C_E2E_REPORT.md)
 Relance depuis la racine :
 `.\backend\.venv\Scripts\python.exe scripts/run_e2e.py`.
 L’exécuteur crée une nouvelle base fictive isolée et conserve les données principales.
@@ -47,7 +54,7 @@ Les résultats d’exécution et limites de validation figurent dans
 ## Architecture et stack
 
 Monolithe modulaire Python 3.11, FastAPI, Pydantic Settings, SQLAlchemy 2,
-Psycopg 3, Alembic et PostgreSQL 17. Interface React 19, TypeScript 5.9,
+Psycopg 3, Alembic et PostgreSQL 17 avec pgvector. Interface React 19, TypeScript 5.9,
 Vite 7 et Tailwind CSS 4. Tests Pytest et Vitest/Testing Library. Les versions
 résolues sont enregistrées dans `backend/requirements*.lock` et
 `frontend/package-lock.json` ; les contraintes de mise à jour restent séparées.
@@ -57,7 +64,7 @@ flowchart LR
     Browser[Navigateur] --> Web[React / Vite ou Nginx]
     Web -->|/api/v1| API[FastAPI]
     API --> Services[Services métier futurs]
-    API --> DB[(PostgreSQL)]
+    API --> DB[(PostgreSQL 17 · pgvector · pg_trgm)]
     Services -.-> AI[Adaptateurs IA futurs]
     AI -.-> Q[(Qdrant optionnel)]
     AI -.-> M[(MinIO optionnel)]
@@ -86,7 +93,10 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 $Python311 = "$env:LOCALAPPDATA\Python\pythoncore-3.11-64\python.exe"
 & $Python311 scripts/init_secrets.py
 docker compose config --quiet
-docker compose up --build -d --wait
+docker compose build backend frontend
+docker compose up -d --wait postgres
+docker compose run --rm --no-deps backend alembic upgrade head
+docker compose up -d --wait
 docker compose ps
 .\scripts\verify-stack.ps1
 ```
@@ -104,9 +114,18 @@ d’exécution du système. Ne pas écraser un `.env` personnalisé existant.
 | API vivante | http://localhost:8000/api/v1/health |
 | API et PostgreSQL prêts | http://localhost:8000/api/v1/ready |
 
-Les ports sont configurables dans `.env`. Compose attend PostgreSQL, applique
-Alembic, démarre l’API et attend sa readiness avant le frontend. Le frontend
-Docker est compilé et servi par Nginx, avec proxy vers le backend.
+Les ports sont configurables dans `.env`. Les commandes de migration
+s’exécutent lors de l’initialisation ou d’une montée de version.
+Au démarrage, le backend contrôle la révision avec
+`alembic current --check-heads`. Une stack déjà migrée se relance avec
+`docker compose up -d`. Nginx sert le frontend et relaie l’API.
+
+Le projet officiel `stockpilot-ai-pgvector` utilise
+`stockpilot-ai-pgvector_postgres_data` et
+`stockpilot-ai-pgvector_product_images`. Pour arrêter les services,
+utiliser `docker compose stop`. Les sauvegardes se font depuis la racine
+avec `py -3.11 scripts/qualify_postgres.py backup --source pgvector`.
+[Sauvegardes et retour arrière](docs/PHASE_2_1_POSTGRES_RUNBOOK.md)
 
 Créer ensuite le **premier administrateur**, avec saisie masquée du mot de passe :
 
@@ -118,7 +137,8 @@ Aucun administrateur n’est créé automatiquement. La clé `.secrets/jwt.key` 
 aléatoire et ignorée par Git ; `init_secrets.py` préserve une clé déjà présente et
 ne modifie pas `.env`. Connexion dans l’interface après création du compte.
 
-Pour une démonstration explicitement fictive (facultative, 30 produits idempotents) :
+Sur une instance dédiée à la démonstration, les données fictives peuvent être
+chargées avec cette commande idempotente :
 
 ```powershell
 docker compose exec backend python -m app.cli seed-demo --confirm-fictitious
@@ -127,8 +147,8 @@ docker compose exec backend python -m app.cli seed-demo --confirm-fictitious
 ```powershell
 # Services IA préparés, non utilisés par l’application actuelle
 docker compose --profile ai up --build -d
-# Arrêt conservant les données
-docker compose down
+# Arrêt conservant les conteneurs et leurs volumes
+docker compose stop
 ```
 
 ## Démarrage natif et tests
@@ -157,7 +177,8 @@ Sur cette machine, utiliser le chemin Python 3.11 indiqué dans
 - [Cahier des charges](docs/CAHIER_DES_CHARGES.md) : faits terrain, périmètre et hypothèses.
 - [Architecture](docs/ARCHITECTURE.md) : décisions, diagrammes et sécurité.
 - [Règles métier](docs/BUSINESS_RULES.md) : invariants à implémenter et valider.
-- [Roadmap](docs/ROADMAP.md) : phases 0 à 10 et dépendances.
+- [Roadmap du projet](docs/PROJECT_ROADMAP.md)
+- [Bascule PostgreSQL et pgvector](docs/PHASE_2_3_REPORT.md)
 - [Développement](docs/DEVELOPMENT.md) : Windows, Docker, tests et conventions.
 - [Rapport Phase 0](docs/PHASE_0_REPORT.md) : résultats réellement exécutés.
 - [Authentification](docs/AUTHENTICATION.md) : sessions, CSRF et permissions.

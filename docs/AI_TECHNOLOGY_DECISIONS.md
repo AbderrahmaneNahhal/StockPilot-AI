@@ -7,6 +7,29 @@ aucun changement de l’application. Les documentations et cartes liées ont ét
 consultées à cette date. Les versions citées désignent les variantes comparées,
 pas une prescription d’installer leur dernière release.
 
+## Décision opérationnelle de phase 2.3 · 7 décembre 2026
+
+Le propriétaire a validé le tri du catalogue et autorisé la bascule.
+PostgreSQL 17.12 avec pgvector 0.8.7 et pg_trgm 1.6 devient la pile
+principale. La révision d’extension rejoint le graphe Alembic métier.
+L’ADR-04 conserve la recherche exacte comme référence du pilote.
+[Rapport de bascule](PHASE_2_3_REPORT.md)
+
+## Révisions de la phase 2.1 · 6 décembre 2026
+
+| Décision | Statut et déclencheur |
+| --- | --- |
+| ADR-01 à 03 · Socle, tâches et fichiers | **Retenu pour la conception.** Monolithe modulaire, worker indépendant borné avec file PostgreSQL durable, stockage privé local. La restauration base/médias est **validée techniquement sur deux copies**. Aucun nouveau service Redis, Celery, Kafka, Kubernetes ou microservice requis. MinIO et Qdrant restent des options historiques du profil expérimental. |
+| ADR-04 · Recherche | **pgvector 0.8.7 et pg_trgm 1.6 validés en environnement isolé.** Priorité à PostgreSQL 17 et au Top-K exact, avec lexique exact, trigrammes, alias, texte et vision. HNSW, IVFFlat et Qdrant attendent une contrainte mesurée. **La bascule de la pile principale requiert un accord du propriétaire.** |
+| ADR-05 à 08 · Laboratoire et modèles | **PyTorch CPU et CUDA 12.6 qualifiés localement.** Le GPU reste facultatif. Poids, scripts, révisions, manifestes, résultats et licences par campagne hors runtime métier. Les moteurs OCR, encodeurs, VLM et LLM restent des candidats. |
+| ADR-09 et 10 · Clarification, droits, preuves | **Retenu pour la conception.** Commencer avec un workflow borné et des outils typés sous identité serveur. LangGraph et MCP restent candidats pour un scénario agentique pertinent ou une exigence académique démontrée. Validation humaine obligatoire avant toute mutation métier. |
+| ADR-11 · Axe de recherche | **Hypothèse scientifique à valider avec l’encadrement.** Compréhension multimodale et multilingue des commandes commerciales avec automatisation à risque contrôlé. Mesurer erreurs critiques, ambiguïtés, abstention, qualité d’une clarification et courbes risque-couverture. Adapter un petit modèle seulement après baseline et analyse des erreurs. |
+| ADR-12 · Journal commercial | **Retenu pour la conception.** Collecter commandes, ventes, ruptures, retours et tournées avec date de disponibilité. La prévision, la détection d’anomalies et l’optimisation logistique attendent des séries suffisamment complètes. |
+
+Les entrées datées de la phase 2.0 ci-dessous conservent la justification
+des options. La section 2.1 fait foi pour l’ordre des travaux.
+[Résultats](PHASE_2_1_REPORT.md) · [Runbook](PHASE_2_1_POSTGRES_RUNBOOK.md)
+
 ## ADR-01 — Monolithe métier et frontières
 
 **Statut retenu.** Conserver FastAPI/SQLAlchemy 2/PostgreSQL 17 et React/TypeScript.

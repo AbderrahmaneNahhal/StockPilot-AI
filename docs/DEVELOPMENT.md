@@ -131,13 +131,17 @@ docker desktop start
 .\backend\.venv\Scripts\python.exe scripts/init_secrets.py
 docker compose config --quiet
 docker compose --profile ai config --quiet
-docker compose up --build -d --wait
+docker compose build backend frontend
+docker compose up -d --wait postgres
+docker compose run --rm --no-deps backend alembic upgrade head
+docker compose up -d --wait
 docker compose ps
 docker compose logs --tail 60 backend
 ```
 
-Compose ne crée pas automatiquement des données métier. La baseline Alembic est
-appliquée avant Uvicorn. Les volumes persistent après `docker compose down`.
+L’étape Alembic prépare le schéma PostgreSQL 17 avec pgvector. Uvicorn démarre
+après le contrôle de la révision. Sur une pile déjà migrée, `docker compose up -d`
+suffit. Les volumes persistent après `docker compose stop`.
 Ne pas supprimer les volumes sans intention explicite de perdre leurs données.
 Modifier le mot de passe `.env` ne modifie pas celui d’un volume PostgreSQL déjà
 initialisé : utiliser une procédure de rotation appropriée.

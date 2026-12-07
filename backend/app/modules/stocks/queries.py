@@ -1,7 +1,7 @@
 from decimal import Decimal
-from sqlalchemy import select, func, and_, or_, true, text
-from app.core.domain import normalize_name
-from app.modules.catalog.models import Product, ProductPackaging, Barcode
+from sqlalchemy import select, func, and_, true, text
+from app.modules.catalog.models import Product, ProductPackaging
+from app.modules.catalog.repository import product_search
 from .service import exact_quantities
 from .models import (
     StockBalance as B,
@@ -35,15 +35,7 @@ def scope(actor):
 
 def search(query, q):
     if q:
-        query = query.where(
-            or_(
-                Product.name_key.contains(normalize_name(q), autoescape=True),
-                Product.sku.ilike("%" + q.replace("%", r"\%").replace("_", r"\_") + "%"),
-                Product.id.in_(
-                    select(ProductPackaging.product_id).join(Barcode).where(Barcode.value == q)
-                ),
-            )
-        )
+        query = query.where(product_search(q))
     return query
 
 
@@ -131,8 +123,11 @@ def stock_page(
         query = query.where(rows.c.reserved > 0)
     total = session.scalar(select(func.count()).select_from(query.subquery()))
     items = []
+    sort = [rows.c.sku.collate("C"), rows.c.product_id]
+    if not global_stock:
+        sort.append(rows.c.location_id)
     for row in session.execute(
-        query.order_by(rows.c.sku).offset((page - 1) * page_size).limit(page_size)
+        query.order_by(*sort).offset((page - 1) * page_size).limit(page_size)
     ).mappings():
         item = dict(row)
         item["physical"] = row["saleable"] + row["damaged"] + row["quarantine"]

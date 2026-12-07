@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 
-from app.core.domain import Page, audit, commit
+from app.core.domain import NameSort, Page, ProductSort, audit, commit
 from app.modules.auth.permissions import CatalogReader, CatalogWriter, Database
 from app.modules.catalog import repository, service
 from app.modules.catalog.images import image_path, remove_file, replace_image
@@ -35,7 +35,7 @@ def list_products(
     category_id: UUID | None = None,
     brand_id: UUID | None = None,
     status: Literal["active", "archived", "all"] = "active",
-    sort: Literal["name", "sku", "newest"] = "name",
+    sort: ProductSort = "name",
 ):
     if actor.role == "SALES_AGENT" and status != "active":
         raise HTTPException(403, "Les archives sont réservées aux gestionnaires.")
@@ -197,11 +197,12 @@ def taxonomy_router(prefix: str, model: type[Category] | type[Brand]) -> APIRout
         page_size: int = Query(30, ge=1, le=100),
         q: str = Query("", max_length=120),
         status: Literal["active", "archived", "all"] = "active",
+        sort: NameSort = "name",
     ):
         if actor.role == "SALES_AGENT" and status != "active":
             raise HTTPException(403, "Archives réservées aux gestionnaires.")
         items, total = repository.taxonomy_page(
-            session, model, page=page, page_size=page_size, q=q, status=status
+            session, model, page=page, page_size=page_size, q=q, status=status, sort=sort
         )
         return {"items": items, "total": total, "page": page, "page_size": page_size}
 

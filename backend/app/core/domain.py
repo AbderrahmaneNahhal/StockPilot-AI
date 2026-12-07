@@ -1,6 +1,6 @@
 import unicodedata
 from functools import wraps
-from typing import Generic, TypeVar
+from typing import Generic, Literal, TypeVar
 from uuid import UUID
 
 from fastapi import HTTPException
@@ -11,6 +11,8 @@ from sqlalchemy.orm import Session
 from app.core.models import AuditEvent
 
 T = TypeVar("T")
+NameSort = Literal["name", "name_desc"]
+ProductSort = Literal["name", "name_desc", "sku", "sku_desc", "newest"]
 
 
 class InputSchema(BaseModel):
@@ -32,6 +34,15 @@ def normalize_name(value: str) -> str:
             if not unicodedata.combining(char)
         ).split()
     )
+
+
+def name_order(name_key, item_id, sort: NameSort):
+    # La clé est déjà normalisée par l'application. Une collation explicite
+    # fixe l'ordre de cette clé quel que soit le fournisseur de la base.
+    key = name_key.collate("C")
+    if sort == "name_desc":
+        return key.desc(), item_id.desc()
+    return key, item_id
 
 
 def audit(

@@ -1,4 +1,4 @@
-name: stockpilot-ai
+name: stockpilot-ai-pgvector
 
 # Développement local uniquement. Les identifiants littéraux de secours ci-dessous
 # sont des exemples publics fictifs, jamais des secrets de production.
@@ -6,7 +6,7 @@ name: stockpilot-ai
 
 services:
   postgres:
-    image: postgres:17-alpine
+    image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-stockpilot}
       POSTGRES_USER: ${POSTGRES_USER:-stockpilot}
@@ -40,7 +40,7 @@ services:
     secrets: [jwt_key]
     volumes:
       - product_images:/app/storage/products
-    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    command: ["sh", "-c", "alembic current --check-heads && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     depends_on:
@@ -102,9 +102,11 @@ services:
 
 volumes:
   postgres_data:
+    name: stockpilot-ai-pgvector_postgres_data
   qdrant_data:
   minio_data:
   product_images:
+    name: stockpilot-ai-pgvector_product_images
 
 secrets:
   jwt_key:

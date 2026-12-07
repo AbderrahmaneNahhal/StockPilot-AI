@@ -2,7 +2,7 @@ from typing import Literal
 from uuid import UUID
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import select, func
-from app.core.domain import Page, audit, commit
+from app.core.domain import NameSort, Page, audit, commit
 from app.modules.auth.permissions import CustomerReader, CustomerWriter, SupplierManager, Database
 from app.modules.partners import service
 from app.modules.partners.models import Customer, Supplier, ProductSupplier
@@ -38,6 +38,7 @@ def customers(
     city: str = Query("", max_length=120),
     customer_type: Literal["", "INDIVIDUAL", "PROFESSIONAL"] = "",
     classification: str = Query("", max_length=80),
+    sort: NameSort = "name",
 ):
     if actor.role == "SALES_AGENT" and status != "active":
         raise HTTPException(403, "Archives clients réservées à l’administration.")
@@ -51,6 +52,7 @@ def customers(
         city=city,
         customer_type=customer_type,
         classification=classification,
+        sort=sort,
     )
     return {
         "items": [customer_view(item, actor) for item in items],
@@ -101,6 +103,7 @@ def suppliers(
     status: Literal["active", "archived", "all"] = "active",
     city: str = Query("", max_length=120),
     country: str = Query("", max_length=120),
+    sort: NameSort = "name",
 ):
     items, total = service.contact_page(
         session,
@@ -111,6 +114,7 @@ def suppliers(
         status=status,
         city=city,
         country=country,
+        sort=sort,
     )
     return {"items": items, "total": total, "page": page, "page_size": page_size}
 
@@ -161,7 +165,11 @@ def supplier_products(
     )
     total = session.scalar(select(func.count()).select_from(query.subquery())) or 0
     items = list(
-        session.scalars(query.order_by(Product.sku).offset((page - 1) * page_size).limit(page_size))
+        session.scalars(
+            query.order_by(Product.sku.collate("C"), Product.id)
+            .offset((page - 1) * page_size)
+            .limit(page_size)
+        )
     )
     return {"items": items, "total": total, "page": page, "page_size": page_size}
 

@@ -1,0 +1,23 @@
+# Projet et variables dédiés fournis par scripts/qualify_postgres.py.
+services:
+  postgres:
+    image: ${PHASE21_IMAGE:?Image PostgreSQL de qualification requise}
+    environment:
+      POSTGRES_DB: stockpilot_restore
+      POSTGRES_USER: stockpilot_qual
+      POSTGRES_PASSWORD: ${PHASE21_PASSWORD:?Mot de passe jetable requis}
+    ports:
+      - "127.0.0.1:${PHASE21_PORT:?Port de qualification requis}:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "stockpilot_qual", "-d", "stockpilot_restore"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    cpus: 2
+    mem_limit: 768m
+
+volumes:
+  postgres:
+  media:

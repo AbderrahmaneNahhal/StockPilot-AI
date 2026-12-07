@@ -40,3 +40,14 @@ id_ed25519
 *.sqlite
 *.sqlite3
 backend/storage/
+
+# Laboratoire IA : artefacts locaux et données commerciales
+ai_lab/.venv-*/
+ai_lab/datasets/private/
+ai_lab/datasets/raw/
+ai_lab/datasets/processed/
+ai_lab/models/
+ai_lab/results/
+ai_lab/wheels/
+data/backups/
+/AUDIT_PHASE_*.zip

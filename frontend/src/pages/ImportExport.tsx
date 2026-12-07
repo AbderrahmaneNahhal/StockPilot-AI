@@ -6,6 +6,7 @@ import { usePage } from "../hooks/usePage";
 import { useSession } from "../features/auth/SessionContext";
 import { ErrorMessage, Loading, Pagination } from "../components/feedback";
 import type { Page, Taxonomy } from "../types/catalog";
+import { productSortOptions } from "../types/catalog";
 
 interface Issue {
   row: number;
@@ -106,6 +107,8 @@ export function ImportExport() {
   );
   const [exportQ, setExportQ] = useState("");
   const [exportStatus, setExportStatus] = useState("active");
+  const [productExportSort, setProductExportSort] = useState("sku");
+  const [contactExportSort, setContactExportSort] = useState("name");
   const [exportCity, setExportCity] = useState("");
   const [exportCountry, setExportCountry] = useState("");
   const [exportCategory, setExportCategory] = useState("");
@@ -116,6 +119,7 @@ export function ImportExport() {
     format,
     q: exportQ,
     status: exportStatus,
+    sort: kind === "products" ? productExportSort : contactExportSort,
     city: exportCity,
     country: exportCountry,
     customer_type: exportType,
@@ -676,6 +680,21 @@ export function ImportExport() {
               <option value="active">Actifs</option>
               <option value="archived">Archivés</option>
               <option value="all">Tous</option>
+            </select>
+          </label>
+          <label>
+            Tri exporté
+            <select
+              value={kind === "products" ? productExportSort : contactExportSort}
+              onChange={(e) =>
+                (kind === "products" ? setProductExportSort : setContactExportSort)(e.target.value)
+              }
+            >
+              {productSortOptions
+                .filter(({ value }) => kind === "products" || value === "name" || value === "name_desc")
+                .map(({ value, label }) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
             </select>
           </label>
           {kind === "products" ? (

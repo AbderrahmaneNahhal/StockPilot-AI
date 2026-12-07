@@ -23,7 +23,7 @@ flowchart TB
     Proxy --> Routes[FastAPI /api/v1]
     Routes --> Probe[Contrôle SQL SELECT 1]
     Probe --> Engine[SQLAlchemy 2 / Psycopg 3]
-    Engine --> PG[(PostgreSQL 17)]
+    Engine --> PG[(PostgreSQL 17 · pgvector · pg_trgm)]
     Settings[Pydantic Settings · environnement] --> Routes
     Settings --> Engine
     Alembic[Alembic · baseline] --> PG
@@ -66,7 +66,7 @@ ne produit jamais un état positif. Les statuts API et base sont distincts.
 flowchart LR
     Host[Hôte Windows · localhost] -->|5173 configurable| FE[Frontend Nginx]
     Host -->|8000 configurable| BE[Backend FastAPI]
-    Host -->|5432 configurable| PG[(PostgreSQL)]
+    Host -->|5432 configurable| PG[(PostgreSQL 17 · pgvector)]
     FE -->|réseau web /api| BE
     BE -->|réseau interne| PG
     BE -.-> Q[Qdrant · profil ai]
@@ -95,12 +95,18 @@ est archivé depuis le 25 avril 2026 : réévaluer le support du stockage S3 ava
 activation sur le terrain. Ce build optionnel n’a pas été exécuté en Phase 0 ;
 il n’ajoute aucune dépendance ni compilation au démarrage standard.
 
-Compose attend la santé PostgreSQL, exécute `alembic upgrade head`, puis lance
-Uvicorn ; le frontend attend ensuite la readiness backend. Un échec de migration
-arrête le démarrage au lieu de servir une application avec schéma incohérent.
-Le backend s’exécute avec un utilisateur non root. La migration au démarrage
-est adaptée à l’unique instance locale ; un futur déploiement répliqué utilisera
-un job de migration unique. Nginx sert le build et relaie les API/Swagger.
+Le projet Compose `stockpilot-ai-pgvector` utilise PostgreSQL 17.12 Debian,
+avec pgvector 0.8.7 et pg_trgm 1.6. Son image est épinglée par digest et
+ses volumes PostgreSQL et médias portent le nom du nouveau projet.
+L’ancien projet Alpine reste arrêté avec ses propres volumes.
+
+Les migrations s’appliquent explicitement via `alembic upgrade head`.
+Compose attend la santé PostgreSQL, vérifie le schéma avec
+`alembic current --check-heads` et lance Uvicorn. Le frontend attend
+la readiness backend. `backend/alembic/versions/` porte un seul graphe
+incluant `a21e5173b804`. Le backend s’exécute avec un utilisateur non root.
+Nginx sert le build et relaie les API et Swagger.
+[Bascule et volumes](PHASE_2_3_REPORT.md)
 
 ## Choix techniques
 

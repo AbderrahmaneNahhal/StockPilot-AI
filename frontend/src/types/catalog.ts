@@ -1,4 +1,11 @@
 export type Role = "ADMIN" | "STOCK_MANAGER" | "SALES_AGENT" | "CUSTOMER";
+export const productSortOptions = [
+  { value: "name", label: "Nom : A à Z" },
+  { value: "name_desc", label: "Nom : Z à A" },
+  { value: "sku", label: "SKU : A à Z" },
+  { value: "sku_desc", label: "SKU : Z à A" },
+  { value: "newest", label: "Plus récents" },
+];
 export interface User {
   id: string;
   username: string;

@@ -1,0 +1,2 @@
+# Les empreintes SHA-256 des fixtures portent sur les octets UTF-8 avec fins LF.
+ai_lab/datasets/synthetic/* text eol=lf

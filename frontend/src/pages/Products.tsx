@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Barcode, Package, Plus, Printer, Search } from "lucide-react";
 import { useSession } from "../features/auth/SessionContext";
 import type { Page, Product, Taxonomy } from "../types/catalog";
-import { canWrite } from "../types/catalog";
+import { canWrite, productSortOptions } from "../types/catalog";
 import { api } from "../services/client";
 import { usePage } from "../hooks/usePage";
 import { ErrorMessage, Loading, Pagination } from "../components/feedback";
@@ -179,9 +179,9 @@ export function Products() {
               value={sort}
               onChange={(event) => selectFilter(setSort, event.target.value)}
             >
-              <option value="name">Nom : A à Z</option>
-              <option value="sku">SKU : A à Z</option>
-              <option value="newest">Plus récents</option>
+              {productSortOptions.map(({ value, label }) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
           </label>
         </div>

@@ -5,6 +5,7 @@ from typing import Literal
 from uuid import UUID
 from fastapi import APIRouter, File, Form, HTTPException, Query, Response, UploadFile
 from sqlalchemy import select, func
+from app.core.domain import ProductSort
 from app.modules.auth.permissions import ImportManager, Database
 from app.modules.transfers.models import ImportBatch
 from app.modules.transfers.schemas import Kind, ImportOptions, ConfirmInput
@@ -153,7 +154,10 @@ def export(
     classification: str = Query("", max_length=80),
     category_id: UUID | None = None,
     brand_id: UUID | None = None,
+    sort: ProductSort | None = None,
 ):
+    if kind != "products" and sort not in (None, "name", "name_desc"):
+        raise HTTPException(422, "Pour les contacts, choisir le tri par nom.")
     filters = {
         "q": q,
         "status": status,
@@ -163,6 +167,7 @@ def export(
         "classification": classification,
         "category_id": category_id,
         "brand_id": brand_id,
+        "sort": sort or ("sku" if kind == "products" else "name"),
     }
     return attachment(export_data(session, kind, format, actor, filters), format, f"export-{kind}")
 
@@ -176,13 +181,14 @@ def codes(
     status: Literal["active", "archived", "all"] = "active",
     category_id: UUID | None = None,
     brand_id: UUID | None = None,
+    sort: ProductSort = "sku",
 ):
     return attachment(
         export_codes(
             session,
             actor,
             format,
-            {"q": q, "status": status, "category_id": category_id, "brand_id": brand_id},
+            {"q": q, "status": status, "category_id": category_id, "brand_id": brand_id, "sort": sort},
         ),
         format,
         "export-conditionnements-codes",

@@ -1,0 +1,15 @@
+[
+  {"sku":"REC-02","name":"Cahier"},
+  {"sku":"REC_02","name":"CAHIER"},
+  {"sku":"REC-02A","name":"Cahier"},
+  {"sku":"REC-02B","name":"Cahier quadrillé"},
+  {"sku":"REC-02C","name":"Cahier quadrillé A4"},
+  {"sku":"REC-10","name":"Équerre"},
+  {"sku":"REC-01","name":"EQUERRE 30 cm"},
+  {"sku":"REC-A4","name":"Dossier 50% & papier"},
+  {"sku":"REC_A5","name":"Dossier 50_ & papier"},
+  {"sku":"REC-DL","name":"stilo zreq"},
+  {"sku":"REC-DL2","name":"stilo zre9"},
+  {"sku":"REC-AR","name":"دفتر مربع"},
+  {"sku":"REC-MIX","name":"دفتر carré A4"}
+]

@@ -611,7 +611,7 @@ def inventory_view(session, item, actor):
         select(StockInventoryLine, Product.sku, Product.name)
         .join(Product, Product.id == StockInventoryLine.product_id)
         .where(StockInventoryLine.inventory_id == item.id)
-        .order_by(Product.sku)
+        .order_by(Product.sku.collate("C"), Product.id)
     ).all()
     return dict(
         id=item.id,

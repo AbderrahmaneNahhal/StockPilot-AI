@@ -2,7 +2,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 from sqlalchemy import func, or_, select
 
-from app.core.domain import audit, commit, database_conflicts, normalize_name
+from app.core.domain import NameSort, audit, commit, database_conflicts, name_order, normalize_name
 from app.modules.auth.models import User
 from app.modules.partners.models import Customer, Supplier, ProductSupplier
 from app.modules.catalog.models import Product, ProductPackaging
@@ -19,22 +19,24 @@ def contact_page(
     city="",
     country="",
     customer_type="",
-    classification=""
+    classification="",
+    sort: NameSort = "name",
 ):
     query = select(model)
     if q:
         query = query.where(
             or_(
                 model.name_key.contains(normalize_name(q), autoescape=True),
-                model.code.icontains(q, autoescape=True),
-                model.phone.icontains(q, autoescape=True),
+                model.code.collate("C").icontains(q, autoescape=True),
+                model.phone.collate("pg_c_utf8").icontains(q, autoescape=True),
             )
         )
     if status != "all":
         query = query.where(model.is_active == (status == "active"))
     for column, value in [(model.city, city), (model.classification, classification)]:
         if value:
-            query = query.where(column.ilike(value.replace("%", "\\%").replace("_", "\\_")))
+            escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            query = query.where(column.collate("pg_c_utf8").ilike(escaped, escape="\\"))
     if model is Supplier and country:
         query = query.where(model.country == country)
     if model is Customer and customer_type:
@@ -43,7 +45,7 @@ def contact_page(
     return (
         list(
             session.scalars(
-                query.order_by(model.name_key, model.id)
+                query.order_by(*name_order(model.name_key, model.id, sort))
                 .offset((page - 1) * page_size)
                 .limit(page_size)
             )
@@ -99,7 +101,7 @@ def duplicates(session, model, name, phone="", exclude_id=None):
         query = query.where(model.id != exclude_id)
     return [
         {"id": row.id, "code": row.code, "name": row.name}
-        for row in session.execute(query.limit(20))
+        for row in session.execute(query.order_by(*name_order(model.name_key, model.id, "name")).limit(20))
     ]
 
 

@@ -1,16 +1,48 @@
 # Plan d’expérimentation IA et innovation
 
-**Phase 2.0 · 5 décembre 2026.** Il s’agit d’un protocole à exécuter
-ultérieurement. Les seuils sont des propositions à figer avec le grossiste
-et l’encadrement avant ouverture des jeux de test.
+**Phase 2.1 · 6 décembre 2026.** Les mesures matérielles et vectorielles
+de la qualification figurent dans le rapport. Les comparaisons de modèles
+et les seuils qui suivent constituent un protocole futur à valider avec le
+grossiste et l’encadrement avant ouverture du jeu de test.
+[Résultats techniques](PHASE_2_1_REPORT.md)
 
 ## 1. Question scientifique principale
+
+**Compréhension multimodale et multilingue des commandes commerciales
+avec automatisation à risque contrôlé.** À couverture égale, la fusion
+de preuves et l’apprentissage contrôlé d’alias réduisent-ils les erreurs
+de SKU, quantités et conditionnements par rapport à une recherche exacte
+et lexicale des commandes en français, arabe, Darija Latin et mélange
+de langues ? Quel gain apporte une clarification ciblée avec une seule
+interaction humaine ?
+
+- H1. Trigrammes et alias validés améliorent le rappel de variantes
+  linguistiques par rapport aux références exactes. Tester séparément les
+  alias, le texte dense, l’image et la fusion.
+- H2. Une extraction contrainte et un seuil calibré à partir de signaux
+  mesurables diminuent les erreurs critiques parmi les suggestions
+  présentées. Le score déclaré par le LLM est une caractéristique
+  éventuelle à évaluer sur calibration.
+- H3. Une question ciblée sur SKU, quantité ou unité améliore la part
+  de commandes correctement résolues pour un coût de revue acceptable.
+  Comparer une règle de clarification déterministe à la sélection
+  agentique seulement quand un gain est plausible et mesurable.
+
+L’axe, les hypothèses et le périmètre restent soumis à validation
+académique. La revue comparera notamment prédiction sélective,
+compréhension documentaire, rapprochement catalogue, traitement de la
+Darija et clarification. Ces références constituent des points de départ
+pour la revue.
+[Prédiction sélective](https://papers.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html) ·
+[Atlas-Chat, LoResLM 2025](https://aclanthology.org/2025.loreslm-1.2/)
+
+### Axe chargement proposé en phase 2.0, différé
 
 **À capacités identiques, un chargement qui tient compte de plusieurs scénarios
 de demande intermittente améliore-t-il le service du camion tout en réduisant
 les invendus, une fois les commandes confirmées couvertes ?**
 
-Contribution Master 2 proposée. Définir une méthode de chargement à deux
+Hypothèse historique pour un axe ultérieur. Définir une méthode de chargement à deux
 étapes. La première décide du chargement par SKU et conditionnement avant
 le départ. La seconde évalue ventes directes, ruptures et retours selon les
 scénarios, sans supposer le futur connu au moment de charger. La contribution
@@ -46,14 +78,17 @@ sous accès restreint, sans annexes réelles dans Git. L’anonymisation d’une
 inclut ses pixels, pas seulement les colonnes d’un tableau.
 
 Manifeste versionné de chaque jeu (hash, source, règles, langues, splits,
-version annotations et mesures). Geler train/validation/test. Sélectionner
-hyperparamètres, seuils de confiance et prompts sur validation. Mesurer le
-test final sans retouche et versionner toute nouvelle campagne. Répéter avec
+version annotations et mesures). Geler entraînement, validation, calibration
+et test. Choisir modèle, hyperparamètres et prompts sur validation. Apprendre
+la transformation du risque et fixer la politique d’abstention sur calibration
+avec validation interne ou sous-partitions si le volume le permet. Mesurer
+le test final sans retouche et versionner toute nouvelle campagne. Répéter avec
 au moins trois graines si entraînement et intervalles bootstrap appariés par
 document, groupe de SKU, tournée ou blocs temporels selon tâche. Les métriques
 par exemplaire ne sont pas des observations indépendantes lorsque la source
 est commune. Figer révision des modèles, licences, quantification, versions
 des librairies, CPU/GPU, contexte, résolution et paramètres de lancement.
+[Format, collecte et contrôles](../ai_lab/datasets/README.md)
 
 ## 3. Expériences IA générative
 
@@ -61,9 +96,40 @@ des librairies, CPU/GPU, contexte, résolution et paramètres de lancement.
 | --- | --- | --- |
 | E1 · Document | Mesurer saisie manuelle, PDF natif, OCR Tesseract et règles, puis alternatives PaddleOCR et Docling. Facteurs isolés : relecture de la couche native, orientation/perspective, analyse de tableau, VLM ciblé. Même jeu et mêmes bornes de sortie, mesure opérateur en ordre alterné si disponible. | CER/WER sur transcriptions par langue, exactitude des champs bruts et normalisés, précision/rappel/F1 de lignes et champs, taux de facture entièrement correcte, erreurs critiques et temps de correction. Cible initiale ≥95 % de champs critiques exacts dans les brouillons sur pièces lisibles et ≥20 % de temps médian de correction gagné sur la saisie manuelle. Publier chaque strate, y compris les échecs. Aucun champ sans preuve accepté automatiquement. |
 | E2 · Recherche catalogue | Exact + trigrammes, puis E5/BGE, image CLIP/OpenCLIP vs SigLIP2, OCR emballage, métadonnées, fusion et reranking. Ablations indépendantes et mélange avec photos difficiles. | Recall@1/5/10, MRR, nDCG@10, taux de confusion SKU/conditionnement, erreur sélective vs couverture, taux de faux rapprochement d’inconnus. Cible pilote Recall@5 ≥90 % sur SKU connus, faux rapprochements ≤5 % au seuil de suggestion publié. Cibles à vérifier aussi sur variantes et requêtes FR/AR. |
-| E3 · Vectoriel | Référence exact float32 sur le même sous-ensemble ACL. Comparer pgvector exact, HNSW, IVFFlat, Qdrant exact/HNSW, avec mêmes vecteurs et métrique. Figer politiques de filtre et nombre demandé. | p50/p95, Recall@K par rapport à l’exact, résultats manquants sous filtre, RAM/disque, coût de build/rebuild, temps de relecture SQL, retard de synchronisation et p95 métier. Cible pilote p95 SQL de récupération ≤100 ms pour 4 000 SKU, sans encodage, et baisse p95 métier ≤10 % sous coactivité visée. ANN conditionné à un gain p95 ≥25 % et Recall@10 ≥0,98 à tous filtres qualifiés. |
+| E3 · Vectoriel | Pgvector exact comparé à une référence FP64 sur vecteurs synthétiques en 2.1. Rejouer sur catalogue autorisé avec filtres ACL et charge mixte. Ouvrir HNSW, IVFFlat ou Qdrant seulement si l’exact échoue au budget. | p50/p95, Recall@K, résultats manquants sous filtre, RAM/disque, rebuild, temps SQL et p95 métier. Cible pilote p95 SQL ≤100 ms pour 4 000 SKU sans encodage et hausse p95 métier ≤10 % en charge mixte. ANN conditionné à un gain p95 ≥25 % et Recall@10 ≥0,98 à tous filtres qualifiés. |
 | E4 · RAG | Lexical, dense, fusion, reranking sur même corpus, puis extractif vs local quantifié vs distant si autorisé. Séparer routage vers stock/API des questions documentaires. | Recall de preuve, exactitude et complétude des citations, vérité des affirmations par vérification humaine, abstention, refus d’accès, valeurs et unités égales au service. Garde de sortie : zéro citation hors ACL, zéro outil interdit exécuté et 100 % des valeurs déterministes conformes dans les scénarios de sécurité et d’intégrité. Les critères concernent le jeu testé. |
 | E5 · Orchestration | Workflow déterministe avec scénario linéaire, puis demande à lectures multiples, arrêt/reprise, job échoué, changement de droits et approbation périmée. Comparer Python à LangGraph seulement si la reprise à plusieurs branches apporte un besoin démontré. | Taux de tâches achevées, p95, ressources, coût, rejouabilité, doublons, nombre d’outils et erreurs d’autorisation. Exiger zéro mutation hors approbation et zéro effet métier doublé aux reprises testées. |
+| E6 · Commandes et abstention | Saisie manuelle, règles structurées + correspondance exacte/trigrammes, récupération hybride + extraction contrainte, puis adaptation légère si justifiée. Évaluer le même texte issu du canal ou de l’OCR. Comparer clarification fixe et ciblée sur ambiguïtés appariées avec réponses convenues. | Exactitude de commande entière et de chaque champ, erreur critique parmi les propositions, risque-couverture, couverture au risque cible, erreur par langue/canal et temps de revue. Mesurer séparément inconnus, ambiguïtés, faux rapprochements et coût de clarification. |
+
+### Candidats à verrouiller avant les expériences
+
+| Voie | Baseline et comparateurs | Licence et compatibilité à confirmer au gel |
+| --- | --- | --- |
+| Documents | Texte natif local, OCR Tesseract puis PaddleOCR. Docling ou PP-Structure pour les tableaux. VLM uniquement sur un lot difficile si les erreurs le justifient. | pypdf BSD-3, Tesseract et PaddleOCR Apache-2.0, Docling MIT pour le code. Fixer versions, langues `fra`/`ara`, moteur de rendu et révision de chaque poids. Tester CPU en premier. [pypdf](https://github.com/py-pdf/pypdf/blob/main/pyproject.toml) · [Tesseract](https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE) · [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/) · [Docling](https://github.com/docling-project/docling/blob/main/LICENSE) |
+| Texte | SKU, fournisseurs et alias validés puis pg_trgm. multilingual-e5-small 384, BGE-M3 dense 1 024 en comparateur, reranking de la liste courte si erreur résiduelle. | E5-small et BGE-M3 MIT. Figer la convention `query:/passage:`, la casse et les préfixes, tester les références brèves et le coût CPU. [E5](https://huggingface.co/intfloat/multilingual-e5-small) · [BGE-M3](https://huggingface.co/BAAI/bge-m3) |
+| Vision | CLIP ViT-B/32 ou SigLIP2 base 224, OCR des emballages, puis fusion avec texte et filtres. Comparer DINOv2 et éventuellement DINOv3 sur des variantes proches. | CLIP MIT pour le dépôt, SigLIP2 Apache-2.0 et DINOv2 standard Apache-2.0 pour le dépôt. DINOv3 et certains dérivés ont des conditions propres. Fixer checkpoint, résolution, dimension mesurée et droit d’utilisation des poids. [CLIP](https://github.com/openai/CLIP/blob/main/LICENSE) · [SigLIP2](https://huggingface.co/google/siglip2-base-patch16-224) · [DINOv2](https://github.com/facebookresearch/dinov2/blob/main/LICENSE) · [DINOv3](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md) |
+| Commandes | Règles sur JSON Schema puis LLM multilingue compact, par exemple Qwen3-1.7B. Atlas-Chat-2B sert de comparateur Darija dans le même protocole. | Qwen3 Apache-2.0, Atlas-Chat sous conditions Gemma. Vérifier révision, prompt, décodage contraint, quantification et budget mémoire du chemin réel. [Qwen3](https://huggingface.co/Qwen/Qwen3-1.7B) · [Atlas-Chat](https://huggingface.co/MBZUAI-Paris/Atlas-Chat-2B) |
+| Adaptation | Encodeur/reranker léger, paires contrastives et négatifs difficiles de train. LoRA si les erreurs justifient de modifier le générateur ou le VLM. | Répéter sur ≥3 graines, comparer au modèle gelé et aux alias seuls. Vérifier licences des poids et du corpus, compatibilité et autorisations avant tout calcul externe. |
+
+### Protocole de risque et de clarification
+
+Une erreur sur SKU, quantité ou conditionnement rend la ligne critique.
+Rapporter aussi le risque sur la commande entière. La couverture est la
+fraction de propositions présentées au seuil, et le risque sélectif la
+fraction de propositions critiques parmi elles. Définir le budget de
+risque et la couverture minimale avant l’essai. Sur calibration, comparer
+seuil heuristique, régression logistique ou isotone selon volume, avec
+marge Top-K, preuves natives/OCR, conflits d’unités et signaux d’inconnu.
+Publier la courbe risque-couverture du test gelé, ses intervalles par
+bootstrap groupé, le score de Brier sur vérification de calibration et
+les strates de langue, canal, type documentaire et rareté. Un intervalle
+large ou un changement de distribution déclenche une collecte
+supplémentaire ou une politique de revue plus prudente.
+
+Pour la clarification, annoter le motif de l’ambiguïté et une réponse de
+référence autorisée. Mesurer la résolution après une question, les
+clarifications inutiles, la durée et les erreurs persistantes. Toute
+suggestion retenue passe par validation humaine avant écriture métier.
 
 ### Mesures et contrôles
 
@@ -203,10 +269,11 @@ arbitrer, jamais une instruction d’exécution.
 
 ## 6. Ordre des campagnes et décision
 
-1. **Immédiat après autorisation de 2A** : corpus pilote et benchmark E1 CPU.
-   Réaliser E3 exact hors ligne sur profils synthétiques sans migration.
-   Construire la simulation du chargement et les tests de faisabilité.
-2. **Après annotation et collecte** : E2, E4 et choix des sites de calcul.
+1. **Après autorisation de 2A**, figer un corpus pilote FR/AR/Darija/mixte,
+   chronométrer la saisie humaine, puis mesurer E1 CPU. E3 exact synthétique
+   est documenté en 2.1. Compléter avec requêtes autorisées et charge mixte.
+2. **Après annotation et collecte**, conduire E2 et E6, puis E4 et E5
+   quand la qualité de récupération et les droits sont démontrés.
    Vérifier coûts, ressources et sécurité avant toute donnée réelle côté distant.
 3. **Après digitalisation et socle commerce** : séries de demande réelles,
    validation temporelle et observation prospective des plans en mode conseil.
