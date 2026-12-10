@@ -1,0 +1,375 @@
+{
+  "products": [
+    {
+      "id": "82212fb1-c7a8-5a31-8976-8b01a1240c13",
+      "key": "N96G",
+      "sku": "QA2B-N96G",
+      "name": "Cahier grands carreaux 96 pages A4",
+      "brand": "Papeterie Nord",
+      "description": "Cahier scolaire à réglure Seyès, grand format",
+      "packs": [
+        "CARTON",
+        "BOX",
+        "PIECE"
+      ],
+      "family": "notebook"
+    },
+    {
+      "id": "22d8d455-8cc3-5555-aa5c-f3fe0dd06af2",
+      "key": "N48G",
+      "sku": "QA2B-N48G",
+      "name": "Cahier grands carreaux 48 pages A4",
+      "brand": "Papeterie Nord",
+      "description": "Cahier scolaire à réglure Seyès, grand format",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "notebook"
+    },
+    {
+      "id": "baa0a965-31f6-5bb1-b05a-e7a9668b93dc",
+      "key": "N96P",
+      "sku": "QA2B-N96P",
+      "name": "Cahier petits carreaux 96 pages A4",
+      "brand": "Papeterie Nord",
+      "description": "Cahier à grille fine de 5 mm",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "notebook"
+    },
+    {
+      "id": "07334294-878d-561b-bc1d-2e27f2ffd5ff",
+      "key": "N96A",
+      "sku": "QA2B-N96A",
+      "name": "Cahier grands carreaux 96 pages A5",
+      "brand": "Papeterie Nord",
+      "description": "Cahier scolaire à réglure Seyès, petit format",
+      "packs": [
+        "CARTON",
+        "BOX"
+      ],
+      "family": "notebook"
+    },
+    {
+      "id": "8bcc0380-eb06-584f-b83c-a221fd5805a9",
+      "key": "N96R",
+      "sku": "QA2B-N96R",
+      "name": "Cahier grands carreaux 96 pages A4",
+      "brand": "Atlasis",
+      "description": "Cahier scolaire rouge à réglure Seyès",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "notebook"
+    },
+    {
+      "id": "57190ee9-1f9a-5fc0-845b-556905e07c37",
+      "key": "SBLUE",
+      "sku": "QA2B-SBLUE",
+      "name": "Stylo bille bleu",
+      "brand": "Atlasis",
+      "description": "Stylo à bille à encre bleue, pointe moyenne",
+      "packs": [
+        "BOX",
+        "CARTON"
+      ],
+      "family": "pen"
+    },
+    {
+      "id": "52cadd64-0198-51d5-b3e6-8173b0e89eb2",
+      "key": "SBLACK",
+      "sku": "QA2B-SBLACK",
+      "name": "Stylo bille noir",
+      "brand": "Atlasis",
+      "description": "Stylo à bille à encre noire, pointe moyenne",
+      "packs": [
+        "BOX"
+      ],
+      "family": "pen"
+    },
+    {
+      "id": "f7a07765-5e5c-5e4f-bc55-579c81b61fd9",
+      "key": "SRED",
+      "sku": "QA2B-SRED",
+      "name": "Stylo bille rouge",
+      "brand": "Atlasis",
+      "description": "Stylo à bille à encre rouge, pointe moyenne",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "family": "pen"
+    },
+    {
+      "id": "19673623-fc00-52f5-b96a-e052190823c0",
+      "key": "MARKY",
+      "sku": "QA2B-MARKY",
+      "name": "Surligneur jaune fluorescent",
+      "brand": "Chromia",
+      "description": "Marqueur de texte jaune néon à pointe biseautée",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "marker"
+    },
+    {
+      "id": "ccea518d-2b87-5793-8402-9ca94d49b3e9",
+      "key": "MARKG",
+      "sku": "QA2B-MARKG",
+      "name": "Surligneur vert fluorescent",
+      "brand": "Chromia",
+      "description": "Marqueur de texte vert néon à pointe biseautée",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "marker"
+    },
+    {
+      "id": "e89e0f78-8046-584e-80f0-43f9d8829323",
+      "key": "PA4",
+      "sku": "QA2B-PA4",
+      "name": "Papier blanc A4 210x297 mm 80g",
+      "brand": "Papeterie Nord",
+      "description": "Feuilles blanches pour imprimante et photocopieur",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ],
+      "family": "paper"
+    },
+    {
+      "id": "ebef45e6-c921-5a8b-951d-c884251c823b",
+      "key": "PA5",
+      "sku": "QA2B-PA5",
+      "name": "Papier blanc A5 148x210 mm 80g",
+      "brand": "Papeterie Nord",
+      "description": "Feuilles blanches pour impression, demi-format",
+      "packs": [
+        "REAM"
+      ],
+      "family": "paper"
+    },
+    {
+      "id": "b4c8eb47-9ed0-5afe-a950-3430efd462d0",
+      "key": "ERASE",
+      "sku": "QA2B-ERASE",
+      "name": "Gomme blanche vinyle",
+      "brand": "Chromia",
+      "description": "Accessoire pour effacer les marques du crayon sans abraser le papier",
+      "packs": [
+        "BOX",
+        "PACK",
+        "PIECE"
+      ],
+      "family": "eraser"
+    },
+    {
+      "id": "a745c5f6-0bb2-5753-89db-9f4cf46733c0",
+      "key": "ERASEB",
+      "sku": "QA2B-ERASEB",
+      "name": "Gomme bicolore bleue et rouge",
+      "brand": "Chromia",
+      "description": "Accessoire à deux extrémités pour effacer l'écriture",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "family": "eraser"
+    },
+    {
+      "id": "86ec6c4f-d325-5037-8204-18d6950d8d76",
+      "key": "TAPE",
+      "sku": "QA2B-TAPE",
+      "name": "Ruban adhésif transparent 19 mm",
+      "brand": "Atlasis",
+      "description": "Rouleau transparent autocollant pour emballer et réparer",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "tape"
+    },
+    {
+      "id": "801baf96-3213-5609-b342-f3ece6554757",
+      "key": "TAPEB",
+      "sku": "QA2B-TAPEB",
+      "name": "Ruban adhésif brun 48 mm",
+      "brand": "Atlasis",
+      "description": "Ruban d'emballage brun pour fermeture des colis",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "family": "tape"
+    },
+    {
+      "id": "62821603-622b-591b-b513-209e9876cd6c",
+      "key": "GLUE",
+      "sku": "QA2B-GLUE",
+      "name": "Colle en bâton 21 g",
+      "brand": "Atlasis",
+      "description": "Bâton de colle solide pour papier et carton",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "glue"
+    },
+    {
+      "id": "a62f610b-bea8-57ed-997e-4ea24e6795d8",
+      "key": "GLUEL",
+      "sku": "QA2B-GLUEL",
+      "name": "Colle liquide blanche 50 ml",
+      "brand": "Atlasis",
+      "description": "Flacon de colle liquide destinée au papier et aux loisirs",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "glue"
+    },
+    {
+      "id": "28b460a4-a1f8-5c35-b700-06b04ad14b94",
+      "key": "STAP",
+      "sku": "QA2B-STAP",
+      "name": "Agrafeuse de bureau 24/6",
+      "brand": "Boreal",
+      "description": "Outil mécanique pour réunir les feuilles avec des agrafes",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "stapler"
+    },
+    {
+      "id": "7d3a5cb6-1088-5a09-bddb-86346c09c88f",
+      "key": "STAPM",
+      "sku": "QA2B-STAPM",
+      "name": "Mini agrafeuse 10",
+      "brand": "Boreal",
+      "description": "Petite agrafeuse de poche pour agrafes de type 10",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "stapler"
+    },
+    {
+      "id": "17b49fb5-72a5-5b5f-848b-737b8b2ae7f3",
+      "key": "SCIS",
+      "sku": "QA2B-SCIS",
+      "name": "Ciseaux écolier 13 cm bouts ronds",
+      "brand": "Boreal",
+      "description": "Ciseaux courts à pointes arrondies pour travaux scolaires",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "scissors"
+    },
+    {
+      "id": "a671e0bf-3b3b-5e89-b35f-a182d0d81c9e",
+      "key": "SCISL",
+      "sku": "QA2B-SCISL",
+      "name": "Ciseaux de bureau 21 cm",
+      "brand": "Boreal",
+      "description": "Ciseaux longs pour découpe de papier et usages de bureau",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "family": "scissors"
+    },
+    {
+      "id": "18c58abf-3581-5258-ae42-3e5653fb9360",
+      "key": "FOLDER",
+      "sku": "QA2B-FOLDER",
+      "name": "Chemise à élastiques A4",
+      "brand": "Papeterie Nord",
+      "description": "Dossier de classement à trois rabats et élastiques",
+      "packs": [
+        "PACK",
+        "PIECE"
+      ],
+      "family": "folder"
+    },
+    {
+      "id": "6b190fa9-f134-5994-a247-e46e00f36e91",
+      "key": "FOLDERA",
+      "sku": "QA2B-FOLDERA",
+      "name": "Chemise à élastiques A5",
+      "brand": "Papeterie Nord",
+      "description": "Dossier de classement petit format à trois rabats",
+      "packs": [
+        "PACK",
+        "PIECE"
+      ],
+      "family": "folder"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "d1182312-ba5f-52b0-838c-6d9ca731b4e4",
+      "key": "phase2b-atelier",
+      "name": "Atelier La Traverse"
+    },
+    {
+      "id": "972815e1-225d-5280-8de6-a9fd15149378",
+      "key": "phase2b-maison",
+      "name": "Maison Les Sillons"
+    }
+  ],
+  "aliases": [
+    {
+      "product_id": "57190ee9-1f9a-5fc0-845b-556905e07c37",
+      "original": "Jade à bille",
+      "supplier_id": "d1182312-ba5f-52b0-838c-6d9ca731b4e4"
+    },
+    {
+      "product_id": "52cadd64-0198-51d5-b3e6-8173b0e89eb2",
+      "original": "Jade à bille",
+      "supplier_id": "972815e1-225d-5280-8de6-a9fd15149378"
+    },
+    {
+      "product_id": "82212fb1-c7a8-5a31-8976-8b01a1240c13",
+      "original": "Solstice feuille quadrillée",
+      "supplier_id": null
+    },
+    {
+      "product_id": "8bcc0380-eb06-584f-b83c-a221fd5805a9",
+      "original": "Solstice feuille quadrillée",
+      "supplier_id": null
+    },
+    {
+      "product_id": "19673623-fc00-52f5-b96a-e052190823c0",
+      "original": "Balise Fluo Citron",
+      "supplier_id": null
+    },
+    {
+      "product_id": "e89e0f78-8046-584e-80f0-43f9d8829323",
+      "original": "Ramette Standard Copieur",
+      "supplier_id": null
+    }
+  ],
+  "references": [
+    {
+      "product_id": "57190ee9-1f9a-5fc0-845b-556905e07c37",
+      "supplier_id": "d1182312-ba5f-52b0-838c-6d9ca731b4e4",
+      "reference": "2B-TRA-B01",
+      "unit": "BOX"
+    }
+  ],
+  "barcodes": [
+    {
+      "product_id": "82212fb1-c7a8-5a31-8976-8b01a1240c13",
+      "value": "2B-QA-N96G",
+      "unit": "BOX"
+    }
+  ]
+}

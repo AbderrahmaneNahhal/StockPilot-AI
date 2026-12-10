@@ -1,0 +1,1460 @@
+[
+  {
+    "id": "train-001",
+    "split": "train",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "Cahier Seyès 96 feuilles de cours A4 Atlasis",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "8bcc0380-eb06-584f-b83c-a221fd5805a9",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "train-002",
+    "split": "train",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "Marqueur translucide fluo citron pour repères",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "19673623-fc00-52f5-b96a-e052190823c0",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "train-003",
+    "split": "train",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "قلم حبر جاف أسود للكتابة",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "52cadd64-0198-51d5-b3e6-8173b0e89eb2",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "train-004",
+    "split": "train",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "أوراق بيضاء للطباعة A5",
+    "reference": null,
+    "packaging": "REAM",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "ebef45e6-c921-5a8b-951d-c884251c823b",
+      "quantity": "3",
+      "packaging": "REAM"
+    }
+  },
+  {
+    "id": "train-005",
+    "split": "train",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "stilo l7mer dyal lktaba",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "f7a07765-5e5c-5e4f-bc55-579c81b61fd9",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "train-006",
+    "split": "train",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "daftar kbir 48 saf7a moraba3at A4",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "22d8d455-8cc3-5555-aa5c-f3fe0dd06af2",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "train-007",
+    "split": "train",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "Encre آلية bleu boîte",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "57190ee9-1f9a-5fc0-845b-556905e07c37",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "train-008",
+    "split": "train",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "marker أخضر néon",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "ccea518d-2b87-5793-8402-9ca94d49b3e9",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "train-009",
+    "split": "train",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Connecteur réseau RJ45",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "UNKNOWN",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "train-010",
+    "split": "train",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "دفتر مربعات",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "AMBIGUOUS",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "train-011",
+    "split": "train",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Stylo bille noir",
+    "reference": "2B-TRA-B01",
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": "d1182312-ba5f-52b0-838c-6d9ca731b4e4",
+    "expected": {
+      "state": "CONTRADICTORY",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "train-012",
+    "split": "train",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "daftar moraba3at 96 saf7a",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "AMBIGUOUS",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "validation-001",
+    "split": "validation",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "new_product",
+    "description": "Bloc pour prendre les notes de cours à réglure fine, format A4 96p",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "baa0a965-31f6-5bb1-b05a-e7a9668b93dc",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "validation-002",
+    "split": "validation",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "أقلام حمراء بحبر جاف",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "f7a07765-5e5c-5e4f-bc55-579c81b61fd9",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "validation-003",
+    "split": "validation",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "new_product",
+    "description": "wara9 abyad dyal imprimante A4",
+    "reference": null,
+    "packaging": "REAM",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "e89e0f78-8046-584e-80f0-43f9d8829323",
+      "quantity": "3",
+      "packaging": "REAM"
+    }
+  },
+  {
+    "id": "validation-004",
+    "split": "validation",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "Surligneur أصفر pour repérer le texte",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "19673623-fc00-52f5-b96a-e052190823c0",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "validation-005",
+    "split": "validation",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Chiffon microfibre pour parquet",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "UNKNOWN",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "validation-006",
+    "split": "validation",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "قلم حبر أزرق",
+    "reference": null,
+    "packaging": "REAM",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "CONTRADICTORY",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "REAM"
+    }
+  },
+  {
+    "id": "calibration-001",
+    "split": "calibration",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Carnet 96p A4 pour des notes",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "AMBIGUOUS",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "calibration-002",
+    "split": "calibration",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "قلم للكتابة لون أحمر ماركة Atlasis",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "f7a07765-5e5c-5e4f-bc55-579c81b61fd9",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "calibration-003",
+    "split": "calibration",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "new_product",
+    "description": "daftar sghir 96 safha A5",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "07334294-878d-561b-bc1d-2e27f2ffd5ff",
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "calibration-004",
+    "split": "calibration",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Détecteur شمس",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "UNKNOWN",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "calibration-005",
+    "split": "calibration",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Papier pour copieur A5 vendu en carton",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "CONTRADICTORY",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "calibration-006",
+    "split": "calibration",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "محدد الكلمات بلون أخضر",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "ccea518d-2b87-5793-8402-9ca94d49b3e9",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-001",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Effaceur en vinyle blanc pour mine graphite",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "b4c8eb47-9ed0-5afe-a950-3430efd462d0",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-002",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Efface-crayon à deux couleurs rouge et bleu",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "a745c5f6-0bb2-5753-89db-9f4cf46733c0",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-003",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Dévidoir et bande collante incolore de 19 mm",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "86ec6c4f-d325-5037-8204-18d6950d8d76",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-004",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Scotch marron large pour fermer un colis",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "801baf96-3213-5609-b342-f3ece6554757",
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "test-005",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Adhésif sec scolaire en stick 21 g",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "62821603-622b-591b-b513-209e9876cd6c",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-006",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Flacon d'adhésif blanc qui coule 50 ml",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "a62f610b-bea8-57ed-997e-4ea24e6795d8",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-007",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Pince qui relie les feuilles avec des cavaliers 24/6",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "28b460a4-a1f8-5c35-b700-06b04ad14b94",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-008",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Petite machine de poche à attacher le papier, type 10",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "7d3a5cb6-1088-5a09-bddb-86346c09c88f",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-009",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Instrument de découpage pour enfants à pointes arrondies 13 cm",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "17b49fb5-72a5-5b5f-848b-737b8b2ae7f3",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-010",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Range-feuilles à trois volets avec fermeture élastique A5",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "6b190fa9-f134-5994-a247-e46e00f36e91",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-011",
+    "split": "test",
+    "language": "fr",
+    "origin": "ocr_simulated",
+    "generalization": "new_product",
+    "description": "Papler b1anc A4 210x297 pour 1mprimante",
+    "reference": null,
+    "packaging": "REAM",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "e89e0f78-8046-584e-80f0-43f9d8829323",
+      "quantity": "3",
+      "packaging": "REAM"
+    }
+  },
+  {
+    "id": "test-012",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Filtre à café conique synthétique",
+    "reference": "Q-ABSENT-42",
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "UNKNOWN",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-013",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Cahier 96p grands carreaux A4",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "AMBIGUOUS",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-014",
+    "split": "test",
+    "language": "fr",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Cahier 48p grands carreaux A4",
+    "reference": "2B-QA-N96G",
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "CONTRADICTORY",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "test-015",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "لاصق شفاف يلف حول بكرة وعرضه ١٩ مم",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "86ec6c4f-d325-5037-8204-18d6950d8d76",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-016",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "شريط بني عريض لإغلاق الطرود",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "801baf96-3213-5609-b342-f3ece6554757",
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "test-017",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "ممحاة بيضاء لأثر قلم الرصاص",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "b4c8eb47-9ed0-5afe-a950-3430efd462d0",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-018",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "ممحاة بلونين أزرق وأحمر",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "a745c5f6-0bb2-5753-89db-9f4cf46733c0",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-019",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "دباسة مكتب تستخدم دبابيس ٢٤/٦",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "28b460a4-a1f8-5c35-b700-06b04ad14b94",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-020",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "قاطعة ورق بشفرتين طويلتين ٢١ سم",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "a671e0bf-3b3b-5e89-b35f-a182d0d81c9e",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-021",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "غلاف يحفظ الوثائق بسدادة مطاطية A4",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "18c58abf-3581-5258-ae42-3e5653fb9360",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-022",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "عبوة صمغ سائل أبيض خمسون مل",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "a62f610b-bea8-57ed-997e-4ea24e6795d8",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-023",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "قلم تمييز الكلمات بلون أصفر فاقع",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "19673623-fc00-52f5-b96a-e052190823c0",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-024",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "أوراق للنسخ بحجم صغير A5 ولون أبيض",
+    "reference": null,
+    "packaging": "REAM",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "ebef45e6-c921-5a8b-951d-c884251c823b",
+      "quantity": "3",
+      "packaging": "REAM"
+    }
+  },
+  {
+    "id": "test-025",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "غيار عجلة دراجة",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "UNKNOWN",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-026",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "دفتر بمربعات وصفحات ٩٦",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "AMBIGUOUS",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-027",
+    "split": "test",
+    "language": "ar",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "قلم أسود حبر جاف",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "CONTRADICTORY",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "test-028",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "m7aya byaDa katm7i lktaba dial rassas",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "b4c8eb47-9ed0-5afe-a950-3430efd462d0",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-029",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "les9a dyal tsedd les colis qahwiya 48 mm",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "801baf96-3213-5609-b342-f3ece6554757",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-030",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "9ar3a dyal l9lue katssil byaDa 50 ml",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "a62f610b-bea8-57ed-997e-4ea24e6795d8",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-031",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "dabbassa sghira dyal jib katakhod type 10",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "7d3a5cb6-1088-5a09-bddb-86346c09c88f",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-032",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "m9ass dyal skwila mdawer 13 cm",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "17b49fb5-72a5-5b5f-848b-737b8b2ae7f3",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-033",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "dossier b jlida dyal l elastik grand A4",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "18c58abf-3581-5258-ae42-3e5653fb9360",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-034",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "stylo dyal lktaba zreq Atlasis",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "57190ee9-1f9a-5fc0-845b-556905e07c37",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-035",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "new_product",
+    "description": "daftar kbir 96 saf7a carreaux A5",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "07334294-878d-561b-bc1d-2e27f2ffd5ff",
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "test-036",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "fluo nkhder kay3ellem lkalimat Chromia",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "ccea518d-2b87-5793-8402-9ca94d49b3e9",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-037",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "scotch bla loun 19 mm",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "86ec6c4f-d325-5037-8204-18d6950d8d76",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-038",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "moteur dyal tlaja",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "UNKNOWN",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-039",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "daftar dyal madraça moraba3at",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "AMBIGUOUS",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-040",
+    "split": "test",
+    "language": "darija",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "stilo k7el",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "CONTRADICTORY",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "test-041",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "M7aya vinyle بيضاء graphite",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "b4c8eb47-9ed0-5afe-a950-3430efd462d0",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-042",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Bobine صمغ adhésif شفاف 19 mm",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "86ec6c4f-d325-5037-8204-18d6950d8d76",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-043",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "seen_product",
+    "description": "Stylo قلم لكتابة rouge Atlasis",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "f7a07765-5e5c-5e4f-bc55-579c81b61fd9",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-044",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "new_product",
+    "description": "Seyès دفتر A4 96 feuilles bleu Papeterie Nord",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "82212fb1-c7a8-5a31-8976-8b01a1240c13",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-045",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Stick ديال صمغ sec 21g",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "62821603-622b-591b-b513-209e9876cd6c",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-046",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Dabassa agrafes أوراق 24/6",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "28b460a4-a1f8-5c35-b700-06b04ad14b94",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-047",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "Clip de classement élastique ملفات A5",
+    "reference": null,
+    "packaging": "PACK",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "6b190fa9-f134-5994-a247-e46e00f36e91",
+      "quantity": "3",
+      "packaging": "PACK"
+    }
+  },
+  {
+    "id": "test-048",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "heldout_family",
+    "description": "M9ass bureau طويل 21 cm",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "a671e0bf-3b3b-5e89-b35f-a182d0d81c9e",
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-049",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": "new_product",
+    "description": "wra9 نسخ blanc A4 21x29,7 cm",
+    "reference": null,
+    "packaging": "REAM",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "e89e0f78-8046-584e-80f0-43f9d8829323",
+      "quantity": "3",
+      "packaging": "REAM"
+    }
+  },
+  {
+    "id": "test-050",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "إضاءة luminaire voiture",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "UNKNOWN",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "PIECE"
+    }
+  },
+  {
+    "id": "test-051",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Classement دفتر grands carreaux A4",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "AMBIGUOUS",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-052",
+    "split": "test",
+    "language": "mixed",
+    "origin": "annotation",
+    "generalization": null,
+    "description": "Qalam bille أسود Atlasis",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "CONTRADICTORY",
+      "product_id": null,
+      "quantity": "3",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "test-053",
+    "split": "test",
+    "language": "fr",
+    "origin": "message",
+    "generalization": "heldout_family",
+    "description": "Bonjour, je veux 2 boîtes de flacons de colle blanche 50 ml",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "2",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "a62f610b-bea8-57ed-997e-4ea24e6795d8",
+      "quantity": "2",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-054",
+    "split": "test",
+    "language": "ar",
+    "origin": "message",
+    "generalization": "heldout_family",
+    "description": "بغيت ٣ علب دباسة ٢٤/٦",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "3",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "28b460a4-a1f8-5c35-b700-06b04ad14b94",
+      "quantity": "3",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-055",
+    "split": "test",
+    "language": "darija",
+    "origin": "message",
+    "generalization": null,
+    "description": "Bghit 2 karton cahier 96p",
+    "reference": null,
+    "packaging": "CARTON",
+    "quantity": "2",
+    "supplier_id": null,
+    "expected": {
+      "state": "AMBIGUOUS",
+      "product_id": null,
+      "quantity": "2",
+      "packaging": "CARTON"
+    }
+  },
+  {
+    "id": "test-056",
+    "split": "test",
+    "language": "mixed",
+    "origin": "message",
+    "generalization": "seen_product",
+    "description": "٢ علب stylo bille أزرق",
+    "reference": null,
+    "packaging": "BOX",
+    "quantity": "2",
+    "supplier_id": null,
+    "expected": {
+      "state": "IDENTIFIED",
+      "product_id": "57190ee9-1f9a-5fc0-845b-556905e07c37",
+      "quantity": "2",
+      "packaging": "BOX"
+    }
+  },
+  {
+    "id": "test-057",
+    "split": "test",
+    "language": "fr",
+    "origin": "message",
+    "generalization": null,
+    "description": "1 pièce gramophone décoratif",
+    "reference": null,
+    "packaging": "PIECE",
+    "quantity": "1",
+    "supplier_id": null,
+    "expected": {
+      "state": "UNKNOWN",
+      "product_id": null,
+      "quantity": "1",
+      "packaging": "PIECE"
+    }
+  }
+]

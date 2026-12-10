@@ -10,6 +10,7 @@ import { ProductImage } from "../components/ProductImage";
 import { ProductForm } from "../features/catalog/ProductForm";
 import { ProductDetail } from "../features/catalog/ProductDetail";
 import { LabelPreview } from "../features/catalog/LabelPreview";
+import { IntelligentProducts } from "../features/catalog/IntelligentProducts";
 
 export function Products() {
   const { user } = useSession();
@@ -29,6 +30,7 @@ export function Products() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [scanning, setScanning] = useState(false);
+  const [intelligent, setIntelligent] = useState(false);
   const params = new URLSearchParams({
     q: query,
     page: String(page),
@@ -83,6 +85,9 @@ export function Products() {
       <ErrorMessage
         message={error || result.error || categories.error || brands.error}
       />
+      <button type="button" className="secondary-button intelligent-toggle" aria-expanded={intelligent}
+        onClick={() => setIntelligent(!intelligent)}><Search size={16} /> Recherche intelligente</button>
+      {intelligent && <IntelligentProducts openProduct={(id) => void openDetail(id)} />}
       <section className="catalog-toolbar">
         <form
           className="catalog-search"

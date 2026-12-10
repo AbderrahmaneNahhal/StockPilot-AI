@@ -1,21 +1,22 @@
-from io import BytesIO
 import logging
 from pathlib import Path
 import re
-import warnings
+from subprocess import TimeoutExpired
+from tempfile import TemporaryDirectory
+from threading import BoundedSemaphore
 from uuid import UUID, uuid4
 
 from fastapi import HTTPException, UploadFile
-from PIL import Image, ImageOps, UnidentifiedImageError
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.domain import audit, commit
 from app.modules.auth.models import User
 from app.modules.catalog.service import get_product
+from app.modules.catalog.media_decode import MAX_IMAGE_BYTES
+from app.modules.documents.process import start, stop
 
-MAX_IMAGE_BYTES = 5 * 1024 * 1024
-Image.MAX_IMAGE_PIXELS = 20_000_000
+DECODE_SLOTS = BoundedSemaphore(2)
 logger = logging.getLogger("stockpilot.images")
 
 
@@ -28,27 +29,23 @@ def image_path(key: str) -> Path:
 def sanitize_image(data: bytes) -> bytes:
     if len(data) > MAX_IMAGE_BYTES:
         raise HTTPException(413, "Image limitée à 5 Mo.")
+    if not DECODE_SLOTS.acquire(blocking=False):
+        raise HTTPException(503, "Vérification d’image occupée.", headers={"Retry-After": "2"})
     try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(BytesIO(data)) as probe:
-                if probe.format not in {"JPEG", "PNG", "WEBP"}:
-                    raise HTTPException(415, "Formats autorisés : JPEG, PNG et WebP.")
-                probe.verify()
-            with Image.open(BytesIO(data)) as source:
-                image = ImageOps.exif_transpose(source).convert("RGB")
-                image.thumbnail((2000, 2000))
-                output = BytesIO()
-                image.save(output, format="JPEG", quality=88)
-                return output.getvalue()
-    except (
-        UnidentifiedImageError,
-        OSError,
-        ValueError,
-        Image.DecompressionBombError,
-        Image.DecompressionBombWarning,
-    ):
-        raise HTTPException(415, "Fichier image invalide ou dimensions excessives.") from None
+        with TemporaryDirectory(prefix="stockpilot-image-") as directory:
+            source, result = Path(directory) / "input", Path(directory) / "output.jpg"
+            source.write_bytes(data)
+            process = start(source, result, module="app.modules.catalog.media_decode")
+            try:
+                process.wait(timeout=5)
+            except TimeoutExpired:
+                stop(process)
+                raise HTTPException(415, "Le décodage d’image a dépassé le délai autorisé.") from None
+            if process.returncode or not result.is_file() or result.stat().st_size > MAX_IMAGE_BYTES:
+                raise HTTPException(415, "Fichier image invalide ou dimensions excessives.")
+            return result.read_bytes()
+    finally:
+        DECODE_SLOTS.release()
 
 
 def remove_file(key: str | None) -> None:

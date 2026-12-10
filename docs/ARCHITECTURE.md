@@ -53,7 +53,7 @@ inchangée. Voir [le diagramme entité-relation](CATALOG.md).
 Une erreur SQLAlchemy donne 503 et `{"status":"not_ready","database":"down"}`,
 sans URL de connexion ni détails sensibles. Une connexion réussie donne 200,
 `ready/up`. Les délais de connexion et de requête SQL sont bornés à trois secondes.
-La readiness n’affirme pas que MinIO, Qdrant ou les modules métier sont prêts.
+La readiness couvre le processus API et la compatibilité PostgreSQL.
 
 Le frontend interroge les deux endpoints au chargement, toutes les 30 secondes
 et à la demande. Délai réseau maximal de six secondes, annulation au démontage
@@ -70,30 +70,24 @@ flowchart LR
     FE -->|réseau web /api| BE
     BE -->|réseau interne| PG
     BE -.-> Q[Qdrant · profil ai]
-    BE -.-> M[MinIO · profil ai]
     PG --- PV[(Volume PostgreSQL)]
     Q --- QV[(Volume Qdrant)]
-    M --- MV[(Volume MinIO)]
+    BE --> DS[(Volumes privés documents et images)]
 ```
 
 Les ports hôtes sont limités à `127.0.0.1`. Le réseau `internal` est isolé et
 le frontend ne rejoint que `web`. Un réseau bridge `host_access` permet aux services
 de stockage de publier leurs ports sur localhost, y compris sous Docker Desktop,
 sans connecter le frontend à la base. Le backend rejoint `internal` et `web` ; il pourra
-plus tard joindre une API IA externe. MinIO et Qdrant sont optionnels sous le profil
-`ai`, avec volumes persistants. L’application actuelle n’appelle aucun des deux.
+plus tard joindre une API IA externe. Qdrant appartient au profil expérimental
+`ai`. L’application stocke les documents et images sur des volumes privés locaux.
 Le healthcheck Qdrant n’est pas défini ici : son image minimale ne garantit pas
 un client HTTP embarqué ; tester `/readyz` depuis l’hôte lors de son activation.
-MinIO utilise son endpoint live et PostgreSQL `pg_isready`. Le backend contrôle
+PostgreSQL utilise `pg_isready`. Le backend contrôle
 la readiness SQL et Nginx son endpoint `/healthz`.
 
-MinIO est préparé par `infra/minio/Dockerfile`, avec compilation de la release
-source `RELEASE.2025-10-15T17-29-55Z`, après échec des images historiques.
-La [release officielle](https://github.com/minio/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z)
-prescrit la compilation depuis les sources. Le [dépôt communautaire](https://github.com/minio/minio)
-est archivé depuis le 25 avril 2026 : réévaluer le support du stockage S3 avant
-activation sur le terrain. Ce build optionnel n’a pas été exécuté en Phase 0 ;
-il n’ajoute aucune dépendance ni compilation au démarrage standard.
+MinIO figurait dans le profil expérimental des anciennes révisions. Son
+retrait de la définition Compose préserve les éventuels volumes historiques.
 
 Le projet Compose `stockpilot-ai-pgvector` utilise PostgreSQL 17.12 Debian,
 avec pgvector 0.8.7 et pg_trgm 1.6. Son image est épinglée par digest et

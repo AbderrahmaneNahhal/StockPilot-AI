@@ -1,0 +1,1604 @@
+{
+  "aliases": [],
+  "barcodes": [],
+  "products": [
+    {
+      "attributes": {
+        "format": "a4",
+        "grid": "grands",
+        "pages": "96"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Cahier 96 pages A4 grands carreaux Azura",
+      "family": "notebook",
+      "id": "a405a116-f7a6-57d8-b43a-c47d211c8167",
+      "key": "notebook-1",
+      "name": "Cahier 96 pages A4 grands carreaux Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-NOTEBOOK-1",
+      "specification": "96 pages A4 grands carreaux Azura",
+      "supplier_reference": "CA-27-NOT01",
+      "trained_product": true,
+      "variants": [
+        "registre scolaire",
+        "دفتر المدرسة",
+        "korras d l9raya",
+        "كراس ديال القراية",
+        "bloc دفتر"
+      ]
+    },
+    {
+      "attributes": {
+        "format": "a4",
+        "grid": "grands",
+        "pages": "48"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Cahier 48 pages A4 grands carreaux Azura",
+      "family": "notebook",
+      "id": "30c237e8-a338-5dca-921b-10a9e85a4f12",
+      "key": "notebook-2",
+      "name": "Cahier 48 pages A4 grands carreaux Azura",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-NOTEBOOK-2",
+      "specification": "48 pages A4 grands carreaux Azura",
+      "supplier_reference": "CA-27-NOT02",
+      "trained_product": true,
+      "variants": [
+        "registre scolaire",
+        "دفتر المدرسة",
+        "korras d l9raya",
+        "كراس ديال القراية",
+        "bloc دفتر"
+      ]
+    },
+    {
+      "attributes": {
+        "format": "a5",
+        "grid": "grands",
+        "pages": "96"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Cahier 96 pages A5 grands carreaux Azura",
+      "family": "notebook",
+      "id": "7114258f-58c3-5fd4-9801-618fbdb90242",
+      "key": "notebook-3",
+      "name": "Cahier 96 pages A5 grands carreaux Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-NOTEBOOK-3",
+      "specification": "96 pages A5 grands carreaux Azura",
+      "supplier_reference": "CA-27-NOT03",
+      "trained_product": true,
+      "variants": [
+        "registre scolaire",
+        "دفتر المدرسة",
+        "korras d l9raya",
+        "كراس ديال القراية",
+        "bloc دفتر"
+      ]
+    },
+    {
+      "attributes": {
+        "format": "a4",
+        "grid": "petits",
+        "pages": "96"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Cahier 96 pages A4 petits carreaux Rivulis",
+      "family": "notebook",
+      "id": "21c83a52-a62e-5b75-bcfe-ec54978e023c",
+      "key": "notebook-4",
+      "name": "Cahier 96 pages A4 petits carreaux Rivulis",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-NOTEBOOK-4",
+      "specification": "96 pages A4 petits carreaux Rivulis",
+      "supplier_reference": "CA-27-NOT04",
+      "trained_product": false,
+      "variants": [
+        "registre scolaire",
+        "دفتر المدرسة",
+        "korras d l9raya",
+        "كراس ديال القراية",
+        "bloc دفتر"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Stylo bille bleu Azura",
+      "family": "pen",
+      "id": "7c31be9b-192d-5aed-b0b3-ffab577b84a6",
+      "key": "pen-1",
+      "name": "Stylo bille bleu Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-PEN-1",
+      "specification": "bleu Azura",
+      "supplier_reference": "CA-27-PEN01",
+      "trained_product": true,
+      "variants": [
+        "bille pour écriture",
+        "قلم حبر جاف",
+        "stilo dyal lktaba",
+        "ستيلو ديال الكتابة",
+        "stylo قلم حبر"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "noir"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Stylo bille noir Azura",
+      "family": "pen",
+      "id": "03d2c795-6497-5ba2-839d-c8639e84429a",
+      "key": "pen-2",
+      "name": "Stylo bille noir Azura",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-PEN-2",
+      "specification": "noir Azura",
+      "supplier_reference": "CA-27-PEN02",
+      "trained_product": true,
+      "variants": [
+        "bille pour écriture",
+        "قلم حبر جاف",
+        "stilo dyal lktaba",
+        "ستيلو ديال الكتابة",
+        "stylo قلم حبر"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "rouge"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Stylo bille rouge Rivulis",
+      "family": "pen",
+      "id": "2933590f-e746-5eb1-b097-c8925628e36a",
+      "key": "pen-3",
+      "name": "Stylo bille rouge Rivulis",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-PEN-3",
+      "specification": "rouge Rivulis",
+      "supplier_reference": "CA-27-PEN03",
+      "trained_product": true,
+      "variants": [
+        "bille pour écriture",
+        "قلم حبر جاف",
+        "stilo dyal lktaba",
+        "ستيلو ديال الكتابة",
+        "stylo قلم حبر"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Stylo bille bleu Rivulis",
+      "family": "pen",
+      "id": "1d7ff7c1-1bf4-514b-9776-c9ef187c61fe",
+      "key": "pen-4",
+      "name": "Stylo bille bleu Rivulis",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-PEN-4",
+      "specification": "bleu Rivulis",
+      "supplier_reference": "CA-27-PEN04",
+      "trained_product": false,
+      "variants": [
+        "bille pour écriture",
+        "قلم حبر جاف",
+        "stilo dyal lktaba",
+        "ستيلو ديال الكتابة",
+        "stylo قلم حبر"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "jaune"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Surligneur jaune Novella",
+      "family": "marker",
+      "id": "b098070f-26a8-561c-8c0a-c73a19fe3c3f",
+      "key": "marker-1",
+      "name": "Surligneur jaune Novella",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-MARKER-1",
+      "specification": "jaune Novella",
+      "supplier_reference": "CA-27-MAR01",
+      "trained_product": true,
+      "variants": [
+        "marqueur pour texte",
+        "محدد النص",
+        "fluo d klmat",
+        "فلور ديال الكلمات",
+        "fluo تمييز"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "vert"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Surligneur vert Novella",
+      "family": "marker",
+      "id": "49d40c39-7215-50bf-94e8-f9a8679dfa36",
+      "key": "marker-2",
+      "name": "Surligneur vert Novella",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-MARKER-2",
+      "specification": "vert Novella",
+      "supplier_reference": "CA-27-MAR02",
+      "trained_product": true,
+      "variants": [
+        "marqueur pour texte",
+        "محدد النص",
+        "fluo d klmat",
+        "فلور ديال الكلمات",
+        "fluo تمييز"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "rouge"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Surligneur rouge Azura",
+      "family": "marker",
+      "id": "e1a27e3c-7a8d-5f29-b3bd-cea1fd95f569",
+      "key": "marker-3",
+      "name": "Surligneur rouge Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-MARKER-3",
+      "specification": "rouge Azura",
+      "supplier_reference": "CA-27-MAR03",
+      "trained_product": true,
+      "variants": [
+        "marqueur pour texte",
+        "محدد النص",
+        "fluo d klmat",
+        "فلور ديال الكلمات",
+        "fluo تمييز"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "jaune"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Surligneur jaune Rivulis",
+      "family": "marker",
+      "id": "bc997d96-eec9-5ce8-95de-2fdf5760bcbd",
+      "key": "marker-4",
+      "name": "Surligneur jaune Rivulis",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-MARKER-4",
+      "specification": "jaune Rivulis",
+      "supplier_reference": "CA-27-MAR04",
+      "trained_product": false,
+      "variants": [
+        "marqueur pour texte",
+        "محدد النص",
+        "fluo d klmat",
+        "فلور ديال الكلمات",
+        "fluo تمييز"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "blanc",
+        "dimensions": "210x297",
+        "format": "a4",
+        "weight": "80 g"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Papier impression blanc A4 210x297 mm 80 g",
+      "family": "paper",
+      "id": "fa2280b5-be30-5e1b-892e-2298527aacec",
+      "key": "paper-1",
+      "name": "Papier impression blanc A4 210x297 mm 80 g",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ],
+      "sku": "QA2C-PAPER-1",
+      "specification": "blanc A4 210x297 mm 80 g",
+      "supplier_reference": "CA-27-PAP01",
+      "trained_product": true,
+      "variants": [
+        "feuilles pour photocopieuse",
+        "ورق الطباعة",
+        "wra9 d imprimante",
+        "وراق ديال الطابعة",
+        "papier وراق copie"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "blanc",
+        "dimensions": "148x210",
+        "format": "a5",
+        "weight": "80 g"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Papier impression blanc A5 148x210 mm 80 g",
+      "family": "paper",
+      "id": "f92c5d39-0a47-5484-b97d-eee4d6adff54",
+      "key": "paper-2",
+      "name": "Papier impression blanc A5 148x210 mm 80 g",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ],
+      "sku": "QA2C-PAPER-2",
+      "specification": "blanc A5 148x210 mm 80 g",
+      "supplier_reference": "CA-27-PAP02",
+      "trained_product": true,
+      "variants": [
+        "feuilles pour photocopieuse",
+        "ورق الطباعة",
+        "wra9 d imprimante",
+        "وراق ديال الطابعة",
+        "papier وراق copie"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "jaune",
+        "dimensions": "210x297",
+        "format": "a4",
+        "weight": "80 g"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Papier impression jaune A4 210x297 mm 80 g",
+      "family": "paper",
+      "id": "40d0a10c-3665-5278-a7b8-374839ea41e9",
+      "key": "paper-3",
+      "name": "Papier impression jaune A4 210x297 mm 80 g",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ],
+      "sku": "QA2C-PAPER-3",
+      "specification": "jaune A4 210x297 mm 80 g",
+      "supplier_reference": "CA-27-PAP03",
+      "trained_product": true,
+      "variants": [
+        "feuilles pour photocopieuse",
+        "ورق الطباعة",
+        "wra9 d imprimante",
+        "وراق ديال الطابعة",
+        "papier وراق copie"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "blanc",
+        "dimensions": "210x297",
+        "format": "a4",
+        "weight": "120 g"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Papier impression blanc A4 210x297 mm 120 g",
+      "family": "paper",
+      "id": "028b9a93-3c16-59bd-8d01-3be85641b635",
+      "key": "paper-4",
+      "name": "Papier impression blanc A4 210x297 mm 120 g",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ],
+      "sku": "QA2C-PAPER-4",
+      "specification": "blanc A4 210x297 mm 120 g",
+      "supplier_reference": "CA-27-PAP04",
+      "trained_product": false,
+      "variants": [
+        "feuilles pour photocopieuse",
+        "ورق الطباعة",
+        "wra9 d imprimante",
+        "وراق ديال الطابعة",
+        "papier وراق copie"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "blanc",
+        "dimensions": "20x40"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Gomme vinyle blanche 20x40 mm Azura",
+      "family": "eraser",
+      "id": "459d7332-bb98-5e1c-8080-4436f2efcf7a",
+      "key": "eraser-1",
+      "name": "Gomme vinyle blanche 20x40 mm Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-ERASER-1",
+      "specification": "blanche 20x40 mm Azura",
+      "supplier_reference": "CA-27-ERA01",
+      "trained_product": true,
+      "variants": [
+        "effaceur pour crayon graphité",
+        "ممحاة للرصاص",
+        "m7aya d lecrayon",
+        "محاية ديال الرصاص",
+        "effaceur ممحاة"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "dimensions": "20x40"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Gomme vinyle bleue 20x40 mm Azura",
+      "family": "eraser",
+      "id": "00cd6869-09e0-5241-91e0-de50b550e975",
+      "key": "eraser-2",
+      "name": "Gomme vinyle bleue 20x40 mm Azura",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-ERASER-2",
+      "specification": "bleue 20x40 mm Azura",
+      "supplier_reference": "CA-27-ERA02",
+      "trained_product": true,
+      "variants": [
+        "effaceur pour crayon graphité",
+        "ممحاة للرصاص",
+        "m7aya d lecrayon",
+        "محاية ديال الرصاص",
+        "effaceur ممحاة"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "blanc",
+        "dimensions": "30x60"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Gomme vinyle blanche 30x60 mm Novella",
+      "family": "eraser",
+      "id": "4effd88f-44cb-5c90-8289-0560b36fad53",
+      "key": "eraser-3",
+      "name": "Gomme vinyle blanche 30x60 mm Novella",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-ERASER-3",
+      "specification": "blanche 30x60 mm Novella",
+      "supplier_reference": "CA-27-ERA03",
+      "trained_product": true,
+      "variants": [
+        "effaceur pour crayon graphité",
+        "ممحاة للرصاص",
+        "m7aya d lecrayon",
+        "محاية ديال الرصاص",
+        "effaceur ممحاة"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "dimensions": "30x60"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Gomme vinyle bleue 30x60 mm Novella",
+      "family": "eraser",
+      "id": "8cfde703-db9c-5de9-9d29-607ad0db0a25",
+      "key": "eraser-4",
+      "name": "Gomme vinyle bleue 30x60 mm Novella",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-ERASER-4",
+      "specification": "bleue 30x60 mm Novella",
+      "supplier_reference": "CA-27-ERA04",
+      "trained_product": false,
+      "variants": [
+        "effaceur pour crayon graphité",
+        "ممحاة للرصاص",
+        "m7aya d lecrayon",
+        "محاية ديال الرصاص",
+        "effaceur ممحاة"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "brun",
+        "dimensions": "20x40"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Ruban adhésif brun 20x40 mm Rivulis",
+      "family": "tape",
+      "id": "4e069cf1-03b6-511c-8d3e-564c1011f3a0",
+      "key": "tape-1",
+      "name": "Ruban adhésif brun 20x40 mm Rivulis",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-TAPE-1",
+      "specification": "brun 20x40 mm Rivulis",
+      "supplier_reference": "CA-27-TAP01",
+      "trained_product": true,
+      "variants": [
+        "bande autocollante en rouleau",
+        "شريط لاصق",
+        "scotch dyal lkoli",
+        "سكوتش ديال الكولي",
+        "scotch لاصق"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "dimensions": "20x40"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Ruban adhésif bleu 20x40 mm Rivulis",
+      "family": "tape",
+      "id": "584aa028-7709-50c0-bf79-9dc65dd3940c",
+      "key": "tape-2",
+      "name": "Ruban adhésif bleu 20x40 mm Rivulis",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-TAPE-2",
+      "specification": "bleu 20x40 mm Rivulis",
+      "supplier_reference": "CA-27-TAP02",
+      "trained_product": true,
+      "variants": [
+        "bande autocollante en rouleau",
+        "شريط لاصق",
+        "scotch dyal lkoli",
+        "سكوتش ديال الكولي",
+        "scotch لاصق"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "brun",
+        "dimensions": "30x60"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Ruban adhésif brun 30x60 mm Azura",
+      "family": "tape",
+      "id": "2a3d24c9-72d6-55ed-8a32-de33863a7058",
+      "key": "tape-3",
+      "name": "Ruban adhésif brun 30x60 mm Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-TAPE-3",
+      "specification": "brun 30x60 mm Azura",
+      "supplier_reference": "CA-27-TAP03",
+      "trained_product": true,
+      "variants": [
+        "bande autocollante en rouleau",
+        "شريط لاصق",
+        "scotch dyal lkoli",
+        "سكوتش ديال الكولي",
+        "scotch لاصق"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "dimensions": "30x60"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Ruban adhésif bleu 30x60 mm Azura",
+      "family": "tape",
+      "id": "c2a09ae0-c101-59cb-a5ed-7276f65878f9",
+      "key": "tape-4",
+      "name": "Ruban adhésif bleu 30x60 mm Azura",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-TAPE-4",
+      "specification": "bleu 30x60 mm Azura",
+      "supplier_reference": "CA-27-TAP04",
+      "trained_product": false,
+      "variants": [
+        "bande autocollante en rouleau",
+        "شريط لاصق",
+        "scotch dyal lkoli",
+        "سكوتش ديال الكولي",
+        "scotch لاصق"
+      ]
+    },
+    {
+      "attributes": {
+        "weight": "21 g"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Colle bâton 21 g Novella",
+      "family": "glue",
+      "id": "8dba9f4a-ff8b-54f7-a49f-5712c29241f6",
+      "key": "glue-1",
+      "name": "Colle bâton 21 g Novella",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-GLUE-1",
+      "specification": "bâton 21 g Novella",
+      "supplier_reference": "CA-27-GLU01",
+      "trained_product": true,
+      "variants": [
+        "adhésif pour travaux manuels",
+        "صمغ للأشغال",
+        "l9lue dyal lwer9",
+        "لݣلي ديال الورق",
+        "stick صمغ"
+      ]
+    },
+    {
+      "attributes": {
+        "weight": "40 g"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Colle bâton 40 g Novella",
+      "family": "glue",
+      "id": "b4354392-58be-533b-af44-474c52b4215c",
+      "key": "glue-2",
+      "name": "Colle bâton 40 g Novella",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-GLUE-2",
+      "specification": "bâton 40 g Novella",
+      "supplier_reference": "CA-27-GLU02",
+      "trained_product": true,
+      "variants": [
+        "adhésif pour travaux manuels",
+        "صمغ للأشغال",
+        "l9lue dyal lwer9",
+        "لݣلي ديال الورق",
+        "stick صمغ"
+      ]
+    },
+    {
+      "attributes": {
+        "capacity": "50 ml"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Colle liquide 50 ml Azura",
+      "family": "glue",
+      "id": "726ce7dd-232b-542d-961d-716a48a9e4d0",
+      "key": "glue-3",
+      "name": "Colle liquide 50 ml Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-GLUE-3",
+      "specification": "liquide 50 ml Azura",
+      "supplier_reference": "CA-27-GLU03",
+      "trained_product": true,
+      "variants": [
+        "adhésif pour travaux manuels",
+        "صمغ للأشغال",
+        "l9lue dyal lwer9",
+        "لݣلي ديال الورق",
+        "stick صمغ"
+      ]
+    },
+    {
+      "attributes": {
+        "capacity": "100 ml"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Colle liquide 100 ml Azura",
+      "family": "glue",
+      "id": "d5a3cc87-4576-55da-95eb-6a971eb0ff1e",
+      "key": "glue-4",
+      "name": "Colle liquide 100 ml Azura",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-GLUE-4",
+      "specification": "liquide 100 ml Azura",
+      "supplier_reference": "CA-27-GLU04",
+      "trained_product": false,
+      "variants": [
+        "adhésif pour travaux manuels",
+        "صمغ للأشغال",
+        "l9lue dyal lwer9",
+        "لݣلي ديال الورق",
+        "stick صمغ"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "noir",
+        "staple_type": "24/6"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Agrafeuse 24/6 noire Azura",
+      "family": "stapler",
+      "id": "afc22fa9-4c54-5951-ac79-05be3265001c",
+      "key": "stapler-1",
+      "name": "Agrafeuse 24/6 noire Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-STAPLER-1",
+      "specification": "24/6 noire Azura",
+      "supplier_reference": "CA-27-STA01",
+      "trained_product": true,
+      "variants": [
+        "pince qui relie les feuilles",
+        "دباسة للمكتب",
+        "dabbassa d lwe9",
+        "دباسة ديال الوراق",
+        "agrafe مكتب"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "noir",
+        "staple_type": "26/6"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Agrafeuse 26/6 noire Azura",
+      "family": "stapler",
+      "id": "a94a5608-95d0-50cf-bdd2-59fa18a93bed",
+      "key": "stapler-2",
+      "name": "Agrafeuse 26/6 noire Azura",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-STAPLER-2",
+      "specification": "26/6 noire Azura",
+      "supplier_reference": "CA-27-STA02",
+      "trained_product": true,
+      "variants": [
+        "pince qui relie les feuilles",
+        "دباسة للمكتب",
+        "dabbassa d lwe9",
+        "دباسة ديال الوراق",
+        "agrafe مكتب"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "staple_type": "24/6"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Agrafeuse 24/6 bleue Novella",
+      "family": "stapler",
+      "id": "a26f5a54-7833-539f-a582-0117effd278a",
+      "key": "stapler-3",
+      "name": "Agrafeuse 24/6 bleue Novella",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-STAPLER-3",
+      "specification": "24/6 bleue Novella",
+      "supplier_reference": "CA-27-STA03",
+      "trained_product": true,
+      "variants": [
+        "pince qui relie les feuilles",
+        "دباسة للمكتب",
+        "dabbassa d lwe9",
+        "دباسة ديال الوراق",
+        "agrafe مكتب"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Agrafeuse 10 bleue Novella",
+      "family": "stapler",
+      "id": "21859206-8bf7-5134-81e4-33a42cd4a785",
+      "key": "stapler-4",
+      "name": "Agrafeuse 10 bleue Novella",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-STAPLER-4",
+      "specification": "10 bleue Novella",
+      "supplier_reference": "CA-27-STA04",
+      "trained_product": false,
+      "variants": [
+        "pince qui relie les feuilles",
+        "دباسة للمكتب",
+        "dabbassa d lwe9",
+        "دباسة ديال الوراق",
+        "agrafe مكتب"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "dimensions": "13x60"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Ciseaux 13x60 mm bleus Azura",
+      "family": "scissors",
+      "id": "b5826991-ccf6-5afd-a763-4dd0d4ec4a96",
+      "key": "scissors-1",
+      "name": "Ciseaux 13x60 mm bleus Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-SCISSORS-1",
+      "specification": "13x60 mm bleus Azura",
+      "supplier_reference": "CA-27-SCI01",
+      "trained_product": false,
+      "variants": [
+        "outil à deux lames",
+        "مقص للورق",
+        "m9ass dyal l9et3",
+        "مقص ديال التقطاع",
+        "ciseaux مقص"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "dimensions": "21x90"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Ciseaux 21x90 mm bleus Azura",
+      "family": "scissors",
+      "id": "3a17585c-1194-52f7-87d9-99873a500ad4",
+      "key": "scissors-2",
+      "name": "Ciseaux 21x90 mm bleus Azura",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-SCISSORS-2",
+      "specification": "21x90 mm bleus Azura",
+      "supplier_reference": "CA-27-SCI02",
+      "trained_product": false,
+      "variants": [
+        "outil à deux lames",
+        "مقص للورق",
+        "m9ass dyal l9et3",
+        "مقص ديال التقطاع",
+        "ciseaux مقص"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "rouge",
+        "dimensions": "21x90"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Ciseaux 21x90 mm rouges Novella",
+      "family": "scissors",
+      "id": "8b37ae91-7d45-5c18-94a9-c17bd5be6fde",
+      "key": "scissors-3",
+      "name": "Ciseaux 21x90 mm rouges Novella",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-SCISSORS-3",
+      "specification": "21x90 mm rouges Novella",
+      "supplier_reference": "CA-27-SCI03",
+      "trained_product": false,
+      "variants": [
+        "outil à deux lames",
+        "مقص للورق",
+        "m9ass dyal l9et3",
+        "مقص ديال التقطاع",
+        "ciseaux مقص"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "rouge",
+        "dimensions": "13x60"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Ciseaux 13x60 mm rouges Novella",
+      "family": "scissors",
+      "id": "e2542175-06a7-501b-827f-d9f6aa58f6e0",
+      "key": "scissors-4",
+      "name": "Ciseaux 13x60 mm rouges Novella",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-SCISSORS-4",
+      "specification": "13x60 mm rouges Novella",
+      "supplier_reference": "CA-27-SCI04",
+      "trained_product": false,
+      "variants": [
+        "outil à deux lames",
+        "مقص للورق",
+        "m9ass dyal l9et3",
+        "مقص ديال التقطاع",
+        "ciseaux مقص"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "rouge",
+        "format": "a4"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Chemise à rabats A4 rouge Rivulis",
+      "family": "folder",
+      "id": "8bff3e16-8086-55b3-8de9-6b827d08f158",
+      "key": "folder-1",
+      "name": "Chemise à rabats A4 rouge Rivulis",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-FOLDER-1",
+      "specification": "A4 rouge Rivulis",
+      "supplier_reference": "CA-27-FOL01",
+      "trained_product": false,
+      "variants": [
+        "pochette pour classement",
+        "غلاف لحفظ الوثائق",
+        "dossier b elastik",
+        "دوسي ديال الوثائق",
+        "chemise ملف"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "rouge",
+        "format": "a5"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Chemise à rabats A5 rouge Rivulis",
+      "family": "folder",
+      "id": "8c0e0177-2120-5337-90af-6b7cb020f8d3",
+      "key": "folder-2",
+      "name": "Chemise à rabats A5 rouge Rivulis",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-FOLDER-2",
+      "specification": "A5 rouge Rivulis",
+      "supplier_reference": "CA-27-FOL02",
+      "trained_product": false,
+      "variants": [
+        "pochette pour classement",
+        "غلاف لحفظ الوثائق",
+        "dossier b elastik",
+        "دوسي ديال الوثائق",
+        "chemise ملف"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "format": "a4"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Chemise à rabats A4 bleue Novella",
+      "family": "folder",
+      "id": "67b604a4-9f6e-5083-9672-90274b44d81e",
+      "key": "folder-3",
+      "name": "Chemise à rabats A4 bleue Novella",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-FOLDER-3",
+      "specification": "A4 bleue Novella",
+      "supplier_reference": "CA-27-FOL03",
+      "trained_product": false,
+      "variants": [
+        "pochette pour classement",
+        "غلاف لحفظ الوثائق",
+        "dossier b elastik",
+        "دوسي ديال الوثائق",
+        "chemise ملف"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "format": "a5"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Chemise à rabats A5 bleue Novella",
+      "family": "folder",
+      "id": "fe87234a-3362-57d0-8360-35bff39c0c19",
+      "key": "folder-4",
+      "name": "Chemise à rabats A5 bleue Novella",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-FOLDER-4",
+      "specification": "A5 bleue Novella",
+      "supplier_reference": "CA-27-FOL04",
+      "trained_product": false,
+      "variants": [
+        "pochette pour classement",
+        "غلاف لحفظ الوثائق",
+        "dossier b elastik",
+        "دوسي ديال الوثائق",
+        "chemise ملف"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "vert",
+        "dimensions": "15x150"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Règle graduée 15x150 mm verte Azura",
+      "family": "ruler",
+      "id": "50178800-ef28-5129-8750-efc906e95d0c",
+      "key": "ruler-1",
+      "name": "Règle graduée 15x150 mm verte Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-RULER-1",
+      "specification": "15x150 mm verte Azura",
+      "supplier_reference": "CA-27-RUL01",
+      "trained_product": false,
+      "variants": [
+        "graduation pour mesurer",
+        "مسطرة للقياس",
+        "mestar dyal l9yass",
+        "مسطرة ديال القياس",
+        "règle مسطرة"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "vert",
+        "dimensions": "15x300"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Règle graduée 15x300 mm verte Azura",
+      "family": "ruler",
+      "id": "f01256b2-b273-53f5-9517-4326c41134d4",
+      "key": "ruler-2",
+      "name": "Règle graduée 15x300 mm verte Azura",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-RULER-2",
+      "specification": "15x300 mm verte Azura",
+      "supplier_reference": "CA-27-RUL02",
+      "trained_product": false,
+      "variants": [
+        "graduation pour mesurer",
+        "مسطرة للقياس",
+        "mestar dyal l9yass",
+        "مسطرة ديال القياس",
+        "règle مسطرة"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "dimensions": "15x150"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Règle graduée 15x150 mm bleue Novella",
+      "family": "ruler",
+      "id": "2311b4ef-765f-588e-9f67-379a26bd6eea",
+      "key": "ruler-3",
+      "name": "Règle graduée 15x150 mm bleue Novella",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-RULER-3",
+      "specification": "15x150 mm bleue Novella",
+      "supplier_reference": "CA-27-RUL03",
+      "trained_product": false,
+      "variants": [
+        "graduation pour mesurer",
+        "مسطرة للقياس",
+        "mestar dyal l9yass",
+        "مسطرة ديال القياس",
+        "règle مسطرة"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "bleu",
+        "dimensions": "15x300"
+      },
+      "brand": "Novella",
+      "description": "Fourniture scolaire ou de bureau. Règle graduée 15x300 mm bleue Novella",
+      "family": "ruler",
+      "id": "18e89bc8-a48e-562a-b2e2-a25181eff4a0",
+      "key": "ruler-4",
+      "name": "Règle graduée 15x300 mm bleue Novella",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-RULER-4",
+      "specification": "15x300 mm bleue Novella",
+      "supplier_reference": "CA-27-RUL04",
+      "trained_product": false,
+      "variants": [
+        "graduation pour mesurer",
+        "مسطرة للقياس",
+        "mestar dyal l9yass",
+        "مسطرة ديال القياس",
+        "règle مسطرة"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "jaune",
+        "dimensions": "50x50"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Bloc repositionnable jaune 50x50 mm Azura",
+      "family": "notes",
+      "id": "50feb613-1cb5-5dcb-a173-4cbc88b0896d",
+      "key": "notes-1",
+      "name": "Bloc repositionnable jaune 50x50 mm Azura",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-NOTES-1",
+      "specification": "jaune 50x50 mm Azura",
+      "supplier_reference": "CA-27-NOT01",
+      "trained_product": false,
+      "variants": [
+        "petits pense-bêtes collants",
+        "أوراق ملاحظات لاصقة",
+        "postit dyal tfkir",
+        "وراق ديال التفكار",
+        "postit ملاحظات"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "vert",
+        "dimensions": "50x50"
+      },
+      "brand": "Azura",
+      "description": "Fourniture scolaire ou de bureau. Bloc repositionnable vert 50x50 mm Azura",
+      "family": "notes",
+      "id": "64e60919-fd47-586e-956e-ae86bc799c75",
+      "key": "notes-2",
+      "name": "Bloc repositionnable vert 50x50 mm Azura",
+      "packs": [
+        "BOX",
+        "PACK"
+      ],
+      "sku": "QA2C-NOTES-2",
+      "specification": "vert 50x50 mm Azura",
+      "supplier_reference": "CA-27-NOT02",
+      "trained_product": false,
+      "variants": [
+        "petits pense-bêtes collants",
+        "أوراق ملاحظات لاصقة",
+        "postit dyal tfkir",
+        "وراق ديال التفكار",
+        "postit ملاحظات"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "jaune",
+        "dimensions": "75x75"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Bloc repositionnable jaune 75x75 mm Rivulis",
+      "family": "notes",
+      "id": "0ee4db46-c2ba-54af-a4e9-13ef1580058d",
+      "key": "notes-3",
+      "name": "Bloc repositionnable jaune 75x75 mm Rivulis",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ],
+      "sku": "QA2C-NOTES-3",
+      "specification": "jaune 75x75 mm Rivulis",
+      "supplier_reference": "CA-27-NOT03",
+      "trained_product": false,
+      "variants": [
+        "petits pense-bêtes collants",
+        "أوراق ملاحظات لاصقة",
+        "postit dyal tfkir",
+        "وراق ديال التفكار",
+        "postit ملاحظات"
+      ]
+    },
+    {
+      "attributes": {
+        "color": "vert",
+        "dimensions": "75x75"
+      },
+      "brand": "Rivulis",
+      "description": "Fourniture scolaire ou de bureau. Bloc repositionnable vert 75x75 mm Rivulis",
+      "family": "notes",
+      "id": "88832da2-4554-504f-87fc-30f2a5deae4c",
+      "key": "notes-4",
+      "name": "Bloc repositionnable vert 75x75 mm Rivulis",
+      "packs": [
+        "CARTON",
+        "PACK"
+      ],
+      "sku": "QA2C-NOTES-4",
+      "specification": "vert 75x75 mm Rivulis",
+      "supplier_reference": "CA-27-NOT04",
+      "trained_product": false,
+      "variants": [
+        "petits pense-bêtes collants",
+        "أوراق ملاحظات لاصقة",
+        "postit dyal tfkir",
+        "وراق ديال التفكار",
+        "postit ملاحظات"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "product_id": "a405a116-f7a6-57d8-b43a-c47d211c8167",
+      "reference": "CA-27-NOT01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "30c237e8-a338-5dca-921b-10a9e85a4f12",
+      "reference": "CA-27-NOT02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "7114258f-58c3-5fd4-9801-618fbdb90242",
+      "reference": "CA-27-NOT03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "21c83a52-a62e-5b75-bcfe-ec54978e023c",
+      "reference": "CA-27-NOT04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "7c31be9b-192d-5aed-b0b3-ffab577b84a6",
+      "reference": "CA-27-PEN01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "03d2c795-6497-5ba2-839d-c8639e84429a",
+      "reference": "CA-27-PEN02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "2933590f-e746-5eb1-b097-c8925628e36a",
+      "reference": "CA-27-PEN03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "1d7ff7c1-1bf4-514b-9776-c9ef187c61fe",
+      "reference": "CA-27-PEN04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "b098070f-26a8-561c-8c0a-c73a19fe3c3f",
+      "reference": "CA-27-MAR01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "49d40c39-7215-50bf-94e8-f9a8679dfa36",
+      "reference": "CA-27-MAR02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "e1a27e3c-7a8d-5f29-b3bd-cea1fd95f569",
+      "reference": "CA-27-MAR03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "bc997d96-eec9-5ce8-95de-2fdf5760bcbd",
+      "reference": "CA-27-MAR04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "fa2280b5-be30-5e1b-892e-2298527aacec",
+      "reference": "CA-27-PAP01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "REAM"
+    },
+    {
+      "product_id": "f92c5d39-0a47-5484-b97d-eee4d6adff54",
+      "reference": "CA-27-PAP02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "REAM"
+    },
+    {
+      "product_id": "40d0a10c-3665-5278-a7b8-374839ea41e9",
+      "reference": "CA-27-PAP03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "REAM"
+    },
+    {
+      "product_id": "028b9a93-3c16-59bd-8d01-3be85641b635",
+      "reference": "CA-27-PAP04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "REAM"
+    },
+    {
+      "product_id": "459d7332-bb98-5e1c-8080-4436f2efcf7a",
+      "reference": "CA-27-ERA01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "00cd6869-09e0-5241-91e0-de50b550e975",
+      "reference": "CA-27-ERA02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "4effd88f-44cb-5c90-8289-0560b36fad53",
+      "reference": "CA-27-ERA03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "8cfde703-db9c-5de9-9d29-607ad0db0a25",
+      "reference": "CA-27-ERA04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "4e069cf1-03b6-511c-8d3e-564c1011f3a0",
+      "reference": "CA-27-TAP01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "584aa028-7709-50c0-bf79-9dc65dd3940c",
+      "reference": "CA-27-TAP02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "2a3d24c9-72d6-55ed-8a32-de33863a7058",
+      "reference": "CA-27-TAP03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "c2a09ae0-c101-59cb-a5ed-7276f65878f9",
+      "reference": "CA-27-TAP04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "8dba9f4a-ff8b-54f7-a49f-5712c29241f6",
+      "reference": "CA-27-GLU01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "b4354392-58be-533b-af44-474c52b4215c",
+      "reference": "CA-27-GLU02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "726ce7dd-232b-542d-961d-716a48a9e4d0",
+      "reference": "CA-27-GLU03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "d5a3cc87-4576-55da-95eb-6a971eb0ff1e",
+      "reference": "CA-27-GLU04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "afc22fa9-4c54-5951-ac79-05be3265001c",
+      "reference": "CA-27-STA01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "a94a5608-95d0-50cf-bdd2-59fa18a93bed",
+      "reference": "CA-27-STA02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "a26f5a54-7833-539f-a582-0117effd278a",
+      "reference": "CA-27-STA03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "21859206-8bf7-5134-81e4-33a42cd4a785",
+      "reference": "CA-27-STA04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "b5826991-ccf6-5afd-a763-4dd0d4ec4a96",
+      "reference": "CA-27-SCI01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "3a17585c-1194-52f7-87d9-99873a500ad4",
+      "reference": "CA-27-SCI02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "8b37ae91-7d45-5c18-94a9-c17bd5be6fde",
+      "reference": "CA-27-SCI03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "e2542175-06a7-501b-827f-d9f6aa58f6e0",
+      "reference": "CA-27-SCI04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "8bff3e16-8086-55b3-8de9-6b827d08f158",
+      "reference": "CA-27-FOL01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "8c0e0177-2120-5337-90af-6b7cb020f8d3",
+      "reference": "CA-27-FOL02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "67b604a4-9f6e-5083-9672-90274b44d81e",
+      "reference": "CA-27-FOL03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "fe87234a-3362-57d0-8360-35bff39c0c19",
+      "reference": "CA-27-FOL04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "50178800-ef28-5129-8750-efc906e95d0c",
+      "reference": "CA-27-RUL01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "f01256b2-b273-53f5-9517-4326c41134d4",
+      "reference": "CA-27-RUL02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "2311b4ef-765f-588e-9f67-379a26bd6eea",
+      "reference": "CA-27-RUL03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "18e89bc8-a48e-562a-b2e2-a25181eff4a0",
+      "reference": "CA-27-RUL04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    },
+    {
+      "product_id": "50feb613-1cb5-5dcb-a173-4cbc88b0896d",
+      "reference": "CA-27-NOT01",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "64e60919-fd47-586e-956e-ae86bc799c75",
+      "reference": "CA-27-NOT02",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "0ee4db46-c2ba-54af-a4e9-13ef1580058d",
+      "reference": "CA-27-NOT03",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "88832da2-4554-504f-87fc-30f2a5deae4c",
+      "reference": "CA-27-NOT04",
+      "supplier_id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "unit": "CARTON"
+    }
+  ],
+  "seed": 23187,
+  "suppliers": [
+    {
+      "id": "431546e1-334a-50ec-aff5-65d43751fc78",
+      "key": "2c-nord",
+      "name": "Quai Boreal Fictif"
+    },
+    {
+      "id": "a2683f26-05b2-5ec3-969b-4022b63c42f7",
+      "key": "2c-sud",
+      "name": "Atelier Cobalt Fictif"
+    }
+  ]
+}

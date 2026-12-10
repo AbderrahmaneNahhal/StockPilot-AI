@@ -1,0 +1,103 @@
+[
+  {
+    "id": "message-1",
+    "language": "fr",
+    "text": "Bonjour, je veux 3 cartons de cahiers 96 pages et 2 boîtes de stylos bleus.",
+    "expected": [
+      {
+        "product_id": null,
+        "state": "AMBIGUOUS",
+        "quantity": "3",
+        "packaging": "CARTON"
+      },
+      {
+        "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+        "state": "IDENTIFIED",
+        "quantity": "2",
+        "packaging": "BOX"
+      }
+    ]
+  },
+  {
+    "id": "message-2",
+    "language": "darija",
+    "text": "Bghit 3 karton cahier 96p o 2 boitat stylo bleu.",
+    "expected": [
+      {
+        "product_id": null,
+        "state": "AMBIGUOUS",
+        "quantity": "3",
+        "packaging": "CARTON"
+      },
+      {
+        "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+        "state": "IDENTIFIED",
+        "quantity": "2",
+        "packaging": "BOX"
+      }
+    ]
+  },
+  {
+    "id": "message-3",
+    "language": "ar",
+    "text": "بغيت ٣ كراتن دفتر مربعات و٢ علب أقلام زرقاء.",
+    "expected": [
+      {
+        "product_id": null,
+        "state": "AMBIGUOUS",
+        "quantity": "3",
+        "packaging": "CARTON"
+      },
+      {
+        "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+        "state": "IDENTIFIED",
+        "quantity": "2",
+        "packaging": "BOX"
+      }
+    ]
+  },
+  {
+    "id": "message-4",
+    "language": "fr",
+    "text": "Stylo noir; 3 boîtes de compas souples; 2 cartons de stylo noir",
+    "expected": [
+      {
+        "product_id": "71baf064-8a6c-5e7e-83cc-b194d5a4f59c",
+        "state": "IDENTIFIED",
+        "quantity": null,
+        "packaging": null
+      },
+      {
+        "product_id": null,
+        "state": "UNKNOWN",
+        "quantity": "3",
+        "packaging": "BOX"
+      },
+      {
+        "product_id": null,
+        "state": "CONTRADICTORY",
+        "quantity": "2",
+        "packaging": "CARTON"
+      }
+    ]
+  },
+  {
+    "id": "message-5",
+    "language": "mixed",
+    "text": "٢ علب stylo أزرق; Cahier مربعات 96p",
+    "expected": [
+      {
+        "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+        "state": "IDENTIFIED",
+        "quantity": "2",
+        "packaging": "BOX"
+      },
+      {
+        "product_id": null,
+        "state": "AMBIGUOUS",
+        "quantity": null,
+        "packaging": null
+      }
+    ]
+  }
+]

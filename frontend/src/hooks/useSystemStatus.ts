@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { checkService } from "../services/api";
+import { checkService, documentCapability } from "../services/api";
 import type { SystemStatus } from "../types/system";
 
 export function useSystemStatus() {
@@ -9,6 +9,7 @@ export function useSystemStatus() {
     checkedAt: null,
   });
   const [refreshing, setRefreshing] = useState(false);
+  const [documents, setDocuments] = useState<string>();
   const activeController = useRef<AbortController | null>(null);
 
   const refresh = useCallback(async () => {
@@ -29,6 +30,8 @@ export function useSystemStatus() {
           checkedAt: new Date(),
         });
       }
+      const capability = await documentCapability(controller.signal).catch(() => "disabled");
+      if (activeController.current === controller) setDocuments(capability);
     } finally {
       window.clearTimeout(timeout);
       if (activeController.current === controller) setRefreshing(false);
@@ -45,5 +48,5 @@ export function useSystemStatus() {
     };
   }, [refresh]);
 
-  return { status, refreshing, refresh };
+  return { status, refreshing, refresh, documents };
 }

@@ -47,6 +47,10 @@ def create_app() -> FastAPI:
     application.add_exception_handler(Exception, unexpected_error_handler)
     application.add_exception_handler(RequestValidationError, validation_error_handler)
     application.include_router(router, prefix="/api/v1")
+    if settings.documents_mode != "disabled":
+        from app.modules.documents.routes import router as documents_router
+
+        application.include_router(documents_router, prefix="/api/v1")
     return application
 
 

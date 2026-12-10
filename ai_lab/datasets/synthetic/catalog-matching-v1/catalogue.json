@@ -1,0 +1,200 @@
+{
+  "products": [
+    {
+      "id": "c2d9390a-3385-5d28-a6de-37c0b941aef4",
+      "key": "N96G",
+      "sku": "QA23-N96G",
+      "name": "Cahier grands carreaux 96 pages A4",
+      "brand": "Alméa",
+      "packs": [
+        "CARTON",
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "0a2977f5-a8b7-5787-9b7c-24458a50447f",
+      "key": "N96P",
+      "sku": "QA23-N96P",
+      "name": "Cahier petits carreaux 96 pages A4",
+      "brand": "Alméa",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "adeb7e60-40e6-5964-81af-930e5a370948",
+      "key": "N48G",
+      "sku": "QA23-N48G",
+      "name": "Cahier grands carreaux 48 pages A4",
+      "brand": "Alméa",
+      "packs": [
+        "CARTON",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "711b7661-7f4a-55ea-8e74-3ebe5b661965",
+      "key": "N96A",
+      "sku": "QA23-N96A",
+      "name": "Cahier grands carreaux 96 pages A5",
+      "brand": "Alméa",
+      "packs": [
+        "CARTON",
+        "BOX"
+      ]
+    },
+    {
+      "id": "314b1021-343d-587d-8833-560804574baf",
+      "key": "N96B",
+      "sku": "QA23-N96B",
+      "name": "Cahier grands carreaux 96 pages A4",
+      "brand": "Rivola",
+      "packs": [
+        "CARTON",
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+      "key": "SBL",
+      "sku": "QA23-SBL",
+      "name": "Stylo bille bleu Alméa",
+      "brand": "Alméa",
+      "packs": [
+        "BOX",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "71baf064-8a6c-5e7e-83cc-b194d5a4f59c",
+      "key": "SNR",
+      "sku": "QA23-SNR",
+      "name": "Stylo bille noir Alméa",
+      "brand": "Alméa",
+      "packs": [
+        "BOX"
+      ]
+    },
+    {
+      "id": "54952075-7e39-5b8d-96da-77778b09372d",
+      "key": "SRG",
+      "sku": "QA23-SRG",
+      "name": "Stylo bille rouge Rivola",
+      "brand": "Rivola",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "fd9b7282-eb0c-519d-882f-8a05bdfcfe7d",
+      "key": "P80",
+      "sku": "QA23-P80",
+      "name": "Papier blanc A4 210x297 mm 80g",
+      "brand": "Alméa",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "d21d815c-2dd0-59db-b093-46fce61d9f11",
+      "key": "P82",
+      "sku": "QA23-P82",
+      "name": "Papier blanc A5 148x210 mm 80g",
+      "brand": "Alméa",
+      "packs": [
+        "REAM"
+      ]
+    },
+    {
+      "id": "60a91309-ffbe-5cdf-bc81-2c03d5b7b9a8",
+      "key": "EQ20",
+      "sku": "QA23-EQ20",
+      "name": "Équerre transparente 20 cm Rivola",
+      "brand": "Rivola",
+      "packs": [
+        "PIECE",
+        "PACK"
+      ]
+    },
+    {
+      "id": "6b669c4a-cc83-5d8a-bfad-134474d89e73",
+      "key": "G2",
+      "sku": "QA23-G2",
+      "name": "Gomme bicolore Alméa",
+      "brand": "Alméa",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "2e11e8bc-a43f-543c-b579-cd8672c98dab",
+      "key": "atelier",
+      "name": "Atelier Témoin"
+    },
+    {
+      "id": "6a251b03-7f82-584e-b4e7-5105e16f336a",
+      "key": "maison",
+      "name": "Maison Repère"
+    }
+  ],
+  "aliases": [
+    {
+      "product_id": "0a2977f5-a8b7-5787-9b7c-24458a50447f",
+      "original": "Atlas réglure fine",
+      "supplier_id": "2e11e8bc-a43f-543c-b579-cd8672c98dab"
+    },
+    {
+      "product_id": "adeb7e60-40e6-5964-81af-930e5a370948",
+      "original": "Atlas réglure fine",
+      "supplier_id": "6a251b03-7f82-584e-b4e7-5105e16f336a"
+    },
+    {
+      "product_id": "c2d9390a-3385-5d28-a6de-37c0b941aef4",
+      "original": "Registre Orion 96",
+      "supplier_id": null
+    },
+    {
+      "product_id": "314b1021-343d-587d-8833-560804574baf",
+      "original": "Registre Orion 96",
+      "supplier_id": null
+    },
+    {
+      "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+      "original": "قلم موجة أزرق",
+      "supplier_id": null
+    },
+    {
+      "product_id": "71baf064-8a6c-5e7e-83cc-b194d5a4f59c",
+      "original": "Stylo Obsidienne",
+      "supplier_id": null
+    }
+  ],
+  "references": [
+    {
+      "product_id": "54952075-7e39-5b8d-96da-77778b09372d",
+      "supplier_id": "2e11e8bc-a43f-543c-b579-cd8672c98dab",
+      "reference": "QA23-SRF-RED",
+      "unit": "PACK"
+    }
+  ],
+  "barcodes": [
+    {
+      "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+      "value": "QA23-CODE-SBL",
+      "unit": "BOX"
+    },
+    {
+      "product_id": "0a2977f5-a8b7-5787-9b7c-24458a50447f",
+      "value": "QA23-CODE-N96P",
+      "unit": "BOX"
+    }
+  ]
+}

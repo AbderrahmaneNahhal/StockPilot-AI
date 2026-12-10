@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 from functools import lru_cache
 
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -26,5 +26,7 @@ def get_session() -> Iterator[Session]:
 
 
 def check_database() -> None:
+    from app.db.schema import inspect_schema
+
     with get_engine().connect() as connection:
-        connection.execute(text("SELECT 1"))
+        inspect_schema(connection)

@@ -1,0 +1,10 @@
+{
+  "id": "stockpilot-catalog-retrieval-v1",
+  "version": "1.0.0",
+  "origin": "synthetic",
+  "assets": {
+    "catalogue.json": "9834062864b99a08b6a6d8ff8d41cde97f7156181f40e431a8a6ff4397459271",
+    "queries.json": "4bd59dad907880f356d9c51d2eaf11da296689e7cca2d45a4013aa408920537a",
+    "visual.json": "5cf3f98367762e77559abc2406df6d1c2915353056fdca25e606161b31b4705f"
+  }
+}

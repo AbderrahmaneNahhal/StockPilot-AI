@@ -1,0 +1,23 @@
+{
+  "protocol": "E1b-1.0",
+  "development": {"dataset": "stockpilot-phase2a1-documents", "split": "train", "documents": 6},
+  "paired_regression": {"dataset": "stockpilot-phase2a1-documents", "split": "test", "documents": 12, "independent": false},
+  "held_out": {
+    "dataset": "stockpilot-phase2a2-challenge",
+    "split": "test",
+    "documents": 12,
+    "families": ["registre", "quadrille", "colonne"],
+    "manifest_sha256": "5f571b7f340ff2c66a9e567d53b06ef132058be0e7e94348fc7abdfa6780e221"
+  },
+  "integration_screen": {
+    "reference": "deterministic",
+    "minimum_absolute_gain_in_complete_lines": 0.03,
+    "critical_failure_must_not_increase": true,
+    "invented_value_rate_must_not_increase": true,
+    "p95_seconds_per_page": 15,
+    "cpu_process_rss_mib": 2048,
+    "gpu_total_used_mib": 3584,
+    "human_validation": "required",
+    "claim_of_statistical_risk_guarantee": false
+  }
+}

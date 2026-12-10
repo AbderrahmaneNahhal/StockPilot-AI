@@ -1,13 +1,14 @@
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query, UploadFile
+from fastapi import APIRouter, HTTPException, Query, Response, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 
 from app.core.domain import NameSort, Page, ProductSort, audit, commit
 from app.modules.auth.permissions import CatalogReader, CatalogWriter, Database
 from app.modules.catalog import repository, service
 from app.modules.catalog.images import image_path, remove_file, replace_image
+from app.modules.catalog.intelligent_search import catalog_query
 from app.modules.catalog.labels import render_labels
 from app.modules.catalog.models import Brand, Category
 from app.modules.catalog.schemas import (
@@ -55,6 +56,15 @@ def list_products(
 @router.post("/products", response_model=ProductRead, status_code=201)
 def create_product(data: ProductCreate, actor: CatalogWriter, session: Database):
     return service.save_product(session, data, actor)
+
+
+@router.get("/products/intelligent-search")
+def search_products(actor: CatalogReader, session: Database, response: Response,
+                    q: str = Query(min_length=1, max_length=200)):
+    if not q.strip():
+        raise HTTPException(422, "Indiquez une désignation ou une référence.")
+    response.headers["Cache-Control"] = "private, no-store"
+    return catalog_query(session, q.strip())
 
 
 @router.get("/products/{product_id}", response_model=ProductRead)

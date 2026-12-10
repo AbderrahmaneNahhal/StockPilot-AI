@@ -8,13 +8,14 @@ import re
 import time
 import warnings
 
-from pydantic import TypeAdapter
+from pydantic import TypeAdapter, ValidationError
 
 from sqlalchemy import func, select, text
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.core.domain import audit, commit, normalize_name
+from app.core.domain import audit, normalize_name
 from app.db.session import get_engine
 from app.modules.auth.models import User
 from app.modules.auth.repository import revoke_user_sessions
@@ -63,10 +64,19 @@ def bootstrap_admin(username: str | None, display_name: str | None) -> None:
 
 
 def reset_password(username: str) -> None:
-    username = TypeAdapter(Username).validate_python(username)
+    try:
+        username = TypeAdapter(Username).validate_python(username)
+    except ValidationError:
+        raise ValueError("Format d’identifiant invalide.") from None
     # Validation identique à une modification administrative, sans transformer
     # le mot de passe (espaces et casse font partie du secret).
-    data = UserUpdate(password=prompt_new_password())
+    entered = prompt_new_password()
+    try:
+        data = UserUpdate(password=entered)
+    except ValidationError:
+        raise ValueError(
+            "Le nouveau mot de passe doit contenir 12 à 128 caractères, dont au moins un caractère non blanc."
+        ) from None
     password = data.password.get_secret_value()
     with Session(get_engine()) as session:
         user = session.scalar(select(User).where(User.username == username).with_for_update())
@@ -85,7 +95,7 @@ def reset_password(username: str) -> None:
             "password_reset_cli",
             {"source": "local_cli", "sessions_revoked": True},
         )
-        commit(session)
+        session.commit()
     print(
         "Mot de passe réinitialisé et sessions révoquées. "
         "Rôle et activation inchangés ; limites de connexion conservées."
@@ -286,6 +296,12 @@ def main() -> None:
         # Les ValidationError peuvent contenir la saisie : ne jamais les afficher.
         if isinstance(error, ValueError) and type(error) is ValueError:
             print(str(error))
+        elif args.command == "reset-password" and isinstance(error, DBAPIError):
+            state = getattr(error.orig, "sqlstate", None)
+            if isinstance(state, str) and re.fullmatch(r"[0-9A-Z]{5}", state):
+                print(f"Réinitialisation non confirmée par PostgreSQL (SQLSTATE {state}).")
+            else:
+                print("Réinitialisation non confirmée par PostgreSQL. Vérifier la connexion à la base.")
         else:
             print(
                 "Opération refusée. Vérifier la configuration et les contraintes, sans afficher de secret."

@@ -1,6 +1,6 @@
 # Roadmap
 
-État au 30 novembre 2026. Les phases sont ajustables selon le calendrier académique
+État au 9 décembre 2026. Les phases sont ajustables selon le calendrier académique
 et les retours terrain. Aucune date de soutenance n’a été fournie.
 
 | Phase | Livrable et sortie attendue | Dépendances | État |
@@ -9,7 +9,10 @@ et les retours terrain. Aucune date de soutenance n’a été fournie.
 | 1A — Authentification et catalogue | JWT/RBAC, utilisateurs, produits/conditionnements/codes-barres, images, étiquettes et pagination | Phase 0 | Implémentée ; résultats dans PHASE_1A_REPORT.md |
 | 1B — Partenaires et échanges | Clients, fournisseurs, associations, imports CSV/Excel confirmés et exports filtrés | Phase 1A, validation du grossiste | Implémentée ; résultats dans PHASE_1B_REPORT.md |
 | 1C — Stocks | Emplacements, mouvements, camion, réservations, inventaires et idempotence | Phases 1A–1B, recette combinée et validation terrain | Implémentée ; recette utilisateur et matériel à valider |
-| 2 — IA visuelle | OCR/VLM, extraction structurée de factures et écran de validation, candidats visuels | Catalogue minimal, documents annotés et anonymisés | Prévue, priorité académique |
+| 2A–2B — Documents et recherche | OCR, revue avec preuves, appariement catalogue et recherche hybride E5 | Catalogue fictif et jeu annoté | Évaluées en recette isolée |
+| 2C — Adaptation | Comparaison du modèle de référence et de variantes E5 | Partitions synthétiques gelées | Évaluation terminée, modèle spécialisé hors application |
+| 2C.1 — Stabilisation | Schéma compatible, ACL, médias, disponibilité, restauration et validation technique | Audit pré-2D | Campagne isolée, [preuves et blocages](PHASE_2C1_REPORT.md) |
+| 2D — Calibration | Calibration indépendante et évaluation confirmatoire | Portes 2C.1, protocole gelé et autorisation des données | En attente de décision |
 | 3 — IA textuelle | LLM configurable, RAG sourcé, ingestion et outils de lecture métier | Phase 1, autorisations et corpus | Prévue, priorité académique |
 | 4 — IA agentique | LangGraph/MCP, workflows de propositions et validations | Services métier fiables, phases 2–3 | Prévue, priorité académique |
 | 5 — Soutenance IA générative | Démonstration intégrée, tests d’accès, évaluation textuelle/visuelle, rapport | Périmètre priorisé des phases 1–4 | Prévue |
@@ -40,7 +43,7 @@ soutenance sans implémentation et tests correspondants.
 
 ## Prochaine étape recommandée
 
-Après revue de la Phase 1B, confirmer les classifications, portefeuilles clients,
-unités/facteurs réels et règles de réservation pour la Phase 1C. Tester les modèles
-d’import avec un extrait autorisé du catalogue réel. Aucun stock, mouvement ni
-document commercial n’est ajouté automatiquement. La Phase 1C n’est pas commencée.
+Poursuivre les contrôles 2C.1 en recette synthétique jusqu’à la levée des blocages
+documentés. L’ouverture de la 2D, une activation sur la pile principale et l’emploi
+de pièces commerciales font l’objet de décisions distinctes.
+[Matrice de validation](PHASE_2C1_VALIDATION_MATRIX.json)

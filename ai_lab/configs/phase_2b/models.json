@@ -1,0 +1,43 @@
+{
+  "e5": {
+    "repo": "intfloat/multilingual-e5-small", "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3", "license": "MIT", "dimensions": 384,
+    "files": {
+      "config.json": [655, "60a2a84020f1d74cc53ea9e8c4e91cf4af6c2b68"],
+      "model.safetensors": [470641600, "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"],
+      "special_tokens_map.json": [167, "e0b1d18ecd0ae4ff1d47bd297d910c0cf83e504b"],
+      "tokenizer.json": [17082730, "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"],
+      "tokenizer_config.json": [443, "059214673d9d6d2ee319411e2ffec8c024b816d5"]
+    }
+  },
+  "bge": {
+    "repo": "BAAI/bge-m3", "revision": "5617a9f61b028005a4858fdac845db406aefb181", "license": "MIT", "dimensions": 1024,
+    "files": {
+      "config.json": [687, "e6eda1c72da8f9dc30fdd9b69c73d35af3b7a7ad"],
+      "pytorch_model.bin": [2271145830, "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"],
+      "special_tokens_map.json": [964, "b1879d702821e753ffe4245048eee415d54a9385"],
+      "tokenizer.json": [17098108, "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"],
+      "tokenizer_config.json": [444, "dc69ac559dcba2694012009aaa108c614541789a"]
+    }
+  },
+  "siglip": {
+    "repo": "google/siglip2-base-patch16-224", "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2", "license": "Apache-2.0", "dimensions": 768,
+    "files": {
+      "config.json": [253, "c8cd2a20e58a738f44f267ae19f9568ff1095698"],
+      "model.safetensors": [1500800904, "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"],
+      "preprocessor_config.json": [394, "2e52d8e8492b5c496ae04c37bfa09760469fb18b"],
+      "special_tokens_map.json": [636, "8d6368f7e735fbe4781bf6e956b7c6ad0586df80"],
+      "tokenizer.json": [34363039, "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322"],
+      "tokenizer_config.json": [47164, "d97c5412159422c3b56fbc99076b1dcc25dd7856"]
+    }
+  },
+  "reranker": {
+    "repo": "BAAI/bge-reranker-v2-m3", "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e", "license": "Apache-2.0", "dimensions": null,
+    "files": {
+      "config.json": [795, "9f62673cb00ec41dcec8947b9ed16f6f2eb23ba2"],
+      "model.safetensors": [2271071852, "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286"],
+      "special_tokens_map.json": [964, "b1879d702821e753ffe4245048eee415d54a9385"],
+      "tokenizer.json": [17098273, "69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15"],
+      "tokenizer_config.json": [1173, "328a00a9a560aadcf2a3064f917517359eb3cc26"]
+    }
+  }
+}

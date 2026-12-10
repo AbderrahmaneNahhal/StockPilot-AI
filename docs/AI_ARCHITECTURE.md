@@ -1,14 +1,91 @@
 # Architecture IA cible
 
-**Phase 2.3 · 7 décembre 2026.** Le monolithe modulaire FastAPI, React,
+## Stabilisation de la recette 2C.1
+
+Le démarrage lit la révision Alembic et contrôle les tables métier avec
+l’identité d’exécution. Une révision inconnue ou un socle incomplet bloque le
+démarrage. Les migrations s’exécutent à part avec une appartenance temporaire
+au rôle propriétaire. L’API, le worker OCR et l’indexeur utilisent des rôles
+distincts. L’encodeur E5 reçoit les requêtes sur un réseau privé, sans accès SQL.
+
+Le mode `disabled` retire les routes documentaires. Le mode `paused` garde les
+lectures autorisées et gèle admissions et relances. Le mode `enabled` exige un
+schéma documentaire connu et un heartbeat frais. La file PostgreSQL, les baux
+et les identifiants de tentative assurent la reprise. Le repli lexical conserve
+les fonctions métier lors d’une panne sémantique. [Statuts et preuves 2C.1](PHASE_2C1_REPORT.md)
+
+### Contrôle des copies documentaires
+
+| Copie | Accès attendu | Vérification fictive ou prérequis |
+| --- | --- | --- |
+| Originaux et aperçus | Propriétaire ou administrateur autorisé via l’API, worker sur volume privé | Empreintes, références SQL et cache HTTP privé |
+| OCR, revue et tentatives | Périmètre documentaire et compte de service restreint | Comparaison métadonnées avant et après restauration |
+| Audit de correction | Accès audité aux rôles autorisés | Version et catégories de champs pour les nouvelles corrections, historique conservé |
+| Logs techniques | Exploitant habilité, accès journalisé | Contrôle de scénarios fictifs et de la présence de contenu brut |
+| Sauvegardes | Opérateurs désignés et droits distincts de lecture/gestion de la clé | Chiffrement et restauration sur des cibles neuves. L’outil local de recette conserve sa clé à côté de la sauvegarde, dans un répertoire ignoré. Un coffre séparé, rotation, accès audité et test de rétention sont requis avant toute donnée réelle |
+| Exports et captures d’essai | Workspace isolé de recette, accès limité à l’équipe | Exclusion des configurations, sauvegardes, caches et artefacts privés du lot Git |
+
+L’inventaire de recette estime la classe d’âge à 30 jours et laisse un délai
+d’une heure avant de compter les fichiers sans référence. Il ne retire aucun
+fichier. Confirmer toute anomalie d’un inventaire en ligne par une capture
+coordonnée hors écritures concurrentes. Avant collecte réelle, un responsable
+identifié approuve finalités, autorisations et durées séparées pour les six
+copies, et définit les suspensions légales de rétention, l’expiration des
+sauvegardes et la conduite à tenir après restauration d’une copie ancienne.
+
+**Phase 2A.1 · 7 décembre 2026.** Le monolithe modulaire FastAPI, React,
 TypeScript et PostgreSQL 17 conserve ses règles, son authentification et ses
 transactions. Les extensions pgvector et pg_trgm sont installées dans la pile
 principale. La recherche vectorielle exacte reste le choix du pilote. Le
-worker, la compréhension des commandes et les écrans de revue restent des
-cibles de réalisation. Le laboratoire `ai_lab/` versionne les expériences
-séparément du backend.
+worker documentaire CPU et la revue de factures et bons de livraison sont
+implémentés et éprouvés sur la recette synthétique. Les modules de compréhension
+des commandes restent à réaliser. Le laboratoire `ai_lab/` versionne les
+expériences séparément du backend.
+[Rapport documentaire](PHASE_2A_1_REPORT.md) ·
 [Rapport de bascule](PHASE_2_3_REPORT.md) ·
 [Registre des décisions](AI_TECHNOLOGY_DECISIONS.md)
+
+## Périmètre documentaire livré
+
+FastAPI expose `/api/v1/documents` pour le dépôt et la liste, puis le détail,
+le téléchargement, les pages PNG, la relance, la correction et la validation
+sur un UUID. ADMIN intervient sur toutes les pièces et STOCK_MANAGER sur
+les siennes. Le stockage est privé, et le couple importateur/SHA-256 déduplique
+le dépôt. PostgreSQL attribue une tentative sous verrou et vérifie son bail et
+son identifiant avant publication. Le worker rend les pages avec PDFium et
+choisit localement entre la couche native et Tesseract `fra+ara`. La revue
+présente valeurs, sources et contrôles catalogue en lecture, puis valide une
+révision explicite. Dans Compose, le worker utilise la connexion PostgreSQL
+du monolithe. La définition d’un rôle SQL dédié reste une étape de déploiement.
+[API documentaire](../backend/app/modules/documents/routes.py) ·
+[Worker documentaire](../backend/app/modules/documents/worker.py)
+
+## Rapprochement commercial · phase 2A.3
+
+La revue de recette propose des produits par SKU, code-barres, référence
+fournisseur, alias validé, désignation et similarité lexicale. Le rang est
+expliqué par ses sources, les attributs observés et les contradictions.
+La confirmation verrouille la version de revue et inscrit la décision avec
+son historique. Les propositions, preuves, corrections et UUID confirmés ont
+des emplacements distincts. Un opérateur peut valider un alias global ou
+fournisseur. Les fiches produits, prix et stocks servent de données de lecture.
+
+Le contrat `CandidateSource` sépare la recherche du contrôle des attributs.
+Un brouillon local issu d’un message collé réutilise ce contrat. Les prochains
+essais pourront comparer des sources de candidats multilingues et leur
+reclassement. [Rapport 2A.3](PHASE_2A_3_REPORT.md) ·
+[Contrat de rapprochement](../backend/app/modules/catalog/matching.py)
+
+## Recherche hybride · phase 2B
+
+La recette interroge E5 dans un processus CPU séparé sur un réseau Docker
+interne. Le backend réalise les recherches pg_trgm et pgvector, fusionne les
+rangs et garde les contrôles de référence, attributs et conditionnements.
+Les vecteurs sont filtrés par espace exact, provenance et état. Les alias
+fournisseur exigent le contexte documentaire autorisé. Les modifications
+invalident les sources et l’indexeur les republie par lots. La recherche
+lexicale reste disponible pendant une indisponibilité du service d’encodage.
+[Rapport 2B](PHASE_2B_REPORT.md)
 
 ## Vue globale
 
@@ -39,7 +116,7 @@ flowchart LR
 
 Le service d’autorisation est commun aux écrans, à l’index et aux outils.
 Les flèches vers PostgreSQL représentent des interfaces contrôlées. Le worker
-a un rôle SQL limité aux tâches, résultats, index et lectures explicitement
+vise un rôle SQL limité aux tâches, résultats, index et lectures explicitement
 nécessaires. Le LLM reçoit des données autorisées et des contrats d’outils.
 Les opérations métier passent par un cas d’usage exécuté sous l’identité
 humaine courante.

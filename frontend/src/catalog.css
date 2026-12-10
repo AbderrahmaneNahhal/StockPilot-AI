@@ -4,6 +4,13 @@
   --muted: #6b7d71;
   --danger: #a33e36;
 }
+.intelligent-toggle { margin-block-end: 12px; }
+.intelligent-products { padding: 16px; margin-block-end: 16px; }
+.intelligent-products h2 { margin: 0 0 .75rem; font-size: 1.08rem; }
+.intelligent-products ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.intelligent-products li { padding: .5rem 0; border-block-start: 1px solid var(--border); }
+.intelligent-products li small { display: block; }
+.intelligent-products .intelligent-conflict { color: #813c14; }
 label {
   display: flex;
   flex-direction: column;

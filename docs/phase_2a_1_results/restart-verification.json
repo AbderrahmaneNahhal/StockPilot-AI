@@ -1,0 +1,12 @@
+{
+  "pages_at_interrupt": 0,
+  "pages_after_restart": 12,
+  "attempts": [
+    "INTERRUPTED",
+    "SUCCEEDED"
+  ],
+  "elapsed_seconds": 47.812,
+  "original_identical": true,
+  "api_ready_during_interruption": true,
+  "catalog_count_stable": true
+}

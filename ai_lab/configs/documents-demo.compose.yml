@@ -1,0 +1,26 @@
+# Always combine this override with an isolated project name and the demo env file.
+services:
+  postgres:
+    ports: !override ["127.0.0.1:55481:5432"]
+  backend:
+    ports: !override ["127.0.0.1:58081:8000"]
+    environment:
+      APP_ENV: test
+      DOCUMENTS_MODE: enabled
+      DOCUMENT_MATCHING_ENABLED: ${DOCUMENT_MATCHING_ENABLED:-false}
+      CORS_ORIGINS: '["http://127.0.0.1:55181","http://localhost:55181"]'
+  frontend:
+    ports: !override ["127.0.0.1:55181:80"]
+  document-worker:
+    environment:
+      DOCUMENTS_MODE: enabled
+volumes:
+  postgres_data:
+    name: stockpilot-documents-demo_postgres_data
+  product_images:
+    name: stockpilot-documents-demo_product_images
+  document_storage:
+    name: stockpilot-documents-demo_document_storage
+secrets:
+  jwt_key:
+    file: ./.cache/documents-demo/jwt-demo-signing.key

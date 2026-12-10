@@ -1,0 +1,32 @@
+{
+  "version": "E3-1.0",
+  "dataset_seed": 23187,
+  "seeds": [17, 41, 73],
+  "parent_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "selection": "validation MRR, then fewer optimizer steps; final test never used in selection",
+  "screen": {
+    "minimum_top1_gain_points": 3,
+    "minimum_hard_negative_gain_points": 3,
+    "minimum_joint_gain_points": 2,
+    "no_new_false_unknown_proposals": true,
+    "no_new_proposal_errors": true,
+    "no_regression_in_ambiguity_or_contradiction_detection": true,
+    "maximum_top1_loss_points_per_language": 10,
+    "maximum_p95_ms": 300,
+    "maximum_cpu_peak_rss_mib": 2048,
+    "human_validation_required": true
+  },
+  "training": {
+    "epochs": 4,
+    "batch": 4,
+    "accumulation": 2,
+    "max_tokens": 96,
+    "temperature": 0.05,
+    "layers": 4,
+    "rank": 8,
+    "alpha": 16,
+    "learning_rates": {"lora": 0.0003, "partial": 0.00003, "full": 0.00001},
+    "patience": 2,
+    "precision": "float32"
+  }
+}

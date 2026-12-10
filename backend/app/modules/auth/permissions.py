@@ -23,8 +23,9 @@ PERMISSIONS = {
         "imports.manage",
         "stocks.read",
         "stocks.write",
+        "documents.manage",
     },
-    "STOCK_MANAGER": {"catalog.read", "catalog.write", "suppliers.manage", "imports.manage", "stocks.read", "stocks.write"},
+    "STOCK_MANAGER": {"catalog.read", "catalog.write", "suppliers.manage", "imports.manage", "stocks.read", "stocks.write", "documents.manage"},
     "SALES_AGENT": {"catalog.read", "customers.read", "stocks.read"},
     "CUSTOMER": set(),
 }

@@ -1,0 +1,67 @@
+{
+  "indexing": {
+    "model": "intfloat/multilingual-e5-small",
+    "products": 36,
+    "encoded": 121,
+    "segments": [
+      {
+        "products": 8,
+        "sources": 27,
+        "encoded": 27,
+        "encode_ms": 1518.6781999655068,
+        "duration_ms": 1832.4825000017881,
+        "batch": 8
+      },
+      {
+        "products": 8,
+        "sources": 26,
+        "encoded": 26,
+        "encode_ms": 814.8554000072181,
+        "duration_ms": 1128.5173000069335,
+        "batch": 8
+      },
+      {
+        "products": 8,
+        "sources": 27,
+        "encoded": 27,
+        "encode_ms": 945.2473000856116,
+        "duration_ms": 1238.2949000457302,
+        "batch": 8
+      },
+      {
+        "products": 8,
+        "sources": 28,
+        "encoded": 28,
+        "encode_ms": 1039.6034999284893,
+        "duration_ms": 1304.9456999870017,
+        "batch": 8
+      },
+      {
+        "products": 4,
+        "sources": 13,
+        "encoded": 13,
+        "encode_ms": 446.0729999700561,
+        "duration_ms": 571.7337999958545,
+        "batch": 8
+      }
+    ]
+  },
+  "api_online": {
+    "fallback": false,
+    "samples": 20,
+    "p50_ms": 49.82974997255951,
+    "p95_ms": 68.54709994513541,
+    "backend_ready": true,
+    "exact_sku_preserved": true
+  },
+  "api_fallback": {
+    "fallback": true,
+    "samples": 3,
+    "p50_ms": 22.32200000435114,
+    "p95_ms": 32.20809996128082,
+    "backend_ready": true,
+    "exact_sku_preserved": true
+  },
+  "observed_idle_memory_mib": 534,
+  "memory_limit_mib": 2048
+}

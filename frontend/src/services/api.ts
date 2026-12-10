@@ -4,6 +4,13 @@ export const apiBaseUrl = (
   import.meta.env.VITE_API_BASE_URL || "/api/v1"
 ).replace(/\/$/, "");
 
+export async function documentCapability(signal: AbortSignal): Promise<string> {
+  const response = await fetch(`${apiBaseUrl}/capabilities`, { signal, cache: "no-store" });
+  if (!response.ok) return "disabled";
+  const { documents } = await response.json();
+  return ["ready", "paused", "worker_unavailable", "schema_unavailable"].includes(documents) ? documents : "disabled";
+}
+
 export async function checkService(
   endpoint: "health" | "ready",
   signal: AbortSignal,

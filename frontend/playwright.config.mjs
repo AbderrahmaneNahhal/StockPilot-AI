@@ -14,7 +14,8 @@ if (
   throw new Error("Base E2E refusée.");
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: "**/*.e2e.mjs",
+  testMatch: config.documents ? (config.catalog_retrieval
+    ? ["**/documents.playwright.mjs", "**/retrieval.playwright.mjs"] : "**/documents.playwright.mjs") : "**/*.e2e.mjs",
   timeout: 90000,
   expect: { timeout: 12000 },
   workers: 1,

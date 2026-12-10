@@ -1,0 +1,111 @@
+name: stockpilot-phase2c1
+
+x-runtime: &runtime
+  APP_ENV: test
+  DOCUMENT_ROOT: /app/storage/documents
+  MEDIA_ROOT: /app/storage/products
+  DOCUMENTS_MODE: ${P2C1_DOCUMENTS_MODE:-enabled}
+  DOCUMENT_MATCHING_ENABLED: true
+  CATALOG_ENCODER_URL: http://catalog-encoder:9079
+  CORS_ORIGINS: '["http://127.0.0.1:55191"]'
+
+services:
+  postgres:
+    image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    environment:
+      POSTGRES_DB: stockpilot_e2e_phase2c1_test
+      POSTGRES_USER: phase2c1_provisioner
+      POSTGRES_PASSWORD: ${P2C1_DB_ADMIN:?identifiant de recette requis}
+    ports: ["127.0.0.1:55491:5432"]
+    networks: [data, local]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ../../../backend
+      target: api
+    environment:
+      <<: *runtime
+      DATABASE_URL: ${P2C1_API_URL:?connexion API de recette requise}
+      JWT_SECRET: ${P2C1_JWT:?cle de recette requise}
+    ports: ["127.0.0.1:58091:8000"]
+    volumes: ["documents:/app/storage/documents", "products:/app/storage/products"]
+    networks: [data, web, inference]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/ready', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 10
+
+  document-worker:
+    build:
+      context: ../../../backend
+      target: document-worker
+    environment:
+      <<: *runtime
+      DATABASE_URL: ${P2C1_WORKER_URL:?connexion du worker de recette requise}
+    volumes: ["documents:/app/storage/documents"]
+    networks: [data]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    init: true
+    cpus: 1.0
+    mem_limit: 1024m
+    pids_limit: 64
+    stop_grace_period: 12s
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+
+  frontend:
+    build:
+      context: ../../../frontend
+    ports: ["127.0.0.1:55191:80"]
+    networks: [web]
+
+  indexer:
+    profiles: [index]
+    image: stockpilot-phase2c1-backend:latest
+    command: ["python", "-m", "app.modules.catalog.reindex", "--watch"]
+    environment:
+      <<: *runtime
+      DATABASE_URL: ${P2C1_INDEXER_URL:?connexion de l'indexeur de recette requise}
+    networks: [data, inference]
+
+  catalog-encoder:
+    image: stockpilot-documents-demo-catalog-encoder:latest
+    pull_policy: never
+    volumes:
+      - ../../../ai_lab/scripts:/lab/scripts:ro
+      - ../../../ai_lab/configs/phase_2b:/lab/configs/phase_2b:ro
+      - ../../../ai_lab/models/phase_2b/e5:/lab/models/phase_2b/e5:ro
+    networks: [inference]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cpus: 4.0
+    mem_limit: 2048m
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9079/health', timeout=3)"]
+      interval: 4s
+      timeout: 4s
+      retries: 15
+
+networks:
+  data:
+    internal: true
+  inference:
+    internal: true
+  web:
+  local:
+
+volumes:
+  postgres_data:
+  documents:
+  products:

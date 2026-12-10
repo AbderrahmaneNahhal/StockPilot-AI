@@ -5,6 +5,7 @@ import warnings
 
 import pytest
 from sqlalchemy import func, select
+from sqlalchemy.exc import OperationalError
 
 from app import cli
 from app.core.models import AuditEvent
@@ -157,11 +158,28 @@ def test_password_prompt_refuses_getpass_echo_fallback(monkeypatch):
         cli.prompt_new_password()
 
 
-def test_cli_validation_does_not_print_password(monkeypatch, capsys):
-    private_input = "short!"
+@pytest.mark.parametrize("private_input", ["short!", "x" * 129, " " * 12])
+def test_cli_validation_explains_password_policy_without_printing_input(monkeypatch, capsys, private_input):
     masked_input(monkeypatch, private_input)
     monkeypatch.setattr(sys, "argv", ["stockpilot", "reset-password", "--username", "admin"])
     with pytest.raises(SystemExit) as error:
         cli.main()
     assert error.value.code == 1
-    assert private_input not in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "12 à 128 caractères" in output
+    assert private_input not in output
+
+
+def test_cli_reset_reports_only_the_sqlstate(monkeypatch, capsys):
+    class DatabaseFailure(Exception):
+        sqlstate = "42501"
+
+    def refuse(_username):
+        raise OperationalError("requête de test", {"password": "fixture-confidentielle"}, DatabaseFailure("détail privé"))
+
+    monkeypatch.setattr(cli, "reset_password", refuse)
+    monkeypatch.setattr(sys, "argv", ["stockpilot", "reset-password", "--username", "admin"])
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 1
+    assert capsys.readouterr().out.strip() == "Réinitialisation non confirmée par PostgreSQL (SQLSTATE 42501)."

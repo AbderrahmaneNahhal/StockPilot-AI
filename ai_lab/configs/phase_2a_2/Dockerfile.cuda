@@ -1,0 +1,13 @@
+# syntax=docker/dockerfile:1
+ARG WORKER_IMAGE=stockpilot-documents-demo-document-worker
+FROM ${WORKER_IMAGE}
+USER root
+RUN --mount=type=bind,source=.,target=/archives,readonly \
+    cd /archives && \
+    echo '49e8459bfad3d2d2632122599e12eb7b31a8f3eeb8004b1f0288661ad361840d  llama-b13070-bin-ubuntu-cuda-12.8-x64.tar.gz' | sha256sum --check && \
+    echo 'cb8d4fda87957fa0fd67b02f5bcf45ff4cd1185d9833b61dce6dc70c3197a8fc  cudart-llama-b13070-bin-ubuntu-cuda-12.8-x64.tar.gz' | sha256sum --check && \
+    mkdir -p /opt/llama && \
+    tar -xf llama-b13070-bin-ubuntu-cuda-12.8-x64.tar.gz -C /opt/llama && \
+    tar -xf cudart-llama-b13070-bin-ubuntu-cuda-12.8-x64.tar.gz -C /opt/llama
+ENV LD_LIBRARY_PATH=/opt/llama/llama-b13070:/opt/llama/cudart-llama-b13070-bin-ubuntu-cuda-12.8-x64:/usr/local/nvidia/lib64
+USER appuser

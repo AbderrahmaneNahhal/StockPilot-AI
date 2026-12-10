@@ -26,18 +26,20 @@ export function AppLayout({
   current,
   onNavigate,
   apiState,
+  documentsVisible = false,
   children,
 }: {
   current: NavigationItem;
   onNavigate: (item: NavigationItem) => void;
   apiState: ServiceState;
+  documentsVisible?: boolean;
   children: ReactNode;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { user } = useSession();
   const [logoutError, setLogoutError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
-  const navItems = user ? visibleNavigation(user.role) : [];
+  const navItems = user ? visibleNavigation(user.role).filter((item) => item.id !== "documents" || documentsVisible) : [];
   return (
     <div className="app-shell">
       <a href="#main" className="skip-link">

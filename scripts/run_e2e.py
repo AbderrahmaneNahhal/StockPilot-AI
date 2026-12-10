@@ -78,6 +78,7 @@ def wait_http(url, process):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase2c1", action="store_true", help="Utiliser uniquement le serveur PostgreSQL de recette 2C.1.")
     parser.add_argument(
         "--serve-only",
         action="store_true",
@@ -115,15 +116,21 @@ def main():
         [sys.executable, str(ROOT / "scripts/review_e2e_templates.py"), str(destination)],
         check=True,
     )
-    base_url = make_url(get_settings().database_url.get_secret_value())
+    if args.phase2c1:
+        from phase2c1_recipe import BUSINESS_DB, connect, url
+
+        with connect(BUSINESS_DB):
+            base_url = url(BUSINESS_DB, "admin")
+    else:
+        base_url = make_url(get_settings().database_url.get_secret_value())
     if base_url.host == "localhost":
         base_url = base_url.set(host="127.0.0.1")
     main_engine = create_engine(base_url, hide_parameters=True)
     before = snapshot(main_engine)
-    images_before = main_images()
+    images_before = None if args.phase2c1 else main_images()
     (destination / "main-before.private.json").write_text(json.dumps(before), encoding="utf-8")
-    env_digest = hashlib.sha256((ROOT / ".env").read_bytes()).hexdigest()
-    key_digest = hashlib.sha256((ROOT / ".secrets/jwt.key").read_bytes()).hexdigest()
+    env_digest = None if args.phase2c1 else hashlib.sha256((ROOT / ".env").read_bytes()).hexdigest()
+    key_digest = None if args.phase2c1 else hashlib.sha256((ROOT / ".secrets/jwt.key").read_bytes()).hexdigest()
     database = "stockpilot_e2e_" + run_id + "_test"
     assert (
         database.startswith("stockpilot_e2e_") and database.endswith("_test") and len(database) < 63
@@ -132,6 +139,8 @@ def main():
         base_url.set(database="postgres"), hide_parameters=True, isolation_level="AUTOCOMMIT"
     )
     with maintenance.connect() as connection:
+        if args.phase2c1 and connection.execute(text("SELECT current_user")).scalar_one() != base_url.username:
+            raise RuntimeError("Serveur de recette 2C.1 inattendu.")
         connection.execute(text('CREATE DATABASE "' + database + '"'))
     maintenance.dispose()
     target_url = base_url.set(database=database)
@@ -150,6 +159,8 @@ def main():
         "PYTHONIOENCODING": "utf-8",
         "DATABASE_URL": target_url.render_as_string(hide_password=False),
         "APP_ENV": "test",
+        "DOCUMENTS_MODE": "disabled",
+        "CATALOG_ENCODER_URL": "",
         "JWT_SECRET": secrets.token_urlsafe(64),
         "CORS_ORIGINS": json.dumps([f"http://127.0.0.1:{web_port}"]),
         "MEDIA_ROOT": str(destination / "images"),
@@ -318,28 +329,27 @@ def main():
         }
         unchanged = before == after
         preservation = {
-            "main_database_unchanged": unchanged,
+            ("recipe_reference_database_unchanged" if args.phase2c1 else "main_database_unchanged"): unchanged,
             "tables": report,
-            "main_images_unchanged": images_before == main_images(),
-            "env_unchanged": env_digest == hashlib.sha256((ROOT / ".env").read_bytes()).hexdigest(),
-            "jwt_key_unchanged": key_digest
-            == hashlib.sha256((ROOT / ".secrets/jwt.key").read_bytes()).hexdigest(),
             "qa_accounts_disabled": True,
             "qa_sessions_revoked": True,
             "database_retained": database,
         }
+        if not args.phase2c1:
+            preservation.update(
+                main_images_unchanged=images_before == main_images(),
+                env_unchanged=env_digest == hashlib.sha256((ROOT / ".env").read_bytes()).hexdigest(),
+                jwt_key_unchanged=key_digest == hashlib.sha256((ROOT / ".secrets/jwt.key").read_bytes()).hexdigest(),
+            )
         (destination / "preservation.json").write_text(
             json.dumps(preservation, indent=2), encoding="utf-8"
         )
         engine.dispose()
         main_engine.dispose()
         print(json.dumps({k: v for k, v in preservation.items() if k != "tables"}), flush=True)
-        if (
-            not unchanged
-            or not preservation["env_unchanged"]
-            or not preservation["jwt_key_unchanged"]
-            or not preservation["main_images_unchanged"]
-        ):
+        if not unchanged or any(preservation.get(key) is False for key in (
+            "env_unchanged", "jwt_key_unchanged", "main_images_unchanged",
+        )):
             exit_code = 1
     raise SystemExit(exit_code)
 

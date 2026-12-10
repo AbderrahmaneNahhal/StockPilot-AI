@@ -1,0 +1,194 @@
+{
+  "phase2b": {
+    "lexical": {
+      "queries": 57,
+      "known": 43,
+      "proposals": 15,
+      "wrong_proposals": 1,
+      "wrong_proposal_ids": [
+        "test-005"
+      ],
+      "unknowns": 5,
+      "false_unknowns": 0,
+      "not_in_top5": [
+        "test-002",
+        "test-003",
+        "test-004",
+        "test-005",
+        "test-007",
+        "test-008",
+        "test-009",
+        "test-015",
+        "test-016",
+        "test-017",
+        "test-019",
+        "test-020",
+        "test-021",
+        "test-023",
+        "test-028",
+        "test-029",
+        "test-030",
+        "test-031",
+        "test-032",
+        "test-033",
+        "test-036",
+        "test-037",
+        "test-045",
+        "test-054"
+      ],
+      "below_top1_in_top5": [
+        "test-022"
+      ],
+      "top1_without_selection": {
+        "count": 4,
+        "causes": {
+          "AMBIGUOUS": 4
+        }
+      },
+      "contradictory_reference": [
+        "test-014"
+      ],
+      "by_language": {
+        "ar": {
+          "known": 11,
+          "top1": 2
+        },
+        "darija": {
+          "known": 10,
+          "top1": 2
+        },
+        "fr": {
+          "known": 12,
+          "top1": 5
+        },
+        "mixed": {
+          "known": 10,
+          "top1": 9
+        }
+      }
+    },
+    "e5-hybrid": {
+      "queries": 57,
+      "known": 43,
+      "proposals": 15,
+      "wrong_proposals": 1,
+      "wrong_proposal_ids": [
+        "test-005"
+      ],
+      "unknowns": 5,
+      "false_unknowns": 0,
+      "not_in_top5": [
+        "test-002",
+        "test-017",
+        "test-054"
+      ],
+      "below_top1_in_top5": [
+        "test-003",
+        "test-005",
+        "test-007",
+        "test-015",
+        "test-016",
+        "test-019",
+        "test-028",
+        "test-030",
+        "test-031",
+        "test-032",
+        "test-036",
+        "test-037",
+        "test-045"
+      ],
+      "top1_without_selection": {
+        "count": 13,
+        "causes": {
+          "UNKNOWN": 4,
+          "AMBIGUOUS": 5,
+          "CONTRADICTORY": 4
+        }
+      },
+      "contradictory_reference": [
+        "test-014"
+      ],
+      "by_language": {
+        "ar": {
+          "known": 11,
+          "top1": 6
+        },
+        "darija": {
+          "known": 10,
+          "top1": 4
+        },
+        "fr": {
+          "known": 12,
+          "top1": 8
+        },
+        "mixed": {
+          "known": 10,
+          "top1": 9
+        }
+      }
+    },
+    "bge-hybrid": {
+      "queries": 57,
+      "known": 43,
+      "proposals": 15,
+      "wrong_proposals": 1,
+      "wrong_proposal_ids": [
+        "test-005"
+      ],
+      "unknowns": 5,
+      "false_unknowns": 0,
+      "not_in_top5": [
+        "test-002"
+      ],
+      "below_top1_in_top5": [
+        "test-003",
+        "test-005",
+        "test-007",
+        "test-022",
+        "test-028",
+        "test-036",
+        "test-045",
+        "test-054"
+      ],
+      "top1_without_selection": {
+        "count": 20,
+        "causes": {
+          "UNKNOWN": 11,
+          "AMBIGUOUS": 4,
+          "CONTRADICTORY": 5
+        }
+      },
+      "contradictory_reference": [
+        "test-014"
+      ],
+      "by_language": {
+        "ar": {
+          "known": 11,
+          "top1": 9
+        },
+        "darija": {
+          "known": 10,
+          "top1": 8
+        },
+        "fr": {
+          "known": 12,
+          "top1": 8
+        },
+        "mixed": {
+          "known": 10,
+          "top1": 9
+        }
+      }
+    }
+  },
+  "ocr_regression": {
+    "rows": 40,
+    "missing": 3,
+    "field_errors": {
+      "quantity": 17,
+      "description": 12,
+      "packaging": 4,
+      "reference": 2
+    }
+  }
+}

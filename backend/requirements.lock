@@ -18,13 +18,14 @@ idna==3.20
 Mako==1.4.3
 MarkupSafe==3.0.4
 opentelemetry-api==1.45.2
-pillow==12.3.0
+pillow==13.0.0
 psycopg[binary]==3.3.9
 psycopg-binary==3.3.9
 pycparser==3.12
 pydantic==2.14.4
 pydantic-settings==2.16.3
 pydantic_core==2.50.5
+pypdfium2==5.15.2
 PyJWT==2.15.1
 python-barcode==0.16.1
 python-dotenv==1.2.4

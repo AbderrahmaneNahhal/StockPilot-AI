@@ -1,0 +1,37 @@
+{
+  "ppocr": {
+    "license": "Apache-2.0",
+    "repositories": [
+      {"repo": "PaddlePaddle/PP-OCRv5_mobile_det", "revision": "0d63e78e2b680928f6b1747d76a08db6e645efb7", "files": {"inference.json": [229777, null], "inference.yml": [903, null], "inference.pdiparams": [4692937, "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b"]}},
+      {"repo": "PaddlePaddle/latin_PP-OCRv5_mobile_rec", "revision": "ab2cd5cc5fa6309be2e5acdfe66eca2c2c127d57", "files": {"inference.json": [217712, null], "inference.yml": [6817, null], "inference.pdiparams": [7965915, "53cdc8b481a7394bb108f96d0fb3432b0a8f392e22c7d18f06dbb2d42b8b25f9"]}},
+      {"repo": "PaddlePaddle/arabic_PP-OCRv5_mobile_rec", "revision": "33d91636a65dca87f5562cc48860332ae367ee1b", "files": {"inference.json": [217712, null], "inference.yml": [6165, null], "inference.pdiparams": [7922839, "4b4271fd1dd89a40b2056e1a42e58de7c0df2fdcf1a97ca9a8916d7ec45f9143"]}}
+    ]
+  },
+  "paddle-vl": {
+    "license": "Apache-2.0",
+    "repositories": [
+      {"repo": "PaddlePaddle/PaddleOCR-VL-1.6-GGUF", "revision": "511b09642bb324401f15f97cc23bc67e8f0a291d", "files": {"PaddleOCR-VL-1.6-GGUF.gguf": [935769056, "f3ae46ec885050acf4b3d31944431e1fd90d50664fb09126af4a3c050ba14ee8"], "PaddleOCR-VL-1.6-GGUF-mmproj.gguf": [881770560, "204d757d7610d9b3faab10d506d69e5b244e32bf765e2bab2d0167e65e0a058a"], "chat_template.jinja": [1831, null]}}
+    ]
+  },
+  "qwen-vl": {
+    "license": "Apache-2.0",
+    "repositories": [
+      {"repo": "Qwen/Qwen3-VL-2B-Instruct-GGUF", "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503", "files": {"Qwen3VL-2B-Instruct-Q4_K_M.gguf": [1107409952, "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"], "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf": [445053216, "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"]}}
+    ]
+  },
+  "llama-cpp": {
+    "license": "MIT",
+    "tag": "b13070",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13070/llama-b13070-bin-ubuntu-x64.tar.gz",
+    "size": 23831609,
+    "sha256": "868b606175d1022de0c6c8119748af9718ea63de8b92408075f12706a4191792"
+  },
+  "llama-cuda": {
+    "license": "MIT (llama.cpp), conditions NVIDIA pour les bibliothèques CUDA",
+    "tag": "b13070",
+    "artifacts": [
+      ["https://github.com/ggml-org/llama.cpp/releases/download/b13070/llama-b13070-bin-ubuntu-cuda-12.8-x64.tar.gz", 230501048, "49e8459bfad3d2d2632122599e12eb7b31a8f3eeb8004b1f0288661ad361840d"],
+      ["https://github.com/ggml-org/llama.cpp/releases/download/b13070/cudart-llama-b13070-bin-ubuntu-cuda-12.8-x64.tar.gz", 594379619, "cb8d4fda87957fa0fd67b02f5bcf45ff4cd1185d9833b61dce6dc70c3197a8fc"]
+    ]
+  }
+}

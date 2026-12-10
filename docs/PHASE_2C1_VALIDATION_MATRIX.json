@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "phase": "2C.1",
+  "date": "2026-12-09",
+  "git_head": "b92e6bb",
+  "references": ["AUDIT_PRE_PHASE_2D.md", "AUDIT_PRE_PHASE_2D_FINDINGS.json", "AUDIT_PRE_PHASE_2D_GIT_CHECKLIST.md", "PHASE_2C1_REMEDIATION_PLAN.md"],
+  "scope": {"compose_project": "stockpilot-phase2c1", "data": "fictitious", "main_stack_modified": false, "frozen_files_verified": 164, "frozen_files_changed": 0, "git_staging_commit_or_push": false, "phase_2d_started": false},
+  "suites": {"backend_passed": 168, "frontend_passed": 61, "ai_lab_passed": 53, "chromium_business_passed": 27, "chromium_documents_passed": 6, "chromium_degraded_contract_passed": 2, "typescript": "passed", "frontend_build": "passed"},
+  "status_definitions": {
+    "RESOLVED": "Correction et preuves de recette requises complètes dans le périmètre indiqué.",
+    "PARTIAL": "Correction ou qualification partielle. Les étapes de sortie restent explicites.",
+    "OPEN": "Anomalie non résolue.",
+    "DEFERRED": "Traitement reporté dans le périmètre précisé."
+  },
+  "findings": [
+    {
+      "id": "AUD-01", "severity": "P1", "status": "RESOLVED", "subject": "Compatibilité de démarrage",
+      "correction": "Liste de révisions et tables, contrôle lecture seule au démarrage et dans /ready. Migration explicite séparée.",
+      "evidence": ["schema.json : a21e5173b804, d2b000000002 et d2c100000001 démarrent. c3dd31a7f104 refusée. Quatre bases acceptées, dont une copie sans pgvector, toutes conservent leur révision.", "La copie sans pgvector conserve readiness et métier, signale empty_index, et refuse l'admission documentaire. Migrateur rejoué et 27 scénarios Chromium métier passés sur clone."],
+      "remaining": "Toute prochaine révision doit être ajoutée explicitement au contrat après qualification.",
+      "acceptance": "Deux profils métier prêts sans mutation de révision, rejet explicite des états inconnus, prérequis IA absents correctement dégradés et migrateur rejouable."
+    },
+    {
+      "id": "AUD-02", "severity": "P1", "status": "RESOLVED", "subject": "Pillow et traitements d'images",
+      "correction": "Pillow 13.0.0 épinglé, liste des formats avant décodage et sous-processus catalogue borné.",
+      "evidence": ["Pillow 13.0.0 importé dans les deux images et la suite backend. Les deux avis ciblés sont corrigés selon l'éditeur et ne remontent plus au rescan OSV.", "JPEG, PNG et WebP qualifiés, TIFF/JPEG tronqué/dimensions excessives rejetés. Allocation bornée dans Linux, délai et saturation injectés, API à 200. EXIF corrigé et retiré. OCR français et arabe, aperçu PNG et original exact."],
+      "remaining": "Qualification limitée aux images de recette et aux deux avis audités. Isolation réseau de production à démontrer avant données réelles.",
+      "acceptance": "Verrou corrigé effectivement chargé et traitement/limites validés sur fixtures sans 5xx ni OOM imprévu."
+    },
+    {
+      "id": "AUD-03", "severity": "P1", "status": "RESOLVED", "subject": "Privilèges PostgreSQL en recette",
+      "correction": "Propriétaire sans connexion, migrateur temporaire et trois identités runtime distinctes. Encodeur sans base.",
+      "evidence": ["Douze contrôles de restrictions réussis sur la recette et après chacune des deux restaurations. OCR, revue et indexation exercés via les identités isolées.", "Les contrôles négatifs couvrent DDL API, promotion READY, stock, produits, clients et secrets d'authentification."],
+      "remaining": "Toute transposition vers la pile principale exige une campagne et une approbation distinctes.",
+      "acceptance": "Privilèges administratifs, DDL/DML excessifs et accès aux secrets refusés, ACL et fonctions de qualification conservées en restauration."
+    },
+    {
+      "id": "AUD-04", "severity": "P1", "status": "RESOLVED", "subject": "Activation conditionnelle et reprise",
+      "correction": "Modes disabled, paused et enabled, présence SQL du worker, capacités API et interface, file et baux persistants.",
+      "evidence": ["503 admission et 200 revue et readiness après arrêt effectif du worker. Empreinte de l'original intacte et E5 revenu après redémarrage.", "API qualification métier, pause, schéma manquant et reprise de bail. Chromium contrôle le contrat des capacités avec réponses injectées, conserve la revue en mode pause ou worker indisponible et retire l'accès en profil métier."],
+      "remaining": "Déploiement avec configuration et preuve de retour applicatif propres à la pile cible, après autorisation séparée.",
+      "acceptance": "Aucun nouveau job sans prérequis, lecture autorisée préservée, service métier disponible et file récupérable."
+    },
+    {
+      "id": "AUD-05", "severity": "P2", "status": "RESOLVED", "subject": "Preuves de disponibilité sémantique",
+      "correction": "Quatre motifs de repli distincts, capacité bornée et relance manuelle préservant la sélection.",
+      "evidence": ["E5 nominal, encoder_unavailable en redémarrage, timeout après arrêt effectif, empty_index dans la copie sans pgvector, 31 saturations à concurrence 8.", "Chromium : 10 cycles pour chacun des quatre motifs injectés à la frontière HTTP et 10 retours nominaux réels. Correction enregistrée et saisie de recherche conservées."],
+      "remaining": "La cause précise de l'incident historique reste inconnue. Les seuils de performance relèvent d'AUD-11.",
+      "acceptance": "Dix passages de chacun des modes, aucun échec intermittent, relance humaine retrouvant la preuve et conservation de la saisie."
+    },
+    {
+      "id": "AUD-06", "severity": "P2", "status": "RESOLVED", "subject": "Maintenance des embeddings",
+      "correction": "Synchronisation restreinte, invalidation transactionnelle, comparaison de l'empreinte courante et filtrage d'espace et d'état.",
+      "evidence": ["24 SKU / 78 encodages, puis 0 au rejeu. Ensuite 12 SKU ajoutés, 42 encodages et 24 stables.", "Création/édition sous rôle API. Trois vecteurs STALE immédiatement à l'édition avec indexeur arrêté, trois READY après environ 2,70 s, zéro encodage au rejeu et zéro READY après archivage. Tests SQL de collision d'alias et mutation en cours de publication."],
+      "remaining": "Mesurer une charge catalogue représentative dans le périmètre de déploiement futur.",
+      "acceptance": "Convergence READY en cinq minutes sur fixtures, rejet de tout vecteur incompatible, replay idempotent et preuve de reprise."
+    },
+    {
+      "id": "AUD-07", "severity": "P1", "status": "RESOLVED", "subject": "Sauvegardes et restauration",
+      "correction": "Paires dump PostgreSQL/TAR chiffrées et scellées par empreinte, nouvelle cible à chaque restauration.",
+      "evidence": ["Deux restaurations complètes sur des cibles distinctes avec 153 et 158 fichiers, original et aperçu accessibles par l'API restaurée, métadonnées, ACL et tentatives concordantes. Zéro manque, hash invalide ou orphelin.", "RPO simulés 5,85 s et 5,80 s. RTO technique, vérification HTTP incluse, 8,48 s et 15,53 s. Bail actif repris par une seule tentative réussie."],
+      "remaining": "Basculement et volumétrie de production, temps de coordination, stockage des clés séparé avant collecte réelle.",
+      "acceptance": "Deux restaurations complètes avec cible RPO ≤ 24 h et RTO ≤ 2 h, données et ACL cohérentes, publication unique et service autorisé vérifié."
+    },
+    {
+      "id": "AUD-08", "severity": "P2", "status": "RESOLVED", "subject": "Cohérence SQL et fichiers",
+      "correction": "Inventaire en lecture seule des originaux et aperçus publiés, empreintes et délai de grâce d'une heure pour fichiers récents.",
+      "evidence": ["Erreur injectée après écriture et avant commit, original intact et absence de ligne SQL.", "Deux imports concurrents répondent 200 et 202 avec le même identifiant. Un manque simulé est détecté, et un orphelin fictif n'est compté qu'après le délai de grâce. Relectures identiques sans mutation."],
+      "remaining": "Les inventaires en ligne sont confirmés pendant un point coordonné avant exploitation des alertes.",
+      "acceptance": "Anomalies correctement classées et inventaire rejouable, aucune suppression ou perte de pièce."
+    },
+    {
+      "id": "AUD-09", "severity": "P2", "status": "PARTIAL", "subject": "Checkpoints et profil PyTorch",
+      "correction": "Vérification du chemin, de la provenance et du SHA-256 avant appel à torch.load. Chargement en weights_only exclusivement.",
+      "evidence": ["Artefact inconnu et contenu modifié refusés avant l'appel vérifié par espion dans les tests.", "Empreintes historiques des cinq best.pt tirées du rapport de sélection gelé. Avis éditeur 2.14.1 concerné et correction à 2.15.0."],
+      "remaining": "Qualification du profil PyTorch corrigé CPU/CUDA et état optimiseur reportée. Le profil historique est interdit pour toute entrée non fiable ou artefact tiers.",
+      "acceptance": "Aucune désérialisation non approuvée, profil corrigé validé indépendamment avant extension des usages."
+    },
+    {
+      "id": "AUD-10", "severity": "P1", "status": "RESOLVED", "subject": "Préparation du protocole de calibration",
+      "correction": "Trois cohortes séparées, versionnement, critères confirmatoires, règle d'arrêt et analyse de puissance d'effectif.",
+      "evidence": ["Contrôles synthétiques des groupes, origines, empreintes de contenu et textes. Création, vérification et refus effectif d'un JSONL valide édité après le gel du manifeste.", "Deux bornes exactes unilatérales à 95 %, risque ≤ 1 %, couverture ≥ 50 % et 1 000 acceptations indépendantes. 1 900 unités donnent 88,87 % dans l'hypothèse 90 % × 60 %."],
+      "remaining": "Toute collecte, calibration et qualification confirmatoire restent soumises à autorisation et données indépendantes. Ces résultats ne démontrent aucun taux de risque.",
+      "acceptance": "Protocole et règle anti-fuite préparés et éprouvés uniquement sur fixtures fictives, résultats précédents préservés."
+    },
+    {
+      "id": "AUD-11", "severity": "P2", "status": "OPEN", "subject": "Latence et disponibilité sous charge",
+      "correction": "Campagne appariée en recette, traces par requête incluant le motif et la preuve.",
+      "evidence": ["1 200 demandes chaudes en quatre profils, zéro erreur HTTP. À concurrence 4, p95 438 ms pour 250 ms, 300 preuves/300. À concurrence 8, 269 preuves/300 et 31 saturations.", "30 redémarrages processus, p95 de 10,61 s avant la première preuve et 517 replis froids encoder_unavailable.", "P95 métier 17,186 ms en référence et 80,049 ms sous charge E5/OCR, 466 % pour un plafond de 110 %, 120 requêtes par configuration et aucun statut HTTP d'échec."],
+      "remaining": "Atteindre p95 nominal ≤ 250 ms et ≥ 95 % de preuves, puis p95 métier ≤ 110 % de la référence dans la même recette.",
+      "acceptance": "P95, qualité de preuve, charge OCR et p95 métier atteignent les seuils de la recette sans masquer les replis."
+    },
+    {
+      "id": "AUD-12", "severity": "P2", "status": "RESOLVED", "subject": "Hygiène du lot Git",
+      "correction": "Exclusions additionnelles pour poids, dumps et archives. Lot exhaustif et commande sélective proposée.",
+      "evidence": ["Contenu textuel scanné, alertes de gabarits examinées, binaires rattachés aux fixtures et résultats synthétiques. Sentinelles vérifiées via git check-ignore et index vide."],
+      "remaining": "Faire approuver la publication après les portes techniques. Aucun staging réalisé.",
+      "acceptance": "Liste exacte et inspectée, zéro secret réel, checkpoint, cache, sauvegarde ou donnée réelle dans le lot."
+    },
+    {
+      "id": "AUD-13", "severity": "P3", "status": "RESOLVED", "subject": "Documentation produit et métrique 113/393",
+      "correction": "Mise à jour des états du README, roadmap et documentation IA. Définition 2A.2 explicite des prédictions sans champ attendu de la ligne appariée.",
+      "evidence": ["Définition cohérente avec l'audit, E5 et limites 2C documentés. Empreintes gelées intactes sur les 164 fichiers contrôlés."],
+      "remaining": "Aucun travail résiduel dans le périmètre documentaire audité.",
+      "acceptance": "Statut produit et dénominateur vérifiables, historiques inchangés."
+    },
+    {
+      "id": "AUD-14", "severity": "P2", "status": "PARTIAL", "subject": "Rétention, copies et audit",
+      "correction": "Minimisation audit, liste des copies indirectes, politique d'accès et inventaire d'âge sans suppression.",
+      "evidence": ["Test d'audit avec la version et les catégories de champs seules. Aucun des cinq marqueurs fictifs dans l'échantillon de 3 000 lignes API et 30 lignes worker.", "Sur une restauration de 153 fichiers, tous sont classés après la projection fictive de 31 jours, zéro fichier classé à la date actuelle, métadonnées et empreintes intactes."],
+      "remaining": "Définir durées, retraits et approbations pour chaque support, isoler les clés et qualifier le traitement des retraits sur copie ancienne avec une politique approuvée.",
+      "acceptance": "Accès, minimisation, durées et scénario de rétention/restauration démontrés sur les copies directes et indirectes avant toute donnée réelle."
+    }
+  ],
+  "recommendations": {"github_publication": "NO-GO", "start_phase_2d": "NO-GO", "deploy_ai_on_main_stack": "NO-GO", "use_real_commercial_data": "NO-GO"},
+  "local_evidence": ".cache/phase2c1/",
+  "public_report": "PHASE_2C1_REPORT.md",
+  "git_checklist": "PHASE_2C1_GIT_CHECKLIST.md"
+}

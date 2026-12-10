@@ -114,7 +114,7 @@ export const navigation = [
   },
   {
     id: "documents",
-    label: "Documents",
+    label: "Documents intelligents",
     icon: Files,
     group: "INTELLIGENCE",
     phase: 2,
@@ -204,6 +204,7 @@ export const implementedNavigation = new Set([
   "customers",
   "suppliers",
   "transfers",
+  "documents",
 ]);
 export function visibleNavigation(role: import("../types/catalog").Role) {
   return navigation.filter((item) =>
@@ -218,6 +219,7 @@ export function visibleNavigation(role: import("../types/catalog").Role) {
                 "stock-transfers",
                 "suppliers",
                 "transfers",
+                "documents",
               ].includes(item.id)
             ? role === "ADMIN" || role === "STOCK_MANAGER"
             : true,

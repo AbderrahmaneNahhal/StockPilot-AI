@@ -1,2 +1,50 @@
 # Les empreintes SHA-256 des fixtures portent sur les octets UTF-8 avec fins LF.
 ai_lab/datasets/synthetic/* text eol=lf
+
+# Préserver les octets de ces fichiers gelés lors de leur mise en dépôt.
+/ai_lab/datasets/synthetic/catalog-adaptation-v1/catalogue.json -text whitespace=cr-at-eol
+/ai_lab/datasets/synthetic/catalog-adaptation-v1/manifest.json -text whitespace=cr-at-eol
+/ai_lab/datasets/synthetic/catalog-matching-v1/dev-ar-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/catalog-matching-v1/test-ar-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/catalog-matching-v1/test-fr-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/catalog-matching-v1/test-mixed-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/catalog-retrieval-v1/catalogue.json -text whitespace=cr-at-eol
+/ai_lab/datasets/synthetic/catalog-retrieval-v1/manifest.json -text whitespace=cr-at-eol
+/ai_lab/datasets/synthetic/catalog-retrieval-v1/queries.json -text whitespace=cr-at-eol
+/ai_lab/datasets/synthetic/catalog-retrieval-v1/visual.json -text whitespace=cr-at-eol
+/ai_lab/datasets/synthetic/documents-v1/fictif-dev-ar-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v1/fictif-dev-calibration-ar.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v1/fictif-dev-fr-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v1/fictif-test-ar-bl.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v1/fictif-test-ar-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v1/fictif-test-fr-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v1/fictif-test-mix-scan.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v2/fictif-e1b-02-fr-scanned.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v2/fictif-e1b-06-ar-scanned.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v2/fictif-e1b-08-ar-scanned.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v2/fictif-e1b-12-mixed-scanned.pdf -text -diff
+/ai_lab/datasets/synthetic/documents-v2/fictif-e1b-14-ar-scanned.pdf -text -diff
+/docs/phase_2a_1_results/restart-verification.json -text whitespace=cr-at-eol
+/docs/phase_2a_1_results/test.csv -text whitespace=cr-at-eol
+/docs/phase_2a_1_results/train.csv -text whitespace=cr-at-eol
+/docs/phase_2a_2_results/comparaison.csv -text whitespace=cr-at-eol
+/docs/phase_2a_2_results/comparaison.json -text whitespace=cr-at-eol
+/docs/phase_2a_2_results/documents.csv -text whitespace=cr-at-eol
+/docs/phase_2a_3_results/lines.csv -text whitespace=cr-at-eol
+/docs/phase_2a_3_results/matching.csv -text whitespace=cr-at-eol
+/docs/phase_2a_3_results/matching.json -text whitespace=cr-at-eol
+/docs/phase_2b_results/comparaison.csv -text whitespace=cr-at-eol
+/docs/phase_2b_results/comparaison.json -text whitespace=cr-at-eol
+/docs/phase_2b_results/passage_echelle.csv -text whitespace=cr-at-eol
+/docs/phase_2b_results/recette.json -text whitespace=cr-at-eol
+/docs/phase_2c_results/comparaison.csv -text whitespace=cr-at-eol
+/docs/phase_2c_results/comparaison.json -text whitespace=cr-at-eol
+/docs/phase_2c_results/diagnostic-phase2b.json -text whitespace=cr-at-eol
+/docs/phase_2c_results/entrainement.json -text whitespace=cr-at-eol
+/docs/phase_2c_results/loss.csv -text whitespace=cr-at-eol
+/docs/phase_2c_results/validation.csv -text whitespace=cr-at-eol
+
+# Autoriser les espaces de fin des copies intactes de la licence amont.
+/ai_lab/datasets/synthetic/catalog-matching-v1/FONT_LICENSE.txt whitespace=-blank-at-eol
+/ai_lab/datasets/synthetic/documents-v1/FONT_LICENSE.txt whitespace=-blank-at-eol
+/ai_lab/datasets/synthetic/documents-v2/FONT_LICENSE.txt whitespace=-blank-at-eol

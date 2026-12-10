@@ -1,0 +1,1901 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-08",
+  "head": "b92e6bbfa9a6bfa8186f014b11accf0095544800",
+  "decisions": {
+    "github_commit_push": {
+      "status": "NO-GO",
+      "conditions": [
+        "AUD-01",
+        "AUD-02"
+      ]
+    },
+    "start_phase_2d": {
+      "status": "NO-GO",
+      "conditions": [
+        "AUD-10"
+      ],
+      "conditional_checkpoint_control": "AUD-09"
+    },
+    "deploy_ai_main_stack": {
+      "status": "NO-GO",
+      "conditions": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-03",
+        "AUD-04",
+        "AUD-06",
+        "AUD-07"
+      ]
+    },
+    "use_real_commercial_data": {
+      "status": "NO-GO",
+      "conditions": [
+        "AUD-02",
+        "AUD-03",
+        "AUD-07",
+        "AUD-10",
+        "AUD-14"
+      ],
+      "conditional_checkpoint_control": "AUD-09"
+    }
+  },
+  "findings": [
+    {
+      "id": "AUD-01",
+      "severity": "P1",
+      "status": "confirmée",
+      "module": "Démarrage et migrations",
+      "locations": [
+        {
+          "file": "docker-compose.yml",
+          "line": 57
+        },
+        {
+          "file": "backend/alembic/versions/d2a100000001_document_pipeline.py",
+          "line": 8
+        }
+      ],
+      "description": "Le démarrage normal de l’image backend reconstruite exige la totalité des migrations IA, y compris lorsque le worker documentaire est hors profil.",
+      "evidence": "La pile principale saine déclarait a21e5173b804. Dans une base jetable à cette révision, le contrôle du démarrage échoue. Après la montée isolée à d2b000000002, son code retour vaut zéro.",
+      "reproduction": "Sur une base neuve isolée, appliquer a21e5173b804 puis exécuter le contrôle Alembic de la commande Compose. Refaire le contrôle sur le head.",
+      "impact": "Un redéploiement métier ordinaire peut rendre l’API indisponible avant l’activation autorisée des modules IA.",
+      "recommendation": "Formaliser deux profils compatibles avec leur niveau de schéma, ou livrer un contrat de bascule et de retour arrière explicite. Gater aussi les routes documentaires.",
+      "acceptance": "Une image rebâtie démarre contre une copie métier à la révision autorisée. L’activation IA reste explicite, testée et réversible.",
+      "blocks": [
+        "github_commit_push",
+        "deploy_ai_main_stack"
+      ]
+    },
+    {
+      "id": "AUD-02",
+      "severity": "P1",
+      "status": "confirmée",
+      "module": "Dépendances et fichiers non fiables",
+      "locations": [
+        {
+          "file": "backend/requirements.lock",
+          "line": 21
+        },
+        {
+          "file": "backend/app/modules/documents/engines.py",
+          "line": 106
+        },
+        {
+          "file": "backend/app/modules/catalog/images.py",
+          "line": 39
+        }
+      ],
+      "description": "Pillow 12.3.0 est présent et les chemins PNG/JPEG pertinents utilisent le traitement EXIF concerné par des avis de consommation CPU ou mémoire.",
+      "evidence": "Les trois conteneurs interrogés chargent 12.3.0. OSV associe ce verrou aux avis GHSA-g4qv-2jxx-769h et GHSA-wqgw-9xfh-qf2g. Le rapprochement se fonde sur les versions et appels effectifs.",
+      "references": [
+        "https://github.com/advisories/GHSA-g4qv-2jxx-769h",
+        "https://github.com/advisories/GHSA-wqgw-9xfh-qf2g"
+      ],
+      "reproduction": "Comparer le verrou et la version chargée aux plages officielles puis vérifier les chemins de traitement autorisés des images.",
+      "impact": "Le traitement d’un fichier non fiable peut monopoliser ou épuiser des ressources. Le chemin photo catalogue tourne dans l’API métier.",
+      "recommendation": "Lever la borne excluant 13.0, qualifier une version corrigée et reconstruire les images. Spécifier les formats dès l’ouverture dans le catalogue et borner les traitements dans un processus séparé.",
+      "acceptance": "Un nouvel audit de versions exclut ces avis sur les binaires déployés. Les suites média et OCR avec limites passent sur la nouvelle image.",
+      "blocks": [
+        "github_commit_push",
+        "deploy_ai_main_stack",
+        "use_real_commercial_data"
+      ]
+    },
+    {
+      "id": "AUD-03",
+      "severity": "P1",
+      "status": "confirmée",
+      "module": "Privilèges PostgreSQL",
+      "locations": [
+        {
+          "file": "docker-compose.yml",
+          "line": 44
+        },
+        {
+          "file": "docker-compose.yml",
+          "line": 80
+        },
+        {
+          "file": "backend/app/modules/documents/process.py",
+          "line": 16
+        }
+      ],
+      "description": "Le worker documentaire et le backend de recette utilisent un rôle PostgreSQL superutilisateur. Le backend principal utilise également un rôle superutilisateur.",
+      "evidence": "Les lectures des attributs du rôle effectif depuis les trois conteneurs ont retourné rolsuper, rolcreaterole et rolcreatedb à vrai.",
+      "reproduction": "Interroger les trois attributs du rôle courant par la connexion effective en lecture seule et sortir uniquement les booléens.",
+      "impact": "Les droits dépassent les tables et opérations nécessaires. Cela élargit l’impact potentiel d’un défaut dans un processus exposé aux contenus documentaires.",
+      "recommendation": "Séparer les rôles de migration, de lecture métier, d’exécution API et de file OCR. Réserver au worker les tables et colonnes nécessaires et limiter le volume accessible.",
+      "acceptance": "Le worker et l’API fonctionnent sans superutilisateur ni création de rôles ou de bases. Un test défensif vérifie que le worker ne dispose d’aucun droit d’écriture métier.",
+      "blocks": [
+        "deploy_ai_main_stack",
+        "use_real_commercial_data"
+      ]
+    },
+    {
+      "id": "AUD-04",
+      "severity": "P1",
+      "status": "confirmée par revue du code",
+      "module": "Activation documentaire",
+      "locations": [
+        {
+          "file": "backend/app/api/v1/router.py",
+          "line": 19
+        },
+        {
+          "file": "backend/app/modules/documents/routes.py",
+          "line": 29
+        },
+        {
+          "file": "docker-compose.yml",
+          "line": 71
+        }
+      ],
+      "description": "Les routes d’import documentaire sont enregistrées avec l’API métier. Le profil Compose optionnel pilote le worker. Le paramètre de rapprochement pilote seulement le sous-parcours catalogue.",
+      "evidence": "Le routeur inclut les documents sans condition et l’import crée une ligne QUEUED. Le worker est sous le profil documents.",
+      "reproduction": "Sur une base migrée isolée avec le profil documentaire désactivé, vérifier le comportement de la route privée d’import et la progression de la file.",
+      "impact": "Des imports sont possibles sans consommateur de file après une migration. La disponibilité du parcours et le périmètre d’exposition dépendent de l’opérateur.",
+      "recommendation": "Introduire une activation dédiée tenant compte du schéma et du worker. Afficher un état indisponible explicite et surveiller le plus ancien job en attente.",
+      "acceptance": "En mode métier seul, le parcours refuse l’import de façon explicite. En mode activé, l’import réel est pris en charge ou reçoit un état d’indisponibilité actionnable.",
+      "blocks": [
+        "deploy_ai_main_stack"
+      ]
+    },
+    {
+      "id": "AUD-05",
+      "severity": "P2",
+      "status": "confirmée",
+      "module": "Preuves sémantiques et Chromium",
+      "locations": [
+        {
+          "file": "backend/app/modules/catalog/intelligent_search.py",
+          "line": 20
+        },
+        {
+          "file": "frontend/src/features/documents/CatalogMatch.tsx",
+          "line": 43
+        },
+        {
+          "file": "frontend/e2e/documents.playwright.mjs",
+          "line": 74
+        }
+      ],
+      "description": "Le repli lexical sous concurrence peut supprimer la preuve sémantique tout en préservant la proposition. Le scénario existant attend cette preuve sans distinguer le repli.",
+      "evidence": "Cinq lectures séquentielles ont renvoyé la preuve. Dans chacune des cinq paires simultanées, une lecture a reçu encoder_unavailable sans preuve. Proposition conservée pour les 16 lectures. La cause exacte de l’échec historique reste indéterminée.",
+      "reproduction": "Sur une pièce fictive en revue, demander deux fois la même ligne en parallèle depuis deux connexions autorisées. Contrôler la présence de la preuve, le statut de repli et la proposition.",
+      "impact": "La qualité de service sémantique varie à charge faible. Le premier clic dégradé ne s’améliore pas spontanément dans cette fiche.",
+      "recommendation": "Distinguer saturation, timeout et indisponibilité, mesurer leur fréquence et donner une relance dans ce cas. Couvrir le mode nominal et le mode dégradé par des scénarios déterministes.",
+      "acceptance": "Le mode saturé conserve la proposition et indique son niveau de service. La preuve revient après une relance autorisée quand l’encodeur est disponible.",
+      "blocks": []
+    },
+    {
+      "id": "AUD-06",
+      "severity": "P2",
+      "status": "confirmée par revue du code",
+      "module": "Cycle de vie de l’index vectoriel",
+      "locations": [
+        {
+          "file": "backend/app/modules/catalog/vector_search.py",
+          "line": 115
+        },
+        {
+          "file": "ai_lab/scripts/sync_retrieval_index.py",
+          "line": 22
+        }
+      ],
+      "description": "Les modifications invalident les vecteurs concernés. La réindexation en recette est ponctuelle et dépend d’une commande de laboratoire.",
+      "evidence": "Les triggers marquent STALE, les requêtes filtrent READY et le synchroniseur est explicitement lié à la base de recette. Aucun consommateur de réindexation n’est déclaré dans le profil examiné.",
+      "reproduction": "Modifier un SKU fictif en recette, vérifier son invalidation et suivre l’état avant puis après synchronisation.",
+      "impact": "La recherche sémantique peut perdre de la couverture après les mises à jour jusqu’à une intervention.",
+      "recommendation": "Prévoir un mécanisme de réindexation idempotent avec reprise, état de retard et procédure de reconstruction par espace.",
+      "acceptance": "Une modification catalogue et un redémarrage laissent les vecteurs périmés hors recherche. La couverture revient dans le délai documenté.",
+      "blocks": [
+        "deploy_ai_main_stack"
+      ]
+    },
+    {
+      "id": "AUD-07",
+      "severity": "P1",
+      "status": "écart opérationnel confirmé",
+      "module": "Sauvegarde et restauration documentaire",
+      "locations": [
+        {
+          "file": "docker-compose.yml",
+          "line": 55
+        },
+        {
+          "file": "backend/app/modules/documents/storage.py",
+          "line": 21
+        },
+        {
+          "file": "docs/AI_TECHNOLOGY_DECISIONS.md",
+          "line": 106
+        }
+      ],
+      "description": "La reprise documentée du worker et les sauvegardes métier existantes ne constituent pas un exercice de restauration coordonnée du volume documentaire principal.",
+      "evidence": "L’audit a restauré une base fictive et son original et aperçu PNG, à activité figée, dans une autre base. L’empreinte, la page et le JSON concordent. Aucun exercice équivalent en conditions d’exploitation principale n’a été présenté.",
+      "reproduction": "Restaurer au même point logique le dump d’une base fictive et le volume privé, puis vérifier les lignes et empreintes dans la cible.",
+      "impact": "Restaurer uniquement PostgreSQL peut laisser des documents sans original ou des métadonnées décalées par rapport aux fichiers.",
+      "recommendation": "Écrire le runbook de prise cohérente, chiffrer les copies, fixer rétention et objectifs de reprise, puis répéter une restauration isolée avec volumes représentatifs.",
+      "acceptance": "Une répétition vérifie totalité des références, SHA-256, aperçus, permissions, file durable et délais; le retour arrière est chronométré.",
+      "blocks": [
+        "deploy_ai_main_stack",
+        "use_real_commercial_data"
+      ]
+    },
+    {
+      "id": "AUD-08",
+      "severity": "P2",
+      "status": "risque confirmé par le chemin de code",
+      "module": "Atomicité document et fichier",
+      "locations": [
+        {
+          "file": "backend/app/modules/documents/service.py",
+          "line": 64
+        },
+        {
+          "file": "backend/app/modules/documents/decode.py",
+          "line": 46
+        }
+      ],
+      "description": "L’original est publié et synchronisé avant le commit PostgreSQL. Une interruption dans cette fenêtre peut laisser un fichier orphelin.",
+      "evidence": "L’ordre os.replace, fsync, audit puis commit est explicite. Le code examiné ne rapproche pas les fichiers orphelins des lignes SQL.",
+      "reproduction": "Sur un répertoire d’essai, simuler un échec de commit après publication du fichier et vérifier le résultat de l’inventaire fichiers/SQL.",
+      "impact": "Les orphelins peuvent persister sur un volume privé et compliquer la rétention et les sauvegardes.",
+      "recommendation": "Établir un inventaire d’orphelins à délai de sûreté, avec réparation journalisée et vérification avant suppression.",
+      "acceptance": "L’essai de panne entre fichier et transaction donne un état récupérable, sans masquer une pièce valide.",
+      "blocks": []
+    },
+    {
+      "id": "AUD-09",
+      "severity": "P2",
+      "status": "version concernée confirmée, exposition externe non observée",
+      "module": "Chargement des checkpoints du laboratoire",
+      "locations": [
+        {
+          "file": "ai_lab/scripts/train_catalog_encoder.py",
+          "line": 88
+        },
+        {
+          "file": "ai_lab/scripts/check_adaptation_resume.py",
+          "line": 21
+        }
+      ],
+      "description": "PyTorch 2.14.1 appartient à la plage publiée de GHSA-v32g-mr63-3j83 malgré weights_only. Les checkpoints contrôlés sont locaux et leurs empreintes concordent.",
+      "evidence": "Les traces de versions, les appels torch.load et l’avis du mainteneur confirment la correspondance de version. Il n’existe pas de chargement de checkpoint fourni par l’interface commerciale examinée.",
+      "references": [
+        "https://github.com/pytorch/pytorch/security/advisories/GHSA-v32g-mr63-3j83"
+      ],
+      "reproduction": "Vérifier la version chargée et les points d’entrée de désérialisation, puis comparer les empreintes aux artefacts autorisés.",
+      "impact": "Un checkpoint externe non approuvé présente un risque pour les fichiers accessibles au processus d’expérimentation.",
+      "recommendation": "Qualifier une version corrigée compatible avec le matériel ou conserver un environnement de lecture dédié et un format sûr avec vérification d’empreinte avant chargement.",
+      "acceptance": "Les versions de reprise sont vérifiées. Les entrées externes non autorisées sont refusées avant désérialisation.",
+      "blocks": [
+        "start_phase_2d_if_external_checkpoints",
+        "use_real_commercial_data_with_lab_checkpoint_loader"
+      ]
+    },
+    {
+      "id": "AUD-10",
+      "severity": "P1",
+      "status": "limite expérimentale confirmée",
+      "module": "Validité 2C et préparation 2D",
+      "locations": [
+        {
+          "file": "ai_lab/scripts/generate_adaptation_corpus.py",
+          "line": 127
+        },
+        {
+          "file": "ai_lab/scripts/evaluate_catalog_adaptation.py",
+          "line": 61
+        },
+        {
+          "file": "ai_lab/datasets/synthetic/catalog-adaptation-v1/manifest.json",
+          "line": 1
+        }
+      ],
+      "description": "Les gabarits et attributs synthétiques structurent toutes les partitions, et le benchmark reçoit la désignation et la référence déjà segmentées. Le lot futur de 80 lignes est insuffisant pour estimer un risque fin à faible erreur.",
+      "evidence": "Référence et texte arrivent par des champs séparés. Quarante SKU de test, cinq inconnus et cinq contradictions. La validation du classifieur quantité tombe de 110/110 à 172/230 sur le test.",
+      "reproduction": "Comparer les gabarits du générateur aux champs d’entrée et auditer les groupes, dénominateurs et cas rares du manifeste.",
+      "impact": "Les effets sur ce test sont interprétables comme mesures de laboratoire. La généralisation à des opérateurs et le risque à couverture donnée restent inconnus.",
+      "recommendation": "Préenregistrer les erreurs par strate, former des partitions indépendantes par provenance et opérateur, annoter en double et dimensionner le jeu pour le risque visé.",
+      "acceptance": "Protocole de calibration indépendant, cas critiques en nombre justifié, autorisation et test gelé avant choix des seuils.",
+      "blocks": [
+        "start_phase_2d",
+        "use_real_commercial_data"
+      ]
+    },
+    {
+      "id": "AUD-11",
+      "severity": "P2",
+      "status": "confirmée",
+      "module": "Benchmark de latence",
+      "locations": [
+        {
+          "file": "ai_lab/scripts/probe_retrieval_recipe.py",
+          "line": 29
+        },
+        {
+          "file": "docs/phase_2b_results/recette.json",
+          "line": 37
+        }
+      ],
+      "description": "Le p95 de 68,55 ms provient de 20 appels de recette et l’export conserve essentiellement des agrégats.",
+      "evidence": "Le code mesure un parcours HTTP local, séquentiel, et l’artefact rapporte samples=20. La mesure sous concurrence de l’audit donne en plus un repli dans cinq paires sur cinq.",
+      "reproduction": "Relire l’export et le code de calcul, puis instrumenter un scénario à plusieurs profils et sauvegarder les latences et états par appel.",
+      "impact": "Un quantile sur cet effectif et ce scénario ne qualifie ni la charge mixte ni la prestation sémantique.",
+      "recommendation": "Mesurer séparément à froid et à chaud, à plusieurs concurrences, avec séries brutes, p95 par chemin, fréquence de repli et état du worker.",
+      "acceptance": "Les séries brutes permettent de recalculer les quantiles et de comparer équitablement service nominal et repli.",
+      "blocks": []
+    },
+    {
+      "id": "AUD-12",
+      "severity": "P2",
+      "status": "confirmée",
+      "module": "Préparation Git",
+      "locations": [
+        {
+          "file": ".gitignore",
+          "line": 45
+        },
+        {
+          "file": "ai_lab/configs/documents-demo.env",
+          "line": 3
+        }
+      ],
+      "description": "Les dossiers attendus sont ignorés. Des poids, dumps SQL ou archives placés à un autre endroit resteraient candidats. Des valeurs fixes sont présentes pour la démonstration locale.",
+      "evidence": "Les noms sentinelles génériques ne sont pas ignorés. Le contrôle courant trouve zéro signature de clé privée ou de jeton dans les textes candidats. Les identifiants signalés correspondent à des fixtures locales ou à des références de variables.",
+      "reproduction": "Vérifier des noms sentinelles avec git check-ignore --no-index et relire une liste d’ajout explicite.",
+      "impact": "Un ajout global futur pourrait versionner un fichier de travail déplacé hors du périmètre ignoré.",
+      "recommendation": "Étendre les motifs dédiés aux poids et sauvegardes, puis utiliser un inventaire d’ajout exact et un scanner de secrets côté CI.",
+      "acceptance": "Les sentinelles privées sont ignorées et la liste approuvée est la seule présente dans le diff indexé.",
+      "blocks": []
+    },
+    {
+      "id": "AUD-13",
+      "severity": "P3",
+      "status": "confirmée",
+      "module": "Documentation produit et métriques",
+      "locations": [
+        {
+          "file": "README.md",
+          "line": 20
+        },
+        {
+          "file": "ai_lab/document_experiments/scoring.py",
+          "line": 48
+        },
+        {
+          "file": "docs/PHASE_2A_2_REPORT.md",
+          "line": 166
+        }
+      ],
+      "description": "Le README conserve une rubrique d’état 2A.1. La formule opérationnelle des valeurs dites inventées est plus étroite qu’une mesure générale d’hallucination visuelle.",
+      "evidence": "Le compteur retient une prédiction non vide si la valeur attendue est absente dans l’appariement. Une valeur incorrecte lorsque la valeur attendue existe est une autre erreur.",
+      "reproduction": "Comparer un champ absent dans l’annotation à un champ annoté de valeur différente, puis relire les libellés de résultat.",
+      "impact": "Un lecteur pourrait mal interpréter l’état courant ou la portée des 113 valeurs non soutenues par les annotations.",
+      "recommendation": "Actualiser l’état de recette et inscrire le dénominateur et la définition opérationnelle au niveau des tableaux et résumés.",
+      "acceptance": "Les tableaux distinguent champ erroné, absent, non apparié et preuve visuelle examinée.",
+      "blocks": []
+    },
+    {
+      "id": "AUD-14",
+      "severity": "P2",
+      "status": "confirmée par revue du code",
+      "module": "Rétention des données documentaires",
+      "locations": [
+        {
+          "file": "backend/app/modules/documents/service.py",
+          "line": 182
+        },
+        {
+          "file": "backend/app/modules/documents/models.py",
+          "line": 30
+        }
+      ],
+      "description": "Les champs modifiés peuvent être conservés avant et après correction dans le journal SQL, en plus de l’extraction et de la revue.",
+      "evidence": "document.correct construit le diff des valeurs et le transmet au journal d’événements. Le détail restitue les corrections dans le périmètre d’accès du document.",
+      "reproduction": "Sur une pièce fictive, corriger une ligne puis examiner les catégories de données du journal et leur politique de purge.",
+      "impact": "Les pièces réelles pourraient dupliquer durablement des prix, références ou identifiants dans les sauvegardes et journaux.",
+      "recommendation": "Définir minimisation, durée de rétention, accès, purge et traitement cohérent des sauvegardes avant le pilote réel.",
+      "acceptance": "Une matrice champs, accès et durée est approuvée. La purge traite original, aperçu, métadonnées et événements selon des règles vérifiées.",
+      "blocks": [
+        "use_real_commercial_data"
+      ]
+    }
+  ],
+  "git_inventory": {
+    "tracked": 217,
+    "modified": 22,
+    "untracked": 268,
+    "staged": 0,
+    "bytes_candidates": 28080796,
+    "text_scanned": 363,
+    "files": [
+      {
+        "path": "ai_lab/configs/documents-corpus.lock",
+        "bytes": 119,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/documents-demo.compose.yml",
+        "bytes": 738,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/documents-demo.env",
+        "bytes": 136,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2a_2/Dockerfile",
+        "bytes": 502,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2a_2/Dockerfile.cuda",
+        "bytes": 821,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2a_2/models.json",
+        "bytes": 2676,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2a_2/protocol.json",
+        "bytes": 904,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2a_2/requirements-ppocr-resolved.txt",
+        "bytes": 1615,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2a_2/requirements-ppocr.txt",
+        "bytes": 37,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2b/compose.yml",
+        "bytes": 980,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2b/Dockerfile.cpu",
+        "bytes": 511,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2b/models.json",
+        "bytes": 2592,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2b/protocol.json",
+        "bytes": 840,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2b/requirements.txt",
+        "bytes": 84,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/configs/phase_2c/protocol.json",
+        "bytes": 967,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-adaptation-v1/calibration.jsonl",
+        "bytes": 49652,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-adaptation-v1/catalogue.json",
+        "bytes": 48129,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-adaptation-v1/manifest.json",
+        "bytes": 5379,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-adaptation-v1/test.jsonl",
+        "bytes": 156548,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-adaptation-v1/train.jsonl",
+        "bytes": 317426,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-adaptation-v1/validation.jsonl",
+        "bytes": 91253,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/catalogue.json",
+        "bytes": 4574,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/dev-ar-scan.pdf",
+        "bytes": 70298,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/dev-fr-native.pdf",
+        "bytes": 23438,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/FONT_LICENSE.txt",
+        "bytes": 8816,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/manifest.json",
+        "bytes": 21875,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/orders.json",
+        "bytes": 2377,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/test-ar-native.pdf",
+        "bytes": 27535,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/test-ar-scan.pdf",
+        "bytes": 89025,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/test-darija-native.pdf",
+        "bytes": 23434,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/test-fr-native.pdf",
+        "bytes": 23685,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/test-fr-scan.pdf",
+        "bytes": 128710,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-matching-v1/test-mixed-scan.pdf",
+        "bytes": 120444,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/catalogue.json",
+        "bytes": 10201,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/erase-0.jpg",
+        "bytes": 5899,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/erase-1.jpg",
+        "bytes": 5690,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/erase-2.jpg",
+        "bytes": 5219,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/eraseb-0.jpg",
+        "bytes": 7109,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/eraseb-1.jpg",
+        "bytes": 6463,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/folder-0.jpg",
+        "bytes": 11901,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/folder-1.jpg",
+        "bytes": 9745,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/folder-2.jpg",
+        "bytes": 8607,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/foldera-0.jpg",
+        "bytes": 11640,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/foldera-1.jpg",
+        "bytes": 9040,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/glue-0.jpg",
+        "bytes": 7147,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/glue-1.jpg",
+        "bytes": 6302,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/glue-2.jpg",
+        "bytes": 5484,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/gluel-0.jpg",
+        "bytes": 6599,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/gluel-1.jpg",
+        "bytes": 5629,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/markg-0.jpg",
+        "bytes": 6851,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/markg-1.jpg",
+        "bytes": 5740,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/marky-0.jpg",
+        "bytes": 7268,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/marky-1.jpg",
+        "bytes": 6531,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/marky-2.jpg",
+        "bytes": 5850,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n48g-0.jpg",
+        "bytes": 9135,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n48g-1.jpg",
+        "bytes": 8212,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n48g-2.jpg",
+        "bytes": 7216,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96a-0.jpg",
+        "bytes": 9188,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96a-1.jpg",
+        "bytes": 7982,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96a-2.jpg",
+        "bytes": 7527,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96g-0.jpg",
+        "bytes": 9123,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96g-1.jpg",
+        "bytes": 8208,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96g-2.jpg",
+        "bytes": 7440,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96p-0.jpg",
+        "bytes": 9469,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96p-1.jpg",
+        "bytes": 8084,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96p-2.jpg",
+        "bytes": 7238,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96r-0.jpg",
+        "bytes": 10012,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96r-1.jpg",
+        "bytes": 9261,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/n96r-2.jpg",
+        "bytes": 7895,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/pa4-0.jpg",
+        "bytes": 9131,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/pa4-1.jpg",
+        "bytes": 8914,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/pa4-2.jpg",
+        "bytes": 7044,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/pa5-0.jpg",
+        "bytes": 9148,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/pa5-1.jpg",
+        "bytes": 8902,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/sblack-0.jpg",
+        "bytes": 5411,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/sblack-1.jpg",
+        "bytes": 4989,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/sblack-2.jpg",
+        "bytes": 4619,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/sblue-0.jpg",
+        "bytes": 6014,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/sblue-1.jpg",
+        "bytes": 5027,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/scis-0.jpg",
+        "bytes": 9105,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/scis-1.jpg",
+        "bytes": 6128,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/scis-2.jpg",
+        "bytes": 5360,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/scisl-0.jpg",
+        "bytes": 9567,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/scisl-1.jpg",
+        "bytes": 6351,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/sred-0.jpg",
+        "bytes": 6197,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/sred-1.jpg",
+        "bytes": 5259,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/stap-0.jpg",
+        "bytes": 6949,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/stap-1.jpg",
+        "bytes": 5955,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/stap-2.jpg",
+        "bytes": 5668,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/stapm-0.jpg",
+        "bytes": 7498,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/stapm-1.jpg",
+        "bytes": 5773,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/tape-0.jpg",
+        "bytes": 12589,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/tape-1.jpg",
+        "bytes": 8263,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/tape-2.jpg",
+        "bytes": 6924,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/tapeb-0.jpg",
+        "bytes": 12807,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/images/tapeb-1.jpg",
+        "bytes": 8069,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/manifest.json",
+        "bytes": 386,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/queries.json",
+        "bytes": 37855,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/catalog-retrieval-v1/visual.json",
+        "bytes": 17778,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/examples.jsonl",
+        "bytes": 50500,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-dev-ar-scan.pdf",
+        "bytes": 104329,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-dev-calibration-ar.pdf",
+        "bytes": 66618,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-dev-fr-hybride.pdf",
+        "bytes": 122894,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-dev-fr-native.pdf",
+        "bytes": 23270,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-dev-fr-photo-penombre.jpg",
+        "bytes": 32542,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-dev-fr-scan.pdf",
+        "bytes": 99231,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-dev-mix-photo.jpg",
+        "bytes": 60874,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-dev-validation-fr.png",
+        "bytes": 124475,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-ar-bl.pdf",
+        "bytes": 73661,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-ar-native.pdf",
+        "bytes": 27647,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-ar-photo.jpg",
+        "bytes": 35558,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-ar-scan.pdf",
+        "bytes": 115213,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-fr-bl.png",
+        "bytes": 82322,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-fr-native.pdf",
+        "bytes": 23392,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-fr-photo.jpg",
+        "bytes": 34218,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-fr-scan.pdf",
+        "bytes": 241633,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-mix-bl.pdf",
+        "bytes": 24876,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-mix-native.pdf",
+        "bytes": 25025,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-mix-photo.jpg",
+        "bytes": 29827,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/fictif-test-mix-scan.pdf",
+        "bytes": 152245,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/FONT_LICENSE.txt",
+        "bytes": 8816,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v1/manifest.json",
+        "bytes": 740,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/examples.jsonl",
+        "bytes": 51048,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-01-fr-native.pdf",
+        "bytes": 23372,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-02-fr-scanned.pdf",
+        "bytes": 152581,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-03-fr-photo.jpg",
+        "bytes": 25524,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-04-fr-image.png",
+        "bytes": 88097,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-05-ar-native.pdf",
+        "bytes": 27649,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-06-ar-scanned.pdf",
+        "bytes": 108742,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-07-ar-photo.jpg",
+        "bytes": 24188,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-08-ar-scanned.pdf",
+        "bytes": 64867,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-09-mixed-native.pdf",
+        "bytes": 25340,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-10-mixed-hybrid.pdf",
+        "bytes": 143684,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-11-mixed-photo.jpg",
+        "bytes": 26788,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-12-mixed-scanned.pdf",
+        "bytes": 91202,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-13-fr-native.pdf",
+        "bytes": 23121,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-14-ar-scanned.pdf",
+        "bytes": 93529,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/fictif-e1b-15-mixed-photo.jpg",
+        "bytes": 22069,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/FONT_LICENSE.txt",
+        "bytes": 8816,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/datasets/synthetic/documents-v2/manifest.json",
+        "bytes": 760,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/__init__.py",
+        "bytes": 0,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/contracts.py",
+        "bytes": 1114,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/fusion.py",
+        "bytes": 4236,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/improve.py",
+        "bytes": 8295,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/llama.py",
+        "bytes": 7453,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/multimodal.py",
+        "bytes": 5873,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/ppocr.py",
+        "bytes": 3868,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/provenance.py",
+        "bytes": 1864,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/scoring.py",
+        "bytes": 6507,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/document_experiments/structured.py",
+        "bytes": 4120,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/README.md",
+        "bytes": 9185,
+        "status": "modified"
+      },
+      {
+        "path": "ai_lab/scripts/adaptation_attributes.py",
+        "bytes": 6580,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/adaptation_data.py",
+        "bytes": 2510,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/analyze_adaptation_baseline.py",
+        "bytes": 2888,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/benchmark_catalog_matching.py",
+        "bytes": 11282,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/benchmark_documents_v2.py",
+        "bytes": 15899,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/benchmark_retrieval.py",
+        "bytes": 18144,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/benchmark_retrieval_scale.py",
+        "bytes": 6161,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/check_adaptation_resume.py",
+        "bytes": 1607,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/evaluate_catalog_adaptation.py",
+        "bytes": 18552,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/evaluate_documents.py",
+        "bytes": 12119,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/export_adaptation.py",
+        "bytes": 11202,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/export_document_campaigns.py",
+        "bytes": 3591,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/export_retrieval.py",
+        "bytes": 5505,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/extract_matching_fixtures.py",
+        "bytes": 1917,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/fetch_document_models.py",
+        "bytes": 3352,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/fetch_retrieval_models.py",
+        "bytes": 2909,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/generate_adaptation_corpus.py",
+        "bytes": 17430,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/generate_document_challenge.py",
+        "bytes": 15043,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/generate_documents.py",
+        "bytes": 16889,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/generate_matching_corpus.py",
+        "bytes": 10826,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/generate_retrieval_corpus.py",
+        "bytes": 18356,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/matching_fixtures.py",
+        "bytes": 5938,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/probe_retrieval_recipe.py",
+        "bytes": 2989,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/retrieval_encoders.py",
+        "bytes": 7153,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/review_order_text.py",
+        "bytes": 1626,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/run_document_campaign.ps1",
+        "bytes": 4852,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/serve_retrieval_encoder.py",
+        "bytes": 2653,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/smoke_document_vlm.py",
+        "bytes": 2451,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/smoke_ppocr.py",
+        "bytes": 1546,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/sync_retrieval_index.py",
+        "bytes": 2421,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/train_catalog_encoder.py",
+        "bytes": 12696,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/scripts/train_catalog_heads.py",
+        "bytes": 7444,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/tests/test_catalog_adaptation_lab.py",
+        "bytes": 3686,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/tests/test_catalog_matching_lab.py",
+        "bytes": 3396,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/tests/test_document_evaluation.py",
+        "bytes": 858,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/tests/test_document_phase2a2.py",
+        "bytes": 7063,
+        "status": "untracked"
+      },
+      {
+        "path": "ai_lab/tests/test_retrieval_lab.py",
+        "bytes": 2935,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/alembic/env.py",
+        "bytes": 1703,
+        "status": "modified"
+      },
+      {
+        "path": "backend/alembic/versions/d2a100000001_document_pipeline.py",
+        "bytes": 3361,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/alembic/versions/d2a300000001_catalog_aliases.py",
+        "bytes": 2212,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/alembic/versions/d2b000000001_catalog_embeddings.py",
+        "bytes": 4561,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/alembic/versions/d2b000000002_alias_group_invalidation.py",
+        "bytes": 1524,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/api/v1/router.py",
+        "bytes": 809,
+        "status": "modified"
+      },
+      {
+        "path": "backend/app/core/config.py",
+        "bytes": 3472,
+        "status": "modified"
+      },
+      {
+        "path": "backend/app/modules/auth/permissions.py",
+        "bytes": 2875,
+        "status": "modified"
+      },
+      {
+        "path": "backend/app/modules/catalog/alias_models.py",
+        "bytes": 1876,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/hybrid_rank.py",
+        "bytes": 3203,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/intelligent_search.py",
+        "bytes": 4490,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/match_repository.py",
+        "bytes": 8109,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/match_text.py",
+        "bytes": 6457,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/matching.py",
+        "bytes": 5902,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/order_text.py",
+        "bytes": 2978,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/routes.py",
+        "bytes": 9016,
+        "status": "modified"
+      },
+      {
+        "path": "backend/app/modules/catalog/vector_models.py",
+        "bytes": 1801,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/vector_search.py",
+        "bytes": 6909,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/catalog/vector_sources.py",
+        "bytes": 3197,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/__init__.py",
+        "bytes": 0,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/catalog_review.py",
+        "bytes": 7539,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/checks.py",
+        "bytes": 8673,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/decode.py",
+        "bytes": 4950,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/engines.py",
+        "bytes": 10758,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/extract.py",
+        "bytes": 11716,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/models.py",
+        "bytes": 3055,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/process.py",
+        "bytes": 1370,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/queue.py",
+        "bytes": 4769,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/routes.py",
+        "bytes": 4036,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/schemas.py",
+        "bytes": 3189,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/service.py",
+        "bytes": 10022,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/storage.py",
+        "bytes": 3569,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/documents/worker.py",
+        "bytes": 4655,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/app/modules/stocks/service.py",
+        "bytes": 29902,
+        "status": "modified"
+      },
+      {
+        "path": "backend/Dockerfile",
+        "bytes": 842,
+        "status": "modified"
+      },
+      {
+        "path": "backend/requirements-dev.lock",
+        "bytes": 923,
+        "status": "modified"
+      },
+      {
+        "path": "backend/requirements.lock",
+        "bytes": 770,
+        "status": "modified"
+      },
+      {
+        "path": "backend/requirements.txt",
+        "bytes": 339,
+        "status": "modified"
+      },
+      {
+        "path": "backend/tests/test_catalog_matching.py",
+        "bytes": 9323,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/tests/test_catalog_vectors.py",
+        "bytes": 7181,
+        "status": "untracked"
+      },
+      {
+        "path": "backend/tests/test_documents.py",
+        "bytes": 12571,
+        "status": "untracked"
+      },
+      {
+        "path": "docker-compose.yml",
+        "bytes": 5405,
+        "status": "modified"
+      },
+      {
+        "path": "docs/AI_ARCHITECTURE.md",
+        "bytes": 24105,
+        "status": "modified"
+      },
+      {
+        "path": "docs/AI_EXPERIMENTATION_PLAN.md",
+        "bytes": 31467,
+        "status": "modified"
+      },
+      {
+        "path": "docs/AI_TECHNOLOGY_DECISIONS.md",
+        "bytes": 21959,
+        "status": "modified"
+      },
+      {
+        "path": "docs/phase_2a_1_captures/01-liste-documents.png",
+        "bytes": 118314,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_captures/02-revue-pdf-natif.png",
+        "bytes": 163236,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_captures/03-ocr-pdf-scanne.png",
+        "bytes": 159336,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_captures/04-revue-photo-mobile.png",
+        "bytes": 148650,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_captures/05-validation-mobile.png",
+        "bytes": 155046,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/PHASE_2A_1_REPORT.md",
+        "bytes": 25009,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_results/restart-verification.json",
+        "bytes": 259,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_results/test.csv",
+        "bytes": 16358,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_results/test.json",
+        "bytes": 182173,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_results/train.csv",
+        "bytes": 18725,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_1_results/train.json",
+        "bytes": 195484,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/PHASE_2A_2_REPORT.md",
+        "bytes": 27356,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_2_results/comparaison.csv",
+        "bytes": 220949,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_2_results/comparaison.json",
+        "bytes": 2855944,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_2_results/documents.csv",
+        "bytes": 26994,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_3_captures/2a3-ambiguite-catalogue.png",
+        "bytes": 188342,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_3_captures/2a3-proposition-catalogue.png",
+        "bytes": 196988,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/PHASE_2A_3_REPORT.md",
+        "bytes": 18590,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_3_results/lines.csv",
+        "bytes": 31740,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_3_results/matching.csv",
+        "bytes": 4703,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2a_3_results/matching.json",
+        "bytes": 518655,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2b_captures/2b-catalogue-multilingue.png",
+        "bytes": 108564,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2b_captures/2b-revue-documentaire.png",
+        "bytes": 228618,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/PHASE_2B_REPORT.md",
+        "bytes": 23304,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2b_results/comparaison.csv",
+        "bytes": 102733,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2b_results/comparaison.json",
+        "bytes": 6958633,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2b_results/passage_echelle.csv",
+        "bytes": 7932,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2b_results/recette.json",
+        "bytes": 1585,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/PHASE_2C_MODEL_CARD.md",
+        "bytes": 2782,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/PHASE_2C_REPORT.md",
+        "bytes": 25195,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2c_results/comparaison.csv",
+        "bytes": 148231,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2c_results/comparaison.json",
+        "bytes": 652102,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2c_results/diagnostic-phase2b.json",
+        "bytes": 3875,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2c_results/entrainement.json",
+        "bytes": 191111,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2c_results/loss-validation.png",
+        "bytes": 35711,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2c_results/loss.csv",
+        "bytes": 69844,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2c_results/observations.json",
+        "bytes": 9156969,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/phase_2c_results/validation.csv",
+        "bytes": 1735,
+        "status": "untracked"
+      },
+      {
+        "path": "docs/PROJECT_ROADMAP.md",
+        "bytes": 11043,
+        "status": "modified"
+      },
+      {
+        "path": "frontend/e2e/documents.playwright.mjs",
+        "bytes": 11341,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/e2e/retrieval.playwright.mjs",
+        "bytes": 1551,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/playwright.config.mjs",
+        "bytes": 1296,
+        "status": "modified"
+      },
+      {
+        "path": "frontend/src/App.tsx",
+        "bytes": 4159,
+        "status": "modified"
+      },
+      {
+        "path": "frontend/src/catalog.css",
+        "bytes": 19719,
+        "status": "modified"
+      },
+      {
+        "path": "frontend/src/documents.css",
+        "bytes": 9351,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/src/features/catalog/intelligent.test.tsx",
+        "bytes": 1156,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/src/features/catalog/IntelligentProducts.tsx",
+        "bytes": 3442,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/src/features/documents/CatalogMatch.tsx",
+        "bytes": 7730,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/src/features/documents/DocumentReview.tsx",
+        "bytes": 14257,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/src/features/documents/documents.test.tsx",
+        "bytes": 5622,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/src/features/navigation.ts",
+        "bytes": 5298,
+        "status": "modified"
+      },
+      {
+        "path": "frontend/src/pages/Documents.tsx",
+        "bytes": 11306,
+        "status": "untracked"
+      },
+      {
+        "path": "frontend/src/pages/Products.tsx",
+        "bytes": 14305,
+        "status": "modified"
+      },
+      {
+        "path": "frontend/src/types/documents.ts",
+        "bytes": 3286,
+        "status": "untracked"
+      },
+      {
+        "path": "README.md",
+        "bytes": 11353,
+        "status": "modified"
+      },
+      {
+        "path": "scripts/prepare_document_demo.py",
+        "bytes": 3557,
+        "status": "untracked"
+      },
+      {
+        "path": "scripts/verify_document_restart.py",
+        "bytes": 4734,
+        "status": "untracked"
+      }
+    ]
+  },
+  "audit_checks": {
+    "backend_pytest_passed": 164,
+    "frontend_vitest_passed": 60,
+    "laboratory_pytest_passed": 47,
+    "chromium_business_passed": 27,
+    "chromium_documents_retrieval_passed": 6,
+    "typescript_passed": true,
+    "vite_build_passed": true,
+    "osv_package_versions_checked": 282,
+    "docker_main_readiness_http": 200,
+    "concurrent_pairs_tested": 5,
+    "lexical_fallback_responses": 5,
+    "phase2c_retrained_runs": 0
+  }
+}

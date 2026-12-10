@@ -6,6 +6,148 @@ et les seuils qui suivent constituent un protocole futur à valider avec le
 grossiste et l’encadrement avant ouverture du jeu de test.
 [Résultats techniques](PHASE_2_1_REPORT.md)
 
+## E1 · Baseline documentaire mesurée en phase 2A.1
+
+Le corpus version 1.0.0 contient 20 pièces fictives et un test gelé de
+12 pièces, distinct par gabarit du développement. La comparaison appariée
+utilise quatre PDF natifs avec et sans OCR forcé. Les transcriptions et les
+champs métier sont évalués séparément. L’alignement des lignes se fait par
+page, référence exacte puis désignation comparable. Les métriques et les
+variantes de prétraitement sont exportées. La saisie par des opérateurs et
+les essais sur pièces commerciales restent à mesurer après autorisation.
+[Protocole détaillé](PHASE_2A_1_REPORT.md#12-protocole-expérimental) ·
+[Manifeste](../ai_lab/datasets/synthetic/documents-v1/manifest.json) ·
+[Résultats de test](phase_2a_1_results/test.csv)
+
+## E1b · Comparaison documentaire multimodale
+
+Les six pièces `train` de `documents-v1` servent à la configuration. Le
+`test` historique devient un jeu de régression appariée. Le `test` de
+`documents-v2` est constitué de familles de maquettes distinctes et possède
+son propre manifeste gelé. L’évaluation ajoute l’exactitude complète des
+lignes, le triplet référence/quantité/conditionnement, les absences et valeurs
+inventées, la provenance des preuves, la fréquence de déclenchement et les
+ressources par profil. Les sorties JSON directes sans transcription ne
+participent pas au CER ou au WER. Les trois fusions ont été exécutées et
+restent sous le gain minimal de lignes exactes, avec un p95 supérieur à la
+cible sur le test gelé. La prochaine comparaison documentaire pourra
+reprendre le déterministe comme référence et mesurer le temps de correction
+avec des opérateurs. [Protocole et rapport](PHASE_2A_2_REPORT.md) ·
+[Protocole machine](../ai_lab/configs/phase_2a_2/protocol.json)
+
+Pour Qwen seul en Phase 2A.2, **113 des 393 prédictions non vides** n’ont pas de
+valeur attendue après appariement, y compris sur certaines lignes supplémentaires.
+Le compteur des valeurs erronées sur champs annotés suit une définition distincte.
+Le ratio ne mesure ni la proportion de documents contenant une hallucination ni
+le risque d’une décision métier. [Détail et définition recalculée](AUDIT_PRE_PHASE_2D.md)
+
+## Protocole préparé en Phase 2C.1 pour une future calibration indépendante
+
+Le pilote synthétique sert à exercer le format, l’adjudication et la détection
+de fuite. La calibration ultérieure utilise des groupes indépendants pour
+arrêter une seule politique de score, seuil et abstention. La qualification
+confirmatoire utilise une troisième partition représentative et autorisée dont
+les annotations restent scellées jusqu’à la fin du gel. Aucun score ni seuil
+n’a été ajusté sur la base des essais 2C.1.
+
+1. Avant recrutement, définir la période, les canaux, langues, qualités de
+   source, exclusions observables avant score et version temporelle du
+   catalogue. Le plan est probabiliste au niveau du groupe de provenance et
+   vise la composition réelle. Les groupes surreprésentés pour explorer des
+   cas rares font l’objet d’analyses secondaires. Toute inférence pondérée ou
+   stratifiée différente exige une méthode et un dimensionnement préenregistrés.
+2. Construire les groupes par source, gabarit, événement commercial, variantes
+   et doublons. Vérifier identifiants pseudonymisés, origine, SHA-256 du média,
+   texte normalisé, quasi-doublons textuels et visuels et similarité des
+   gabarits avant de libérer les partitions. `calibration_integrity.py` exerce
+   les quatre premiers contrôles et les quasi-doublons textuels sur fixtures.
+   Le futur pipeline devra vérifier indépendamment les empreintes d’originaux,
+   les similitudes visuelles et les affiliations de provenance. Préserver une
+   trace des exclusions, des dérogations et des cas incertains mis en quarantaine.
+3. Réserver environ 600 groupes indépendants en calibration pour une précision
+   nominale de ±4 points sur une couverture proche de 50 %. Deux personnes
+   annotent sans voir score ni proposition. Une troisième tranche selon une
+   grille gelée chaque écart SKU, quantité ou conditionnement et les inconnus,
+   contradictions ou ambiguïtés exigeant abstention. Ce dernier groupe reste
+   admissible au calcul de couverture lorsqu’il relève du périmètre défini.
+4. Sceller les versions OCR, modèle, espace vectoriel, catalogue, règles,
+   identifiants de groupes, empreintes, paramètres, politique choisie, outil
+   d’évaluation et rapport d’adjudication avant l’ouverture. Conserver un
+   manifeste signé par un responsable distinct et journaliser les accès. Les
+   corrections du confirmatoire restent en quarantaine et ne modifient ni
+   règles, alias, index ou seuil, ni le test. Un changement requiert une nouvelle
+   campagne et un test indépendant.
+5. Avant score, sélectionner aléatoirement une observation admissible par
+   groupe indépendant. Figer le nombre de groupes recrutés ou une fin de période
+   et la gestion des pièces inéligibles avant les premiers résultats. Aucune
+   lecture intermédiaire des erreurs ni extension post-hoc du test. Si le test
+   fournit moins de 1 000 décisions simulées acceptées, le résultat de passage
+   est indéterminé et une nouvelle campagne est préspécifiée.
+
+Sur le jeu confirmatoire, calculer la borne exacte supérieure unilatérale de
+Clopper–Pearson à 95 % des erreurs critiques parmi les acceptations et la borne
+exacte inférieure à 95 % des acceptations parmi les unités éligibles. Le passage
+exige les deux bornes (≤ 1 % et ≥ 50 %) et au moins 1 000 acceptations
+indépendantes. À 1 000 acceptations, quatre erreurs donnent une borne de 0,913 %
+et cinq une borne de 1,048 %. L’acceptation est simulée et conserve la validation
+humaine. Rapporter également inconnus acceptés, abstentions, temps et résultats
+par strate. Les intervalles des sous-groupes sont exploratoires.
+
+Pour un budget de recrutement `n`, un taux d’éligibilité `e` et une couverture
+conditionnelle `c`, la planification indépendante utilise `Binomiale(n, e × c)`
+pour le nombre d’acceptations. La colonne de droite donne le minimum pour une
+probabilité de 95 % d’atteindre 1 000 acceptations. Cette probabilité concerne
+l’effectif, indépendamment de la réussite des deux critères confirmatoires.
+
+| Éligibilité | Couverture | Probabilité avec 1 900 groupes | Groupes à recruter |
+| ---: | ---: | ---: | ---: |
+| 90 % | 60 % | 88,87 % | 1 918 |
+| 90 % | 50 % | ≈ 1,54 × 10⁻¹¹ | 2 309 |
+| 80 % | 60 % | 0,00296 % | 2 162 |
+| 85 % | 55 % | 0,0000162 % | 2 221 |
+
+Prévoir des scénarios sur les bornes plausibles de `e` et `c` et le taux de
+refus de consentement. Si plusieurs observations sont conservées par groupe,
+le facteur `1 + (m − 1)ρ` donne une sensibilité de planification, par exemple
+1,3 avec quatre observations et une corrélation de 0,10. L’analyse d’observations
+corrélées requiert un estimateur et des intervalles groupés préspécifiés. La
+règle de décision exacte ci-dessus utilise une observation indépendante par
+groupe. [Plan 2C.1](PHASE_2C1_REMEDIATION_PLAN.md#8-protocole-futur-de-calibration-indépendant--aud-10) ·
+[Contrôle des fixtures](../ai_lab/scripts/calibration_integrity.py)
+
+## E1c · Rapprochement avec le catalogue
+
+La phase 2A.3 mesure le Top-1, le rappel aux rangs 3 et 5, le MRR, les
+propositions incorrectes, les états d’abstention et le triplet produit,
+quantité et conditionnement. Le test possède 40 lignes et 12 produits
+fictifs proches. Les mesures sur annotations isolent le classement et les
+mesures après extraction localisent les écarts dus à la lecture. La phase 2B
+pourra reprendre ce protocole et comparer les candidats lexicaux aux
+embeddings à couverture égale. Le protocole terrain met en regard saisie
+manuelle, correction OCR et correction assistée, sous accord préalable.
+[Rapport 2A.3](PHASE_2A_3_REPORT.md) · [Mesures](phase_2a_3_results/matching.csv)
+
+## E2 · Recherche hybride et multimodale
+
+Le corpus 2A.3 sert à la régression. Le test E2 isole les paraphrases et les
+familles absentes du développement avec quatre profils linguistiques. Il
+compare le lexical, deux espaces d’embeddings et la fusion de classements.
+La partie visuelle sépare références et vues de requête synthétiques. Les
+mesures de pertinence sont distinctes du passage à l’échelle avec vecteurs
+aléatoires. E5 CPU franchit le filtre de recette défini avant le test.
+[Rapport 2B](PHASE_2B_REPORT.md) · [Mesures](phase_2b_results/comparaison.csv)
+
+## E3 · Adaptation supervisée au catalogue
+
+La phase 2C a gelé 360 requêtes d’apprentissage, 110 de validation, 80 de
+calibration future et 230 de test. Elle distingue les formulations de SKU
+connus, les familles tenues à l’écart et les articles absents du catalogue.
+La validation sélectionne le checkpoint par MRR. Le test mesure séparément
+classement, décision, extraction et exactitude conjointe, avec des oracles
+et des comparaisons appariées par SKU. La phase 2D est un jalon distinct.
+[Protocole gelé](../ai_lab/configs/phase_2c/protocol.json) ·
+[Rapport 2C](PHASE_2C_REPORT.md) · [Mesures](phase_2c_results/comparaison.csv)
+
 ## 1. Question scientifique principale
 
 **Compréhension multimodale et multilingue des commandes commerciales

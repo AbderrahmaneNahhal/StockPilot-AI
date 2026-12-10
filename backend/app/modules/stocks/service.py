@@ -189,12 +189,15 @@ def normalized(product, line):
         refuse("Conditionnement absent ou inactif.", 422)
     if pack.factor != line.factor or pack.version != line.packaging_version:
         refuse("Le conditionnement a changé. Actualiser la conversion et confirmer à nouveau.")
-    with localcontext() as context:
-        context.prec = 60
-        quantity = line.quantity * pack.factor
-        if quantity != quantity.quantize(Decimal("0.000001")) or quantity >= Decimal("1e24"):
-            refuse("Conversion non représentable à six décimales, aucun arrondi autorisé.", 422)
-    return pack, quantity
+    return pack, reference_quantity(line.quantity, pack.factor)
+
+
+@exact_quantities
+def reference_quantity(quantity, factor):
+    converted = quantity * factor
+    if converted != converted.quantize(Decimal("0.000001")) or converted >= Decimal("1e24"):
+        refuse("Conversion non représentable à six décimales, aucun arrondi autorisé.", 422)
+    return converted
 
 
 @exact_quantities

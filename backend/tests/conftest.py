@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 import secrets
 from datetime import datetime, timezone
+from uuid import uuid4
 
 os.environ["JWT_SECRET"] = secrets.token_urlsafe(64)
 
@@ -69,6 +70,11 @@ def api_client(db, monkeypatch):
 
     monkeypatch.setattr(security, "datetime", TestDateTime)
     monkeypatch.setattr(jwt.api_jwt, "datetime", TestDateTime)
+    from app.modules.documents.availability import record_heartbeat
+
+    monkeypatch.setattr(get_settings(), "documents_mode", "enabled")
+    record_heartbeat(db, uuid4())
+    db.commit()
     application = create_app()
     application.dependency_overrides[get_session] = lambda: db
     with TestClient(application) as client:

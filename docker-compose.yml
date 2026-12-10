@@ -1,16 +1,26 @@
 name: stockpilot-ai-pgvector
 
-# Développement local uniquement. Les identifiants littéraux de secours ci-dessous
-# sont des exemples publics fictifs, jamais des secrets de production.
-# Les valeurs privées sont fournies par .env (ignoré par Git).
+x-document-env: &document-env
+  DOCUMENT_ROOT: /app/storage/documents
+  DOCUMENT_MAX_BYTES: ${DOCUMENT_MAX_BYTES:-5242880}
+  DOCUMENT_MAX_PIXELS: ${DOCUMENT_MAX_PIXELS:-18000000}
+  DOCUMENT_MAX_PAGES: ${DOCUMENT_MAX_PAGES:-12}
+  DOCUMENT_MAX_ATTEMPTS: ${DOCUMENT_MAX_ATTEMPTS:-3}
+  DOCUMENT_TIMEOUT_SECONDS: ${DOCUMENT_TIMEOUT_SECONDS:-150}
+  DOCUMENT_OCR_TIMEOUT_SECONDS: ${DOCUMENT_OCR_TIMEOUT_SECONDS:-40}
+  DOCUMENT_PROBE_TIMEOUT_SECONDS: ${DOCUMENT_PROBE_TIMEOUT_SECONDS:-5}
+
+# Renseigner les variables PostgreSQL dans le fichier privé du projet.
+x-postgres-env: &postgres-env
+  POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB requis dans le fichier privé}
+  POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER requis dans le fichier privé}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD requis dans le fichier privé}
 
 services:
   postgres:
     image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-stockpilot}
-      POSTGRES_USER: ${POSTGRES_USER:-stockpilot}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stockpilot_dev_only}
+      <<: *postgres-env
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -24,11 +34,15 @@ services:
       start_period: 10s
 
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      target: api
     environment:
+      <<: [*document-env, *postgres-env]
       APP_ENV: ${APP_ENV:-development}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
-      DATABASE_URL: "postgresql+psycopg://${POSTGRES_USER:-stockpilot}:${POSTGRES_PASSWORD:-stockpilot_dev_only}@postgres:5432/${POSTGRES_DB:-stockpilot}"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
       CORS_ORIGINS: '${CORS_ORIGINS:-["http://localhost:5173","http://127.0.0.1:5173"]}'
       JWT_SECRET_FILE: /run/secrets/jwt_key
       MEDIA_ROOT: /app/storage/products
@@ -40,7 +54,7 @@ services:
     secrets: [jwt_key]
     volumes:
       - product_images:/app/storage/products
-    command: ["sh", "-c", "alembic current --check-heads && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+      - document_storage:/app/storage/documents
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     depends_on:
@@ -53,6 +67,40 @@ services:
       timeout: 7s
       retries: 5
       start_period: 20s
+
+  document-worker:
+    profiles: [documents]
+    build:
+      context: ./backend
+      target: document-worker
+    environment:
+      <<: [*document-env, *postgres-env]
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    volumes:
+      - document_storage:/app/storage/documents
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [internal]
+    init: true
+    cpus: 1.0
+    mem_limit: 1024m
+    pids_limit: 64
+    stop_grace_period: 12s
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "python", "-c", "import time; from pathlib import Path; assert time.time() - Path('/tmp/stockpilot-documents-heartbeat').stat().st_mtime < 20"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
 
   frontend:
     build:
@@ -81,32 +129,13 @@ services:
       - qdrant_data:/qdrant/storage
     networks: [internal, host_access]
 
-  minio:
-    build: ./infra/minio
-    profiles: [ai]
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-stockpilot_dev}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-stockpilot_minio_dev_only}
-    ports:
-      - "127.0.0.1:${MINIO_API_PORT:-9000}:9000"
-      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
-    volumes:
-      - minio_data:/data
-    networks: [internal, host_access]
-    healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/minio/health/live"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-
 volumes:
   postgres_data:
     name: stockpilot-ai-pgvector_postgres_data
   qdrant_data:
-  minio_data:
   product_images:
     name: stockpilot-ai-pgvector_product_images
+  document_storage:
 
 secrets:
   jwt_key:

@@ -97,9 +97,10 @@ courant. Les variables du processus priment. Vite charge aussi le `.env` racine 
 seules les variables `VITE_*` sont exposées au navigateur. Ne jamais placer de
 secret dans une variable `VITE_*`.
 
-Les identifiants présents dans `.env.example`, les valeurs de secours Compose et
-la configuration backend sont fictifs et publics, réservés au développement local.
-Conserver les véritables secrets dans `.env` ou les variables du processus.
+Renseigner les champs obligatoires dans `.env` après la copie. Choisir des
+identifiants propres à l’environnement lorsque la base est neuve. Une base
+existante exige ses identifiants effectifs jusqu’à une rotation autorisée.
+Conserver les valeurs privées dans `.env` ou les variables du processus.
 Avant publication, contrôler `git diff --cached --name-only` et
 `git check-ignore -v .env` ; `.env` ne doit jamais apparaître dans `git ls-files`.
 Les exclusions Git ne retirent pas un fichier déjà indexé : vérifier le contenu
@@ -108,19 +109,23 @@ de l’index après toute modification des règles d’exclusion.
 | Variable | Usage |
 | --- | --- |
 | `APP_ENV`, `LOG_LEVEL` | Environnement et niveau de logs backend |
-| `DATABASE_URL` | URL PostgreSQL/Psycopg pour le démarrage natif |
-| `POSTGRES_DB/USER/PASSWORD` | Configuration Compose et URL interne backend |
+| `DATABASE_URL` | URL PostgreSQL/Psycopg obligatoire en mode natif et fournie séparément dans les profils de recette autonomes |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Paramètres obligatoires du service PostgreSQL et des clients internes du Compose principal |
 | `POSTGRES_PORT`, `BACKEND_PORT`, `FRONTEND_PORT` | Ports de l’hôte |
 | `CORS_ORIGINS` | Tableau JSON d’origines explicites, sans wildcard |
 | `VITE_API_BASE_URL` | `/api/v1` par défaut, appels via proxy de même origine |
 | `API_PROXY_TARGET` | Backend natif visé par Vite, défaut `http://127.0.0.1:8000` |
 | `NPM_REGISTRY` | Registre de téléchargement pendant le build Docker frontend |
-| `MINIO_*`, `QDRANT_*` | Paramètres des services IA optionnels |
+| `QDRANT_*` | Ports du service vectoriel expérimental |
 
-Dans Compose, l’URL backend est construite avec l’hôte `postgres`, indépendamment
-de `DATABASE_URL` natif. Si `POSTGRES_PORT` ou les identifiants changent, adapter
-`DATABASE_URL` pour le mode natif. Les identifiants insérés dans une URL doivent
-être URL encodés ; les valeurs de développement évitent les caractères réservés.
+Dans le Compose principal, l’API et le worker reçoivent les paramètres
+PostgreSQL séparément. SQLAlchemy construit l’URL avec l’hôte interne `postgres`
+et encode les caractères réservés des identifiants. Renseigner `DATABASE_URL`
+en mode natif avec le port hôte et les identifiants encodés. Une configuration
+incomplète bloque le chargement des services concernés.
+Valider l’interpolation avec `docker compose config --quiet` pour garder les
+valeurs résolues hors du terminal. La recette 2C.1 conserve une URL privée
+distincte pour l’API, le worker et l’indexeur.
 Si le port natif du backend change, adapter `API_PROXY_TARGET`. Si l’interface
 appelle directement l’API sur une autre origine, adapter `CORS_ORIGINS`.
 
@@ -261,17 +266,13 @@ complète le build ; l’état réel est documenté dans le rapport.
 ## Services optionnels
 
 ```powershell
-docker compose --profile ai up --build -d qdrant minio
+docker compose --profile ai up -d qdrant
 Invoke-WebRequest http://localhost:6333/readyz -UseBasicParsing
-Invoke-WebRequest http://localhost:9000/minio/health/live -UseBasicParsing
 ```
 
-Console MinIO : http://localhost:9001. Services préparés pour les phases futures,
-sans ingestion ni connexion applicative actuellement.
-MinIO est compilé depuis une release source officielle figée, car les tags
-historiques testés ne sont plus disponibles. Le premier build nécessite réseau,
-CPU et temps supplémentaire ; il n’a pas été exécuté dans la validation Phase 0.
-Le dépôt communautaire est archivé ; réévaluer ce choix avant exploitation.
+Qdrant reste expérimental et indépendant des lectures documentaires. Les
+documents et les images utilisent leurs volumes privés. Le retrait de MinIO
+du Compose laisse les éventuels volumes hérités disponibles pour inventaire.
 
 ## Migrations et conventions
 

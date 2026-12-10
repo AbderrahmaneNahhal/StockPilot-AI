@@ -7,6 +7,51 @@ aucun changement de l’application. Les documentations et cartes liées ont ét
 consultées à cette date. Les versions citées désignent les variantes comparées,
 pas une prescription d’installer leur dernière release.
 
+## Décision de phase 2B · 8 décembre 2026
+
+Le pilote utilise pgvector exact et la fusion RRF. La recette retient E5 CPU
+dans un service privé indépendant. BGE-M3 hybride gagne davantage de premiers
+rangs sur le test synthétique, avec un modèle et un profil d’inférence plus
+lourds. Le rangement par espace et révision assure la séparation des
+représentations. La photographie reste qualifiée sur rendus synthétiques. Le
+reranker reste différé selon le seuil de développement.
+[Rapport 2B](PHASE_2B_REPORT.md)
+
+## Décision opérationnelle de phase 2A.3 · 8 décembre 2026
+
+La recette associe identifiants et références fournisseur aux noms,
+alias validés, trigrammes et termes commerciaux. Le rapprochement exige un
+choix humain. Les UUID du catalogue sont la référence de la confirmation et
+les alias conservent leur portée fournisseur. La source de candidats possède
+un contrat extensible. Les embeddings et le reranking pourront être comparés
+à cette baseline en phase 2B. Le passage au terrain dépend encore de données
+autorisées et d’une mesure avec des opérateurs. [Rapport 2A.3](PHASE_2A_3_REPORT.md)
+
+## Décision expérimentale de phase 2A.2 · 8 décembre 2026
+
+La comparaison E1b reste dans le laboratoire. Elle isole la reconstruction
+bidirectionnelle et la lecture de cellules, PP-OCRv5 mobile, PaddleOCR-VL 1.6
+et Qwen3-VL-2B. Les expériences GPU utilisent llama.cpp GGUF et CUDA 12.8
+sur Pascal. La seconde analyse exige une preuve indépendante pour compléter
+un champ absent et signale les conflits à la revue. Les trois variantes de
+fusion restent sous le seuil de 53 % de lignes complètes et dépassent le
+p95 de 15 s par page sur le test gelé. La recette conserve son pipeline
+2A.1 et la revue humaine. Le déterministe amélioré devient la référence
+du laboratoire pour la suite, à 50 % de lignes entièrement exactes.
+[Décisions et résultats](PHASE_2A_2_REPORT.md)
+
+## Décision opérationnelle de phase 2A.1 · 7 décembre 2026
+
+Le premier pipeline documentaire associe un stockage privé local, un bail
+PostgreSQL par tentative, un worker CPU et une revue React sous contrôle RBAC.
+`pypdfium2` 5.15.2 et PDFium 159.0.8149.0 assurent extraction native, coordonnées
+et rendu statique. `pypdf` a été examiné pour ses fonctions d’extraction.
+Le worker installe Tesseract 5.5.0 avec les données `fra`, `ara` et `osd`.
+Les tests synthétiques établissent une baseline en français, arabe et mixte.
+Les moteurs de tableaux et les VLM restent à comparer sur le protocole gelé.
+[Rapport et licences](PHASE_2A_1_REPORT.md) ·
+[Résultats structurés](phase_2a_1_results/test.json)
+
 ## Décision opérationnelle de phase 2.3 · 7 décembre 2026
 
 Le propriétaire a validé le tri du catalogue et autorisé la bascule.
@@ -19,7 +64,7 @@ L’ADR-04 conserve la recherche exacte comme référence du pilote.
 
 | Décision | Statut et déclencheur |
 | --- | --- |
-| ADR-01 à 03 · Socle, tâches et fichiers | **Retenu pour la conception.** Monolithe modulaire, worker indépendant borné avec file PostgreSQL durable, stockage privé local. La restauration base/médias est **validée techniquement sur deux copies**. Aucun nouveau service Redis, Celery, Kafka, Kubernetes ou microservice requis. MinIO et Qdrant restent des options historiques du profil expérimental. |
+| ADR-01 à 03 · Socle, tâches et fichiers | **Retenu pour la conception.** Monolithe modulaire, worker indépendant borné avec file PostgreSQL durable, stockage privé local. La restauration base/médias est **validée techniquement sur deux copies**. Qdrant reste expérimental. MinIO est retiré de la définition Compose active. |
 | ADR-04 · Recherche | **pgvector 0.8.7 et pg_trgm 1.6 validés en environnement isolé.** Priorité à PostgreSQL 17 et au Top-K exact, avec lexique exact, trigrammes, alias, texte et vision. HNSW, IVFFlat et Qdrant attendent une contrainte mesurée. **La bascule de la pile principale requiert un accord du propriétaire.** |
 | ADR-05 à 08 · Laboratoire et modèles | **PyTorch CPU et CUDA 12.6 qualifiés localement.** Le GPU reste facultatif. Poids, scripts, révisions, manifestes, résultats et licences par campagne hors runtime métier. Les moteurs OCR, encodeurs, VLM et LLM restent des candidats. |
 | ADR-09 et 10 · Clarification, droits, preuves | **Retenu pour la conception.** Commencer avec un workflow borné et des outils typés sous identité serveur. LangGraph et MCP restent candidats pour un scénario agentique pertinent ou une exigence académique démontrée. Validation humaine obligatoire avant toute mutation métier. |
@@ -63,7 +108,7 @@ avec plusieurs workers ou si le polling/maintenance impacte les requêtes stock.
 **Statut retenu.** Volume privé local, métadonnées et ACL SQL, interface
 étroite de stockage, sauvegarde coordonnée avec la base. Le coût est l’espace
 disque et une procédure de restauration à tester. Les fichiers dans PostgreSQL
-simplifient une sauvegarde mais grossissent la base et le WAL. MinIO existant
+simplifient une sauvegarde mais grossissent la base et le WAL. Le MinIO historique
 impose un build source d’un upstream archivé et un service à maintenir.
 Un stockage S3 pris en charge peut apporter versionnement, disponibilité
 multi-hôtes et rétention, avec frais de stockage/egress et revue de confidentialité.
@@ -222,3 +267,17 @@ corpus suffisant. Préférer petits encodeurs, reranker ou tête visuelle avant
 LoRA/QLoRA d’un gros générateur. Documenter chaque essai et garder un repli
 simple. Réviser si la collecte ne donne pas les minima requis ou si les modèles
 élaborés ne gagnent pas sur les baselines. [CP-SAT et contraintes entières](https://developers.google.com/optimization/cp/cp_solver) · [LoRA](https://arxiv.org/abs/2106.09685) · [QLoRA](https://arxiv.org/abs/2305.14314)
+
+## ADR-12 — Adaptation E5 et décision commerciale
+
+**Statut retenu en phase 2C.** Conserver E5 pré-entraîné et le repli lexical
+en recette. Les essais LoRA et dégel partiel restent reproductibles en
+laboratoire. La décision d’intégration exige un gain conjoint avec extraction
+et règles métier comparables, ainsi que le respect des critères sur variantes
+proches, inconnus, langues et ressources.
+
+Un espace candidat embarque l’empreinte du checkpoint et la version du
+prétraitement. Une future bascule indexera le catalogue séparément et
+conservera l’index précédent pour un retour arrière. Le reranking garde la
+priorité des références explicites, les veto métier et les preuves de la revue.
+[Décision et ablations](PHASE_2C_REPORT.md) · [Fiche interne](PHASE_2C_MODEL_CARD.md)

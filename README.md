@@ -1,5 +1,14 @@
 # StockPilot AI
 
+La phase 2B livre la recherche hybride E5 CPU dans la recette documentaire
+isolée, avec candidatures expliquées et repli lexical. Les mesures couvrent
+le français, l’arabe, la Darija latine et les entrées mixtes, ainsi qu’une
+qualification visuelle sur rendus synthétiques. [Rapport 2B](docs/PHASE_2B_REPORT.md)
+
+La phase 2C a entraîné et comparé des variantes E5 sur un corpus commercial
+synthétique gelé. E5 pré-entraîné reste la référence de recette.
+[Rapport 2C](docs/PHASE_2C_REPORT.md) · [Résultats](docs/phase_2c_results/comparaison.csv)
+
 Plateforme intelligente multimodale et agentique de gestion commerciale et d’aide
 à la décision, spécialisée dans les grossistes en fournitures scolaires et
 bureautiques de Derb Omar, Casablanca.
@@ -8,13 +17,27 @@ Projet académique de cinquième année d’ingénierie Big Data et IA et de Mas
 L’objectif est une application exploitable sur le terrain ; la réutilisation dans
 le projet d’innovation reste soumise aux règles académiques applicables.
 
-## État actuel · Phase 2.3
+## État actuel · Phase 2C.1
+
+**Documents intelligents** permet d’importer des factures fournisseurs et
+des bons de livraison en PDF, PNG ou JPEG. Le worker CPU lit le texte PDF ou
+exécute Tesseract en français et en arabe. La revue permet de retrouver les
+preuves sur la page, corriger les champs et valider une version du résultat.
+Ces fonctions sont disponibles dans la recette isolée avec des pièces fictives.
+Le profil métier démarre indépendamment. L’admission documentaire nécessite un
+schéma compatible et un worker disponible. La recherche assistée utilise E5 dans
+la recette qualifiée et conserve le rapprochement lexical en cas d’indisponibilité.
+[Exécution et verdicts de la Phase 2C.1](docs/PHASE_2C1_REPORT.md) ·
+[Rapport documentaire 2A.1](docs/PHASE_2A_1_REPORT.md)
+
+La démonstration isolée écoute sur `http://127.0.0.1:55181/#documents` après
+démarrage. Les exemples sont dans `ai_lab/datasets/synthetic/documents-v1/`.
+[Manifeste du corpus](ai_lab/datasets/synthetic/documents-v1/manifest.json)
 
 La pile principale utilise **PostgreSQL 17.12 avec pgvector 0.8.7 et
 pg_trgm 1.6**. Le catalogue métier de la phase 1C conserve ses données et
 utilise un tri déterministe. La pile PostgreSQL Alpine historique demeure
-arrêtée et ses volumes sont conservés. L’intégration fonctionnelle de l’IA
-est prévue dans les phases suivantes.
+arrêtée et ses volumes sont conservés.
 [Rapport de bascule](docs/PHASE_2_3_REPORT.md)
 
 La recette automatisée de la phase 2.3 compte **141 tests backend**,
@@ -43,7 +66,7 @@ Voir [la gestion des stocks](docs/STOCK_MANAGEMENT.md),
 [la recette combinée 1B/1C](docs/PHASE_1B_1C_MANUAL_TESTS.md).
 
 **Prévu, non implémenté :**
-transactions commerciales, IA, espace B2B et application mobile. Le dashboard
+transactions commerciales, modèles génératifs, espace B2B et application mobile. Le dashboard
 n’affiche aucune statistique commerciale fictive. Aucun modèle IA ni compte
 payant n’est requis. Cette version sert au développement local.
 
@@ -65,9 +88,9 @@ flowchart LR
     Web -->|/api/v1| API[FastAPI]
     API --> Services[Services métier futurs]
     API --> DB[(PostgreSQL 17 · pgvector · pg_trgm)]
-    Services -.-> AI[Adaptateurs IA futurs]
-    AI -.-> Q[(Qdrant optionnel)]
-    AI -.-> M[(MinIO optionnel)]
+    API --> Storage[(Documents privés)]
+    Worker[Worker documentaire CPU] --> DB
+    Worker --> Storage
 ```
 
 ```text
@@ -79,16 +102,17 @@ mobile/                               Périmètre Flutter futur
 data/                                 Politique des données
 docs/                                 Spécifications, architecture et suivi
 scripts/                              Vérification de la stack démarrée
-infra/minio/                          Construction source optionnelle de MinIO
 ```
 
 ## Démarrage Windows avec Docker
 
 Prérequis : Git, Docker Desktop avec moteur Linux opérationnel et Docker Compose.
-Depuis la racine du dépôt, dans PowerShell :
+Depuis la racine, copier `.env.example` vers `.env` si nécessaire, puis remplir
+`POSTGRES_DB`, `POSTGRES_USER` et `POSTGRES_PASSWORD` dans ce fichier privé.
+Pour une base déjà initialisée, renseigner les identifiants actuels.
+[Configuration et encodage de l’URL native](docs/DEVELOPMENT.md)
 
 ```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 # Sur ce poste ; autre installation : py -3.11 scripts/init_secrets.py
 $Python311 = "$env:LOCALAPPDATA\Python\pythoncore-3.11-64\python.exe"
 & $Python311 scripts/init_secrets.py
@@ -116,9 +140,9 @@ d’exécution du système. Ne pas écraser un `.env` personnalisé existant.
 
 Les ports sont configurables dans `.env`. Les commandes de migration
 s’exécutent lors de l’initialisation ou d’une montée de version.
-Au démarrage, le backend contrôle la révision avec
-`alembic current --check-heads`. Une stack déjà migrée se relance avec
-`docker compose up -d`. Nginx sert le frontend et relaie l’API.
+Au démarrage, le backend contrôle la compatibilité de la révision en lecture
+seule. Une pile compatible se relance avec `docker compose up -d`.
+Nginx sert le frontend et relaie l’API.
 
 Le projet officiel `stockpilot-ai-pgvector` utilise
 `stockpilot-ai-pgvector_postgres_data` et
@@ -145,8 +169,12 @@ docker compose exec backend python -m app.cli seed-demo --confirm-fictitious
 ```
 
 ```powershell
-# Services IA préparés, non utilisés par l’application actuelle
-docker compose --profile ai up --build -d
+# Worker documentaire, après application autorisée des migrations
+docker compose --profile documents up -d --wait document-worker
+docker compose stop document-worker
+docker compose --profile documents restart document-worker
+# Qdrant expérimental, si nécessaire
+docker compose --profile ai up -d qdrant
 # Arrêt conservant les conteneurs et leurs volumes
 docker compose stop
 ```
@@ -192,10 +220,9 @@ Sur cette machine, utiliser le chemin Python 3.11 indiqué dans
 ## Confidentialité
 
 `.env`, environnements virtuels, caches et documents privés sont exclus de Git.
-Les identifiants de `.env.example` sont des exemples de développement local.
-Ils sont fictifs et publics, comme les valeurs de secours de Compose et du backend ;
-ils ne doivent pas être réutilisés pour un service exposé ou en production.
-Les véritables secrets doivent être définis uniquement dans `.env` ou l’environnement.
+`.env.example` indique les champs à renseigner et le format de l’URL PostgreSQL.
+Conserver les secrets dans `.env`, dans `.secrets/` ou dans l’environnement du
+service. Le stockage documentaire utilise le volume local privé.
 Aucune donnée commerciale réelle, clé API ou identité client n’est incluse.
 Les routes internes exigent une session active et les permissions serveur ;
 `CUSTOMER` est limité à son profil jusqu’au futur espace B2B. Aucun historique

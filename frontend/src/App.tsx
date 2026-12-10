@@ -13,13 +13,15 @@ import { Login } from "./pages/Login";
 import { Contacts } from "./pages/Contacts";
 import { ImportExport } from "./pages/ImportExport";
 import { Stocks } from "./pages/Stocks";
+import { Documents } from "./pages/Documents";
 import { Loading } from "./components/feedback";
 import { visibleNavigation } from "./features/navigation";
 import { SessionProvider, useSession } from "./features/auth/SessionContext";
 
 function getCurrentPage() {
+  const route = window.location.hash.slice(1);
   return (
-    navigation.find((item) => item.id === window.location.hash.slice(1)) ||
+    navigation.find((item) => item.id === (route.startsWith("documents/") ? "documents" : route)) ||
     navigation[0]
   );
 }
@@ -27,7 +29,7 @@ function getCurrentPage() {
 export function Workspace() {
   const { user, loading, error, retry } = useSession();
   const [current, setCurrent] = useState(getCurrentPage);
-  const { status, refreshing, refresh } = useSystemStatus();
+  const { status, refreshing, refresh, documents } = useSystemStatus();
   useEffect(() => {
     const onHashChange = () => setCurrent(getCurrentPage());
     window.addEventListener("hashchange", onHashChange);
@@ -52,12 +54,14 @@ export function Workspace() {
       </div>
     );
   if (!user) return <Login />;
+  const documentsVisible = Boolean(documents && documents !== "disabled");
   const allowed = visibleNavigation(user.role).some(
-    (item) => item.id === current.id,
+    (item) => item.id === current.id && (item.id !== "documents" || documentsVisible),
   );
   let content;
   if (user.role === "CUSTOMER" && current.id === "dashboard")
     content = <Profile />;
+  else if (current.id === "documents" && documents === undefined) content = <Loading />;
   else if (!allowed)
     content = (
       <div className="empty-state">
@@ -86,6 +90,7 @@ export function Workspace() {
   else if (current.id === "customers" || current.id === "suppliers")
     content = <Contacts key={current.id} kind={current.id} />;
   else if (current.id === "transfers") content = <ImportExport />;
+  else if (current.id === "documents") content = <Documents admissionOpen={documents === "ready"} />;
   else if (
     [
       "stocks",
@@ -107,7 +112,7 @@ export function Workspace() {
       <ComingSoon item={current} onBack={() => navigate(navigation[0])} />
     );
   return (
-    <AppLayout current={current} onNavigate={navigate} apiState={status.api}>
+    <AppLayout current={current} onNavigate={navigate} apiState={status.api} documentsVisible={documentsVisible}>
       {content}
     </AppLayout>
   );

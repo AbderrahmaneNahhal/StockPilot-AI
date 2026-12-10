@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dataset_id": "stockpilot-phase2a1-documents",
+  "version": "1.0.0",
+  "annotation_version": "1.0.0",
+  "origin": "synthetic",
+  "purpose": "Évaluation E1 du pipeline documentaire local",
+  "provenance": "Scénarios fictifs rendus depuis les annotations structurées de generate_documents.py",
+  "authorization": {
+    "status": "synthetic_fixture",
+    "external_sharing": false
+  },
+  "pseudonymized": false,
+  "quality_review_ref": "docs/PHASE_2A_1_REPORT.md",
+  "records": "examples.jsonl",
+  "records_sha256": "9060697f2da76f00dfc9d1cb832b76c2df3b62d10272c8b3156564f1a476e156",
+  "font": {
+    "file": "DejaVuSans.ttf",
+    "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954"
+  }
+}

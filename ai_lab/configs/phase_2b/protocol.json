@@ -1,0 +1,21 @@
+{
+  "version": "E2-1.0",
+  "reference": "2A.3 lexical match on the same held-out rows",
+  "rrf_k": 60,
+  "source_depth": 8,
+  "rerank_depth": 5,
+  "reranker_activation": {"development_recall3_minus_top1_at_least": 0.08, "minimum_cases": 2},
+  "screen": {
+    "top1_gain_points_at_least": 5,
+    "no_loss_in_joint_product_quantity_packaging": true,
+    "no_new_incorrect_proposals": true,
+    "no_loss_in_unknown_ambiguity_contradiction_detection": true,
+    "minimum_identifiable_per_language_for_integration": 5,
+    "max_top1_loss_points_per_language": 10,
+    "p95_ms_at_most": 300,
+    "cpu_peak_rss_mib_at_most": 2048,
+    "gpu_reserved_mib_at_most": 3584,
+    "visual_evidence": "The synthetic campaign qualifies mechanics only. A separate authorised photo test is required for integration.",
+    "human_validation": "required"
+  }
+}

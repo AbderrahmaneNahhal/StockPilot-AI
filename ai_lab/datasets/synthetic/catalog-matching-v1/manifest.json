@@ -1,0 +1,777 @@
+{
+  "dataset": "stockpilot-commercial-matching-v1",
+  "version": "1.0.0",
+  "font_sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+  "catalogue_sha256": "ebfc14db272eee40e49d8be758882e32299d1cf7c2f9c8fefc532cce0c3f7f72",
+  "orders_sha256": "53aff6155bc7bb5fa6a87b020d166ff8cd9970f802b01aaeab77f87b2711e68d",
+  "documents": [
+    {
+      "id": "dev-fr-native",
+      "path": "dev-fr-native.pdf",
+      "sha256": "ade9a185956fff2a9a6ab48c6fcafdc451d1d03561f127fe44256053d2e621e4",
+      "language": "fr",
+      "format": "native",
+      "split": "train",
+      "supplier_id": "2e11e8bc-a43f-543c-b579-cd8672c98dab",
+      "supplier": "Atelier Témoin",
+      "lines": [
+        {
+          "input": {
+            "description": "Cah. grands carreaux 96p A4 Alméa",
+            "reference": "QA23-N96G",
+            "packaging": "BOX",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "c2d9390a-3385-5d28-a6de-37c0b941aef4",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Stylo noir Alm éa",
+            "reference": "QA23-SNR",
+            "packaging": "BOX",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": "71baf064-8a6c-5e7e-83cc-b194d5a4f59c",
+            "state": "IDENTIFIED",
+            "quantity": "4",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Cahier réglure quadrillée",
+            "reference": null,
+            "packaging": "PIECE",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "AMBIGUOUS",
+            "quantity": "3",
+            "packaging": "PIECE"
+          }
+        },
+        {
+          "input": {
+            "description": "Gomme bicolre Alméa",
+            "reference": null,
+            "packaging": "PACK",
+            "quantity": "5"
+          },
+          "expected": {
+            "product_id": "6b669c4a-cc83-5d8a-bfad-134474d89e73",
+            "state": "IDENTIFIED",
+            "quantity": "5",
+            "packaging": "PACK"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-ar-scan",
+      "path": "dev-ar-scan.pdf",
+      "sha256": "9b81d71c5a9b4e8a4963e9f921ec6c700eba21fdf5ac3429642e2654da00db58",
+      "language": "ar",
+      "format": "scanned",
+      "split": "train",
+      "supplier_id": "6a251b03-7f82-584e-b4e7-5105e16f336a",
+      "supplier": "Maison Repère",
+      "lines": [
+        {
+          "input": {
+            "description": "كراس مربعات صغيرة A4 ٩٦ صفحة",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "0a2977f5-a8b7-5787-9b7c-24458a50447f",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "قلم جاف أسود",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": "71baf064-8a6c-5e7e-83cc-b194d5a4f59c",
+            "state": "IDENTIFIED",
+            "quantity": "3",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "آلة موسيقية",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "1"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "UNKNOWN",
+            "quantity": "1",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "أوراق غير معروفة",
+            "reference": "ZZ-8888",
+            "packaging": "PACK",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "CONTRADICTORY",
+            "quantity": "4",
+            "packaging": "PACK"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-fr-native",
+      "path": "test-fr-native.pdf",
+      "sha256": "17e79debc45d1ba42ea4a0ea97a68858aae51d615ae48120566a32dc06bbdac0",
+      "language": "fr",
+      "format": "native",
+      "split": "test",
+      "supplier_id": "2e11e8bc-a43f-543c-b579-cd8672c98dab",
+      "supplier": "Atelier Témoin",
+      "lines": [
+        {
+          "input": {
+            "description": "Cahier 96p grands carreaux A4 Alméa",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": "c2d9390a-3385-5d28-a6de-37c0b941aef4",
+            "state": "IDENTIFIED",
+            "quantity": "3",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "Atlas réglure fine",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "0a2977f5-a8b7-5787-9b7c-24458a50447f",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Stylo bille bleu",
+            "reference": "QA23-CODE-SBL",
+            "packaging": "BOX",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+            "state": "IDENTIFIED",
+            "quantity": "4",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Cahier quadrillé A4",
+            "reference": null,
+            "packaging": "PIECE",
+            "quantity": "6"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "AMBIGUOUS",
+            "quantity": "6",
+            "packaging": "PIECE"
+          }
+        },
+        {
+          "input": {
+            "description": "Compas métallique aimanté",
+            "reference": "ABSENT-881",
+            "packaging": "PIECE",
+            "quantity": "1"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "UNKNOWN",
+            "quantity": "1",
+            "packaging": "PIECE"
+          }
+        },
+        {
+          "input": {
+            "description": "Stylo Obsidienne",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "1"
+          },
+          "expected": {
+            "product_id": "71baf064-8a6c-5e7e-83cc-b194d5a4f59c",
+            "state": "IDENTIFIED",
+            "quantity": "1",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Bloc quadrillé 96p A4 Rivola",
+            "reference": "QA23-N96B",
+            "packaging": "BOX",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "314b1021-343d-587d-8833-560804574baf",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Équerre transparente 20 cm Rivola",
+            "reference": null,
+            "packaging": "PIECE",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "60a91309-ffbe-5cdf-bc81-2c03d5b7b9a8",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "PIECE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-fr-scan",
+      "path": "test-fr-scan.pdf",
+      "sha256": "c15592dc6a1061ff1348e366a562806f605fcddf08b51519158396498e4c9a6d",
+      "language": "fr",
+      "format": "scanned",
+      "split": "test",
+      "supplier_id": "6a251b03-7f82-584e-b4e7-5105e16f336a",
+      "supplier": "Maison Repère",
+      "lines": [
+        {
+          "input": {
+            "description": "Atlas réglure fine",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "5"
+          },
+          "expected": {
+            "product_id": "adeb7e60-40e6-5964-81af-930e5a370948",
+            "state": "IDENTIFIED",
+            "quantity": "5",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "Registre Orion 96",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "AMBIGUOUS",
+            "quantity": "4",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Cahier grands carreaux A4 48 pages",
+            "reference": "QA23-N96G",
+            "packaging": "CARTON",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "CONTRADICTORY",
+            "quantity": "4",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "Papier blanc A4 21x29,7 cm",
+            "reference": null,
+            "packaging": "REAM",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "fd9b7282-eb0c-519d-882f-8a05bdfcfe7d",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "REAM"
+          }
+        },
+        {
+          "input": {
+            "description": "Papier blanc A5",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "CONTRADICTORY",
+            "quantity": "4",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "Gomme bicolore Almèa",
+            "reference": null,
+            "packaging": "PACK",
+            "quantity": "1"
+          },
+          "expected": {
+            "product_id": "6b669c4a-cc83-5d8a-bfad-134474d89e73",
+            "state": "IDENTIFIED",
+            "quantity": "1",
+            "packaging": "PACK"
+          }
+        },
+        {
+          "input": {
+            "description": "Agrafeuse triangulaire métal",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "UNKNOWN",
+            "quantity": "3",
+            "packaging": "BOX"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-ar-native",
+      "path": "test-ar-native.pdf",
+      "sha256": "056d1004e772ccaad0f0521117f6ad9e69fda642a9a3450d3391b1499a7c2f31",
+      "language": "ar",
+      "format": "native",
+      "split": "test",
+      "supplier_id": "2e11e8bc-a43f-543c-b579-cd8672c98dab",
+      "supplier": "Atelier Témoin",
+      "lines": [
+        {
+          "input": {
+            "description": "دفتر مربعات صغيرة ٩٦ صفحة A4",
+            "reference": "QA23-CODE-N96P",
+            "packaging": "BOX",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "0a2977f5-a8b7-5787-9b7c-24458a50447f",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "دفتر مربعات",
+            "reference": null,
+            "packaging": "PIECE",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "AMBIGUOUS",
+            "quantity": "4",
+            "packaging": "PIECE"
+          }
+        },
+        {
+          "input": {
+            "description": "قلم موجة أزرق",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+            "state": "IDENTIFIED",
+            "quantity": "4",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "قلم أحمر",
+            "reference": "QA23-SRF-RED",
+            "packaging": "PACK",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": "54952075-7e39-5b8d-96da-77778b09372d",
+            "state": "IDENTIFIED",
+            "quantity": "3",
+            "packaging": "PACK"
+          }
+        },
+        {
+          "input": {
+            "description": "قلم أزرق",
+            "reference": "QA23-SNR",
+            "packaging": "BOX",
+            "quantity": "1"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "CONTRADICTORY",
+            "quantity": "1",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "حقيبة مدرسية بنية",
+            "reference": null,
+            "packaging": "PIECE",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "UNKNOWN",
+            "quantity": "2",
+            "packaging": "PIECE"
+          }
+        },
+        {
+          "input": {
+            "description": "ورق أبيض A5",
+            "reference": null,
+            "packaging": "REAM",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "d21d815c-2dd0-59db-b093-46fce61d9f11",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "REAM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-ar-scan",
+      "path": "test-ar-scan.pdf",
+      "sha256": "109a50e4fa9017ddc1812197b29cfd7c9324b3cbe00fdddce7678267fd744741",
+      "language": "ar",
+      "format": "scanned",
+      "split": "test",
+      "supplier_id": "6a251b03-7f82-584e-b4e7-5105e16f336a",
+      "supplier": "Maison Repère",
+      "lines": [
+        {
+          "input": {
+            "description": "دفتر مربعات كبيرة ٩٦ صفحة A5",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": "711b7661-7f4a-55ea-8e74-3ebe5b661965",
+            "state": "IDENTIFIED",
+            "quantity": "3",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "دفتر مربعات كبيرة ٤٨ صفحة A4",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "adeb7e60-40e6-5964-81af-930e5a370948",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "أقلام زرقاء",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "5"
+          },
+          "expected": {
+            "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+            "state": "IDENTIFIED",
+            "quantity": "5",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "أقلام سوداء",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "CONTRADICTORY",
+            "quantity": "2",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "مقص بنفسجي",
+            "reference": "ZZ-AR-01",
+            "packaging": "BOX",
+            "quantity": "1"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "UNKNOWN",
+            "quantity": "1",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "دفتر مربعات كبيرة ٩٦ صفحة A4",
+            "reference": null,
+            "packaging": "PIECE",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "AMBIGUOUS",
+            "quantity": "4",
+            "packaging": "PIECE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-darija-native",
+      "path": "test-darija-native.pdf",
+      "sha256": "bb0bbe1da50d62fc60cc34ae12ea1cfa14ed428a60a71cba8cf4fbe48a14f08f",
+      "language": "darija",
+      "format": "native",
+      "split": "test",
+      "supplier_id": "2e11e8bc-a43f-543c-b579-cd8672c98dab",
+      "supplier": "Atelier Témoin",
+      "lines": [
+        {
+          "input": {
+            "description": "Daftar moraba3at kbir 96 saf7a A5",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": "711b7661-7f4a-55ea-8e74-3ebe5b661965",
+            "state": "IDENTIFIED",
+            "quantity": "4",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "Daftar mouraba3at sghir 96p A4",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": "0a2977f5-a8b7-5787-9b7c-24458a50447f",
+            "state": "IDENTIFIED",
+            "quantity": "3",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Stilo zreq",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": "d1c1228b-5ef0-5192-b905-cef249629b74",
+            "state": "IDENTIFIED",
+            "quantity": "2",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Stilo k7el",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "1"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "CONTRADICTORY",
+            "quantity": "1",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "Daftar moraba3at 96 saf7a",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "6"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "AMBIGUOUS",
+            "quantity": "6",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Trousse mzerka",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "UNKNOWN",
+            "quantity": "2",
+            "packaging": "BOX"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-mixed-scan",
+      "path": "test-mixed-scan.pdf",
+      "sha256": "e865adc297b38c4fcbecaa824b4566fad6cc6febce25aa8698ebe2552a4e2ba3",
+      "language": "mixed",
+      "format": "scanned",
+      "split": "test",
+      "supplier_id": "2e11e8bc-a43f-543c-b579-cd8672c98dab",
+      "supplier": "Atelier Témoin",
+      "lines": [
+        {
+          "input": {
+            "description": "Cahier مربعات 96p A4 Rivola grands",
+            "reference": null,
+            "packaging": "CARTON",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": "314b1021-343d-587d-8833-560804574baf",
+            "state": "IDENTIFIED",
+            "quantity": "3",
+            "packaging": "CARTON"
+          }
+        },
+        {
+          "input": {
+            "description": "Stylo أزرق Alméa",
+            "reference": "QA23-CODE-SBL",
+            "packaging": "PIECE",
+            "quantity": "3"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "CONTRADICTORY",
+            "quantity": "3",
+            "packaging": "PIECE"
+          }
+        },
+        {
+          "input": {
+            "description": "Wra9 blanc A4 210x297 mm",
+            "reference": null,
+            "packaging": "REAM",
+            "quantity": "4"
+          },
+          "expected": {
+            "product_id": "fd9b7282-eb0c-519d-882f-8a05bdfcfe7d",
+            "state": "IDENTIFIED",
+            "quantity": "4",
+            "packaging": "REAM"
+          }
+        },
+        {
+          "input": {
+            "description": "Cahier مربعات A4",
+            "reference": null,
+            "packaging": "BOX",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "AMBIGUOUS",
+            "quantity": "2",
+            "packaging": "BOX"
+          }
+        },
+        {
+          "input": {
+            "description": "Craie دائرية fluo",
+            "reference": null,
+            "packaging": "PIECE",
+            "quantity": "2"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "UNKNOWN",
+            "quantity": "2",
+            "packaging": "PIECE"
+          }
+        },
+        {
+          "input": {
+            "description": "Stylo أحمر Rivola",
+            "reference": "QA23-YY01",
+            "packaging": "PACK",
+            "quantity": "1"
+          },
+          "expected": {
+            "product_id": null,
+            "state": "CONTRADICTORY",
+            "quantity": "1",
+            "packaging": "PACK"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,10 +5,13 @@ from app.core.config import get_settings
 from app.db.base import Base
 from app.modules.auth import models as auth_models
 from app.modules.catalog import models as catalog_models
+from app.modules.catalog import alias_models
+from app.modules.catalog import vector_models
 from app.core import models as audit_models
 from app.modules.partners import models as partner_models
 from app.modules.transfers import models as transfer_models
 from app.modules.stocks import models as stock_models
+from app.modules.documents import models as document_models
 
 # Importer les futurs modèles ici pour alimenter Base.metadata.
 target_metadata = Base.metadata

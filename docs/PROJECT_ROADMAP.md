@@ -1,7 +1,7 @@
 # Roadmap StockPilot AI
 
-**7 décembre 2026.** Cette roadmap intègre la bascule PostgreSQL et pgvector. Les numéros historiques
-0–10 sont conservés et la phase visuelle est découpée en 2A et 2B. Les jalons
+**8 décembre 2026.** Cette roadmap intègre la bascule PostgreSQL et pgvector ainsi que les expériences documentaires. Les numéros historiques
+0–10 sont conservés et la phase 2 distingue les jalons 2A à 2D. Les jalons
 suivent des critères de passage et la disponibilité des données. Les
 estimations sont des ordres de grandeur pour une personne, hors attente
 d’accès aux données, recette grossiste et calendrier de soutenance.
@@ -19,6 +19,7 @@ d’accès aux données, recette grossiste et calendrier de soutenance.
 | 2.1 · Qualification | Laboratoire CPU/CUDA, restaurations PostgreSQL 17 et mesures pgvector exact sur copies. Fixtures et collecte préparées. | Autoriser le corpus et valider l’axe académique. |
 | 2.2 · Répétition | Tri validé par le propriétaire, copies isolées, recette et retour arrière vérifiés. | Validation du corpus pour 2A. |
 | 2.3 · Bascule | PostgreSQL 17 Debian, pgvector et pg_trgm sur la pile principale. Graphe Alembic consolidé. | Maintenir les sauvegardes et la procédure de reprise. |
+| 2A.1 · Pipeline documentaire | Import, OCR CPU et lecture PDF native, file PostgreSQL, preuves, correction et validation. Recette Docker isolée et baseline synthétique mesurée. | Autoriser le corpus réel, éprouver la rétention et organiser la mesure du temps de correction. |
 
 Référence de preuve [rapport E2E](PHASE_1B_1C_E2E_REPORT.md) et
 [audit 2.0](PHASE_2_0_ARCHITECTURE_AUDIT.md), [qualification 2.1](PHASE_2_1_REPORT.md) et
@@ -28,11 +29,13 @@ Référence de preuve [rapport E2E](PHASE_1B_1C_E2E_REPORT.md) et
 
 | Jalon | Priorité, dépendances et données | Sortie mesurable | Repli | Effort indicatif |
 | --- | --- | --- | --- | --- |
-| 2A.1 · Corpus et règles | Prioritaire. Autoriser 40–60 pièces et constituer un lot de commandes FR/arabe/Darija Latin/mixtes, dont WhatsApp copié manuellement. Annoter champs, unités, preuves, gabarits et ambiguïtés. | Manifeste et splits entraînement/validation/calibration/test gelés, champs critiques définis et saisie humaine mesurée. | Fixtures fictives pour interfaces et tests. Restreindre la généralisation annoncée. | 3–7 jours + collecte |
-| 2A.2 · Lecture PDF/image | Prioritaire. Dépôt privé, historique, lecture native, OCR CPU et tâches durables. Limites uploads et artefacts dimensionnées. | Récupération sans effet doublé, métriques E1 par strate, charge métier acceptée, dossier consultable par utilisateur autorisé. | Réduire concurrence ou limiter à PDF natifs et scans lisibles avec saisie manuelle. | 1–2 semaines |
-| 2A.3 · Revue de pièce | Prioritaire. Validation des champs et lignes, références/catalogue, preuves et contrôle fournis. | Parcours E2E fichier réel autorisé ou fictif → revue → brouillon approuvé. Zéro commande stock et ACL testées, exactitude critique et corrections mesurées. | Saisie structurée et lien vers la page source pour toute ambiguïté. | 1–2 semaines |
-| 2A option · Layout avancé/VLM | Sur preuves E1. Tables difficiles, arabe ou photos bruitées, préférence aux régions difficiles. | Gain mesuré sur erreurs critiques et temps de correction dans le budget CPU/GPU/coût. | OCR structuré et revue humaine. | 3–7 jours de comparaison |
-| 2B · Recherche hybride et multimodale | Après 2A stable. Collecter photos et variantes, mesurer exact + pg_trgm + alias, puis texte et vision. S’appuyer sur pgvector déjà disponible. | Top-K explicable avec conditionnement, abstention sur inconnus, Recall@K et faux rapprochements publiés. | Code interne, référence fournisseur et lexique. Réserver ANN et second service aux mesures favorables. | 1–2 semaines + collecte |
+| 2A.1 · Pipeline documentaire | Baseline implémentée. PDF/image, OCR CPU, file durable, revue, contrôles catalogue et validation de la pièce. | Recette Chromium et métriques E1 sur un corpus synthétique gelé. | Saisie et correction dans la revue. | Réalisé en recette |
+| 2A.2 · Comparaison documentaire | Baselines, PP-OCRv5 et VLM évalués en laboratoire sur un nouveau jeu de maquettes gelé. | Les trois fusions dépassent 15 s au p95 par page et échouent au critère de gain sur les lignes complètes. Le temps de correction terrain reste à mesurer. | Pipeline 2A.1 et validation humaine en recette. | Campagne terminée. Intégration différée. |
+| 2A.3 · Rapprochement commercial | Revue documentaire reliée au catalogue, alias validés et brouillon local de messages copiés, en français, arabe, Darija latine et mixte. | 40 lignes synthétiques gelées, mesures sur annotations et après extraction, absence de mutation commerciale vérifiée. L’essai opérateur reste soumis à autorisation. | Confirmation humaine et choix manuel. | Recette synthétique validée. [Rapport](PHASE_2A_3_REPORT.md) |
+| 2B · Recherche hybride et multimodale | Textes multilingues, E5, BGE-M3, SigLIP 2, fusion RRF et pgvector exact jusqu’à 20 000 vecteurs. | Top-K, erreurs et ressources mesurés sur corpus synthétique gelé. E5 CPU en recette. Photos commerciales à qualifier. | Recherche lexicale, contrôles métier et validation humaine. | Recette isolée livrée. [Rapport](PHASE_2B_REPORT.md) |
+| 2C · Adaptation supervisée | LoRA, dégel partiel, reranking et extraction évalués sur un test synthétique gelé, avec généralisation par familles. | Entraînements locaux et comparaisons livrés. Intégration du modèle spécialisé écartée après application des seuils. | E5 pré-entraîné en recette et confirmation humaine. | Campagne terminée. [Rapport](PHASE_2C_REPORT.md) |
+| 2C.1 · Stabilisation | Remédiation et qualification sur une pile isolée. | Contrat de schéma, médias, ACL, activation, reprise et dossier qualité. | Revue des preuves et quatre décisions séparées. | [Campagne et limites](PHASE_2C1_REPORT.md). |
+| 2D · Calibration et abstention | Jalon distinct, à ouvrir sur protocole approuvé et corpus suffisamment diversifié. | Évaluation du risque et de la couverture sur données indépendantes, avec incertitude par langue et canal. | Revue et clarification humaine. | Autorisation séparée attendue. |
 | 3 · RAG sourcé | Priorité académique. Procédures, doc et preuves autorisées, ACL et citations validées. Peut progresser sur documentation pendant collecte photo. | Comparaison extractif/local et distant autorisé au besoin. Cibles E4, aucun accès croisé et valeurs stock issues des services. | Extraits et lectures structurées dans l’interface. | 1–2 semaines |
 | 4 · Assistant à outils | Limité à un cas utile, par exemple expliquer une rupture avec procédure et stocks. Dépend des lectures typées, de 3 et du test E5. | outils bornés, refus d’accès, reprise sans doublon. LangGraph ou MCP restent conditionnels à un usage démontré. | Workflow déterministe ou bouton de lecture métier. | 3–7 jours |
 | 5 · Démonstration et évaluation | Préparer la soutenance du module génératif avec étapes 2A, 2B et 3 au niveau validé. | Scripts de mesure, récit action–preuve–correction humaine, métriques et limites, démo reproductible sans exposition de données réelles. | Mode hors ligne sur corpus fictif avec extraits, recherche et revue humaine. | 3–5 jours |
@@ -64,7 +67,9 @@ flowchart LR
     V --> E
     G -.-> E
     C --> M["M2.2 · risque et clarification"]
-    V --> M
+    V --> TUNE["2C · adaptation supervisée"]
+    TUNE --> CAL["2D · calibration et abstention"]
+    CAL --> M
     S --> B["6 · commerce et collecte numérique"]
     B --> F["7 · Flutter et distribution"]
     B --> W["8 · B2B"]
