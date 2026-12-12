@@ -1,0 +1,78 @@
+{
+  "selected": "logistic_gated",
+  "test_opened_utc": "2026-12-10T22:22:34.078486+00:00",
+  "test_completed_utc": "2026-12-10T22:22:50.396407+00:00",
+  "recipe_gate": {
+    "test_coverage": false,
+    "calibration_coverage": false,
+    "test_critical_errors": false,
+    "calibration_critical_errors": true,
+    "test_latency": true
+  },
+  "runtime_before": {
+    "row_counts": {
+      "products": 64,
+      "product_packagings": 140,
+      "product_aliases": 192,
+      "product_embeddings": 384,
+      "stock_balances": 0,
+      "stock_movements": 0,
+      "stock_operations": 0,
+      "stock_reservations": 0
+    },
+    "write_privileges": {
+      "products": false,
+      "product_packagings": false,
+      "product_aliases": false,
+      "product_embeddings": false,
+      "stock_balances": false,
+      "stock_movements": false,
+      "stock_operations": false,
+      "stock_reservations": false
+    },
+    "transaction_read_only": true,
+    "postgresql_version": "17.12 (Debian 17.12-1.pgdg12+1)",
+    "extensions": {
+      "pg_trgm": "1.6",
+      "vector": "0.8.7"
+    },
+    "index_sha256": "a27e94f6ea7da5e25f4f4de153d5e0e91379acc48ccdc47dc6cd26cfdbcbc20e",
+    "python": "3.11.18",
+    "sqlalchemy": "2.0.58",
+    "psycopg": "3.3.9"
+  },
+  "runtime_after": {
+    "row_counts": {
+      "products": 64,
+      "product_packagings": 140,
+      "product_aliases": 192,
+      "product_embeddings": 384,
+      "stock_balances": 0,
+      "stock_movements": 0,
+      "stock_operations": 0,
+      "stock_reservations": 0
+    },
+    "write_privileges": {
+      "products": false,
+      "product_packagings": false,
+      "product_aliases": false,
+      "product_embeddings": false,
+      "stock_balances": false,
+      "stock_movements": false,
+      "stock_operations": false,
+      "stock_reservations": false
+    },
+    "transaction_read_only": true,
+    "postgresql_version": "17.12 (Debian 17.12-1.pgdg12+1)",
+    "extensions": {
+      "pg_trgm": "1.6",
+      "vector": "0.8.7"
+    },
+    "index_sha256": "a27e94f6ea7da5e25f4f4de153d5e0e91379acc48ccdc47dc6cd26cfdbcbc20e",
+    "python": "3.11.18",
+    "sqlalchemy": "2.0.58",
+    "psycopg": "3.3.9"
+  },
+  "matplotlib": "3.10.5",
+  "test_run_sha256": "abef562f39254a033d64bd893550072522dd733b00f332c7b6bddb4da6f53861"
+}

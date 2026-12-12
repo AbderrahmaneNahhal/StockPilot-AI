@@ -1,0 +1,4322 @@
+[
+  {
+    "stratum": "ambiguity",
+    "value": "ambiguous",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 35.426444000222546,
+        "p95_ms": 39.672260499446566
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 1,
+      "den": 8,
+      "rate": 0.125
+    },
+    "clarify": {
+      "num": 7,
+      "den": 8,
+      "rate": 0.875
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "ambiguous_reference",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 35.93398800057912,
+        "p95_ms": 41.77794805009398
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "clarify": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "contradictory_packaging",
+    "baseline": {
+      "sku": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "quantity": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "extracted_packaging": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "top1": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 37.60417699959362,
+        "p95_ms": 45.18711639911999
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "contradictory_quantity",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "quantity": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "packaging": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "extracted_packaging": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 67.42803349970927,
+        "p95_ms": 71.10161955024523
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "incompatible_packaging",
+    "baseline": {
+      "sku": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "quantity": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "extracted_packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 36.05180900012783,
+        "p95_ms": 37.90113509867297
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "invalid_quantity",
+    "baseline": {
+      "sku": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "quantity": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 35.22638449976512,
+        "p95_ms": 36.115862300994195
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "clarify": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "missing_packaging",
+    "baseline": {
+      "sku": {
+        "num": 15,
+        "den": 16,
+        "rate": 0.9375
+      },
+      "quantity": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 15,
+        "den": 16,
+        "rate": 0.9375
+      },
+      "triplet": {
+        "num": 3,
+        "den": 4,
+        "rate": 0.75
+      },
+      "existing_triplet": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 12,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 12,
+        "den": 12,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 16,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 12,
+        "median_ms": 35.26764849993924,
+        "p95_ms": 69.02611445002549
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 12,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 12,
+      "den": 12,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 2,
+      "den": 12,
+      "rate": 0.16666666666666666
+    },
+    "clarify": {
+      "num": 10,
+      "den": 12,
+      "rate": 0.8333333333333334
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 12,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "missing_quantity",
+    "baseline": {
+      "sku": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "quantity": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "packaging": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "extracted_packaging": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "top1": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 37.07290500005911,
+        "p95_ms": 40.69566229918564
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 2,
+      "den": 8,
+      "rate": 0.25
+    },
+    "clarify": {
+      "num": 6,
+      "den": 8,
+      "rate": 0.75
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "not_in_catalog",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "extracted_packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 35.66107450023992,
+        "p95_ms": 39.07549085051869
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 6,
+      "den": 8,
+      "rate": 0.75
+    },
+    "clarify": {
+      "num": 2,
+      "den": 8,
+      "rate": 0.25
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "ambiguity",
+    "value": "resolved",
+    "baseline": {
+      "sku": {
+        "num": 118,
+        "den": 144,
+        "rate": 0.8194444444444444
+      },
+      "quantity": {
+        "num": 129,
+        "den": 144,
+        "rate": 0.8958333333333334
+      },
+      "packaging": {
+        "num": 125,
+        "den": 140,
+        "rate": 0.8928571428571429
+      },
+      "extracted_packaging": {
+        "num": 125,
+        "den": 140,
+        "rate": 0.8928571428571429
+      },
+      "top1": {
+        "num": 118,
+        "den": 144,
+        "rate": 0.8194444444444444
+      },
+      "triplet": {
+        "num": 114,
+        "den": 140,
+        "rate": 0.8142857142857143
+      },
+      "existing_triplet": {
+        "num": 63,
+        "den": 140,
+        "rate": 0.45
+      },
+      "orders_correct": {
+        "num": 91,
+        "den": 120,
+        "rate": 0.7583333333333333
+      },
+      "resolved_orders_correct": {
+        "num": 91,
+        "den": 116,
+        "rate": 0.7844827586206896
+      },
+      "orders_univocally_aligned": {
+        "num": 105,
+        "den": 120,
+        "rate": 0.875
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 159,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 120,
+        "median_ms": 36.946377999811375,
+        "p95_ms": 69.92852580015096
+      }
+    },
+    "coverage": {
+      "num": 39,
+      "den": 120,
+      "rate": 0.325
+    },
+    "nonacceptance": {
+      "num": 81,
+      "den": 120,
+      "rate": 0.675
+    },
+    "abstain": {
+      "num": 46,
+      "den": 120,
+      "rate": 0.38333333333333336
+    },
+    "clarify": {
+      "num": 35,
+      "den": 120,
+      "rate": 0.2916666666666667
+    },
+    "critical_risk": {
+      "num": 3,
+      "den": 39,
+      "rate": 0.07692307692307693
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "difficulty",
+    "value": "easy",
+    "baseline": {
+      "sku": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "quantity": {
+        "num": 44,
+        "den": 44,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 44,
+        "den": 44,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 44,
+        "den": 44,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "triplet": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "existing_triplet": {
+        "num": 25,
+        "den": 44,
+        "rate": 0.5681818181818182
+      },
+      "orders_correct": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "resolved_orders_correct": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "orders_univocally_aligned": {
+        "num": 44,
+        "den": 44,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 44,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 35.35946300144133,
+        "p95_ms": 40.660745999957726
+      }
+    },
+    "coverage": {
+      "num": 22,
+      "den": 44,
+      "rate": 0.5
+    },
+    "nonacceptance": {
+      "num": 22,
+      "den": 44,
+      "rate": 0.5
+    },
+    "abstain": {
+      "num": 12,
+      "den": 44,
+      "rate": 0.2727272727272727
+    },
+    "clarify": {
+      "num": 10,
+      "den": 44,
+      "rate": 0.22727272727272727
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 22,
+      "rate": 0.045454545454545456
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "difficulty",
+    "value": "hard",
+    "baseline": {
+      "sku": {
+        "num": 62,
+        "den": 88,
+        "rate": 0.7045454545454546
+      },
+      "quantity": {
+        "num": 81,
+        "den": 96,
+        "rate": 0.84375
+      },
+      "packaging": {
+        "num": 64,
+        "den": 96,
+        "rate": 0.6666666666666666
+      },
+      "extracted_packaging": {
+        "num": 69,
+        "den": 96,
+        "rate": 0.71875
+      },
+      "top1": {
+        "num": 62,
+        "den": 88,
+        "rate": 0.7045454545454546
+      },
+      "triplet": {
+        "num": 35,
+        "den": 52,
+        "rate": 0.6730769230769231
+      },
+      "existing_triplet": {
+        "num": 19,
+        "den": 52,
+        "rate": 0.36538461538461536
+      },
+      "orders_correct": {
+        "num": 12,
+        "den": 88,
+        "rate": 0.13636363636363635
+      },
+      "resolved_orders_correct": {
+        "num": 12,
+        "den": 28,
+        "rate": 0.42857142857142855
+      },
+      "orders_univocally_aligned": {
+        "num": 69,
+        "den": 88,
+        "rate": 0.7840909090909091
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 131,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 88,
+        "median_ms": 38.737596501050575,
+        "p95_ms": 70.81131540007844
+      }
+    },
+    "coverage": {
+      "num": 2,
+      "den": 88,
+      "rate": 0.022727272727272728
+    },
+    "nonacceptance": {
+      "num": 86,
+      "den": 88,
+      "rate": 0.9772727272727273
+    },
+    "abstain": {
+      "num": 41,
+      "den": 88,
+      "rate": 0.4659090909090909
+    },
+    "clarify": {
+      "num": 45,
+      "den": 88,
+      "rate": 0.5113636363636364
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 2,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 60,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "difficulty",
+    "value": "medium",
+    "baseline": {
+      "sku": {
+        "num": 40,
+        "den": 44,
+        "rate": 0.9090909090909091
+      },
+      "quantity": {
+        "num": 44,
+        "den": 44,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 44,
+        "den": 44,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 44,
+        "den": 44,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 40,
+        "den": 44,
+        "rate": 0.9090909090909091
+      },
+      "triplet": {
+        "num": 40,
+        "den": 44,
+        "rate": 0.9090909090909091
+      },
+      "existing_triplet": {
+        "num": 19,
+        "den": 44,
+        "rate": 0.4318181818181818
+      },
+      "orders_correct": {
+        "num": 40,
+        "den": 44,
+        "rate": 0.9090909090909091
+      },
+      "resolved_orders_correct": {
+        "num": 40,
+        "den": 44,
+        "rate": 0.9090909090909091
+      },
+      "orders_univocally_aligned": {
+        "num": 44,
+        "den": 44,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 44,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 36.042823000570934,
+        "p95_ms": 43.87105834994145
+      }
+    },
+    "coverage": {
+      "num": 15,
+      "den": 44,
+      "rate": 0.3409090909090909
+    },
+    "nonacceptance": {
+      "num": 29,
+      "den": 44,
+      "rate": 0.6590909090909091
+    },
+    "abstain": {
+      "num": 16,
+      "den": 44,
+      "rate": 0.36363636363636365
+    },
+    "clarify": {
+      "num": 13,
+      "den": 44,
+      "rate": 0.29545454545454547
+    },
+    "critical_risk": {
+      "num": 2,
+      "den": 15,
+      "rate": 0.13333333333333333
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "language",
+    "value": "ar",
+    "baseline": {
+      "sku": {
+        "num": 31,
+        "den": 44,
+        "rate": 0.7045454545454546
+      },
+      "quantity": {
+        "num": 42,
+        "den": 46,
+        "rate": 0.9130434782608695
+      },
+      "packaging": {
+        "num": 38,
+        "den": 46,
+        "rate": 0.8260869565217391
+      },
+      "extracted_packaging": {
+        "num": 39,
+        "den": 46,
+        "rate": 0.8478260869565217
+      },
+      "top1": {
+        "num": 31,
+        "den": 44,
+        "rate": 0.7045454545454546
+      },
+      "triplet": {
+        "num": 26,
+        "den": 35,
+        "rate": 0.7428571428571429
+      },
+      "existing_triplet": {
+        "num": 13,
+        "den": 35,
+        "rate": 0.37142857142857144
+      },
+      "orders_correct": {
+        "num": 20,
+        "den": 44,
+        "rate": 0.45454545454545453
+      },
+      "resolved_orders_correct": {
+        "num": 20,
+        "den": 29,
+        "rate": 0.6896551724137931
+      },
+      "orders_univocally_aligned": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 55,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 37.056928500533104,
+        "p95_ms": 67.31178669997462
+      }
+    },
+    "coverage": {
+      "num": 11,
+      "den": 44,
+      "rate": 0.25
+    },
+    "nonacceptance": {
+      "num": 33,
+      "den": 44,
+      "rate": 0.75
+    },
+    "abstain": {
+      "num": 22,
+      "den": 44,
+      "rate": 0.5
+    },
+    "clarify": {
+      "num": 11,
+      "den": 44,
+      "rate": 0.25
+    },
+    "critical_risk": {
+      "num": 2,
+      "den": 11,
+      "rate": 0.18181818181818182
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "language",
+    "value": "ary-latn",
+    "baseline": {
+      "sku": {
+        "num": 32,
+        "den": 44,
+        "rate": 0.7272727272727273
+      },
+      "quantity": {
+        "num": 42,
+        "den": 46,
+        "rate": 0.9130434782608695
+      },
+      "packaging": {
+        "num": 36,
+        "den": 45,
+        "rate": 0.8
+      },
+      "extracted_packaging": {
+        "num": 38,
+        "den": 45,
+        "rate": 0.8444444444444444
+      },
+      "top1": {
+        "num": 32,
+        "den": 44,
+        "rate": 0.7272727272727273
+      },
+      "triplet": {
+        "num": 24,
+        "den": 34,
+        "rate": 0.7058823529411765
+      },
+      "existing_triplet": {
+        "num": 10,
+        "den": 34,
+        "rate": 0.29411764705882354
+      },
+      "orders_correct": {
+        "num": 19,
+        "den": 44,
+        "rate": 0.4318181818181818
+      },
+      "resolved_orders_correct": {
+        "num": 19,
+        "den": 28,
+        "rate": 0.6785714285714286
+      },
+      "orders_univocally_aligned": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 55,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 36.703058000057354,
+        "p95_ms": 69.52841315014666
+      }
+    },
+    "coverage": {
+      "num": 7,
+      "den": 44,
+      "rate": 0.1590909090909091
+    },
+    "nonacceptance": {
+      "num": 37,
+      "den": 44,
+      "rate": 0.8409090909090909
+    },
+    "abstain": {
+      "num": 21,
+      "den": 44,
+      "rate": 0.4772727272727273
+    },
+    "clarify": {
+      "num": 16,
+      "den": 44,
+      "rate": 0.36363636363636365
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 7,
+      "rate": 0.14285714285714285
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 16,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "language",
+    "value": "fr",
+    "baseline": {
+      "sku": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "quantity": {
+        "num": 43,
+        "den": 46,
+        "rate": 0.9347826086956522
+      },
+      "packaging": {
+        "num": 39,
+        "den": 46,
+        "rate": 0.8478260869565217
+      },
+      "extracted_packaging": {
+        "num": 40,
+        "den": 46,
+        "rate": 0.8695652173913043
+      },
+      "top1": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "triplet": {
+        "num": 32,
+        "den": 35,
+        "rate": 0.9142857142857143
+      },
+      "existing_triplet": {
+        "num": 22,
+        "den": 35,
+        "rate": 0.6285714285714286
+      },
+      "orders_correct": {
+        "num": 26,
+        "den": 44,
+        "rate": 0.5909090909090909
+      },
+      "resolved_orders_correct": {
+        "num": 26,
+        "den": 29,
+        "rate": 0.896551724137931
+      },
+      "orders_univocally_aligned": {
+        "num": 40,
+        "den": 44,
+        "rate": 0.9090909090909091
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 54,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 37.76894950078713,
+        "p95_ms": 72.05029325014038
+      }
+    },
+    "coverage": {
+      "num": 15,
+      "den": 44,
+      "rate": 0.3409090909090909
+    },
+    "nonacceptance": {
+      "num": 29,
+      "den": 44,
+      "rate": 0.6590909090909091
+    },
+    "abstain": {
+      "num": 8,
+      "den": 44,
+      "rate": 0.18181818181818182
+    },
+    "clarify": {
+      "num": 21,
+      "den": 44,
+      "rate": 0.4772727272727273
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "language",
+    "value": "mixed",
+    "baseline": {
+      "sku": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "quantity": {
+        "num": 42,
+        "den": 46,
+        "rate": 0.9130434782608695
+      },
+      "packaging": {
+        "num": 39,
+        "den": 47,
+        "rate": 0.8297872340425532
+      },
+      "extracted_packaging": {
+        "num": 40,
+        "den": 47,
+        "rate": 0.851063829787234
+      },
+      "top1": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "triplet": {
+        "num": 32,
+        "den": 36,
+        "rate": 0.8888888888888888
+      },
+      "existing_triplet": {
+        "num": 18,
+        "den": 36,
+        "rate": 0.5
+      },
+      "orders_correct": {
+        "num": 26,
+        "den": 44,
+        "rate": 0.5909090909090909
+      },
+      "resolved_orders_correct": {
+        "num": 26,
+        "den": 30,
+        "rate": 0.8666666666666667
+      },
+      "orders_univocally_aligned": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 55,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 35.85409900006198,
+        "p95_ms": 69.07452570130772
+      }
+    },
+    "coverage": {
+      "num": 6,
+      "den": 44,
+      "rate": 0.13636363636363635
+    },
+    "nonacceptance": {
+      "num": 38,
+      "den": 44,
+      "rate": 0.8636363636363636
+    },
+    "abstain": {
+      "num": 18,
+      "den": 44,
+      "rate": 0.4090909090909091
+    },
+    "clarify": {
+      "num": 20,
+      "den": 44,
+      "rate": 0.45454545454545453
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 6,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 14,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "origin",
+    "value": "test/ar",
+    "baseline": {
+      "sku": {
+        "num": 31,
+        "den": 44,
+        "rate": 0.7045454545454546
+      },
+      "quantity": {
+        "num": 42,
+        "den": 46,
+        "rate": 0.9130434782608695
+      },
+      "packaging": {
+        "num": 38,
+        "den": 46,
+        "rate": 0.8260869565217391
+      },
+      "extracted_packaging": {
+        "num": 39,
+        "den": 46,
+        "rate": 0.8478260869565217
+      },
+      "top1": {
+        "num": 31,
+        "den": 44,
+        "rate": 0.7045454545454546
+      },
+      "triplet": {
+        "num": 26,
+        "den": 35,
+        "rate": 0.7428571428571429
+      },
+      "existing_triplet": {
+        "num": 13,
+        "den": 35,
+        "rate": 0.37142857142857144
+      },
+      "orders_correct": {
+        "num": 20,
+        "den": 44,
+        "rate": 0.45454545454545453
+      },
+      "resolved_orders_correct": {
+        "num": 20,
+        "den": 29,
+        "rate": 0.6896551724137931
+      },
+      "orders_univocally_aligned": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 55,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 37.056928500533104,
+        "p95_ms": 67.31178669997462
+      }
+    },
+    "coverage": {
+      "num": 11,
+      "den": 44,
+      "rate": 0.25
+    },
+    "nonacceptance": {
+      "num": 33,
+      "den": 44,
+      "rate": 0.75
+    },
+    "abstain": {
+      "num": 22,
+      "den": 44,
+      "rate": 0.5
+    },
+    "clarify": {
+      "num": 11,
+      "den": 44,
+      "rate": 0.25
+    },
+    "critical_risk": {
+      "num": 2,
+      "den": 11,
+      "rate": 0.18181818181818182
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "origin",
+    "value": "test/ary-latn",
+    "baseline": {
+      "sku": {
+        "num": 32,
+        "den": 44,
+        "rate": 0.7272727272727273
+      },
+      "quantity": {
+        "num": 42,
+        "den": 46,
+        "rate": 0.9130434782608695
+      },
+      "packaging": {
+        "num": 36,
+        "den": 45,
+        "rate": 0.8
+      },
+      "extracted_packaging": {
+        "num": 38,
+        "den": 45,
+        "rate": 0.8444444444444444
+      },
+      "top1": {
+        "num": 32,
+        "den": 44,
+        "rate": 0.7272727272727273
+      },
+      "triplet": {
+        "num": 24,
+        "den": 34,
+        "rate": 0.7058823529411765
+      },
+      "existing_triplet": {
+        "num": 10,
+        "den": 34,
+        "rate": 0.29411764705882354
+      },
+      "orders_correct": {
+        "num": 19,
+        "den": 44,
+        "rate": 0.4318181818181818
+      },
+      "resolved_orders_correct": {
+        "num": 19,
+        "den": 28,
+        "rate": 0.6785714285714286
+      },
+      "orders_univocally_aligned": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 55,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 36.703058000057354,
+        "p95_ms": 69.52841315014666
+      }
+    },
+    "coverage": {
+      "num": 7,
+      "den": 44,
+      "rate": 0.1590909090909091
+    },
+    "nonacceptance": {
+      "num": 37,
+      "den": 44,
+      "rate": 0.8409090909090909
+    },
+    "abstain": {
+      "num": 21,
+      "den": 44,
+      "rate": 0.4772727272727273
+    },
+    "clarify": {
+      "num": 16,
+      "den": 44,
+      "rate": 0.36363636363636365
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 7,
+      "rate": 0.14285714285714285
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 16,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "origin",
+    "value": "test/fr",
+    "baseline": {
+      "sku": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "quantity": {
+        "num": 43,
+        "den": 46,
+        "rate": 0.9347826086956522
+      },
+      "packaging": {
+        "num": 39,
+        "den": 46,
+        "rate": 0.8478260869565217
+      },
+      "extracted_packaging": {
+        "num": 40,
+        "den": 46,
+        "rate": 0.8695652173913043
+      },
+      "top1": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "triplet": {
+        "num": 32,
+        "den": 35,
+        "rate": 0.9142857142857143
+      },
+      "existing_triplet": {
+        "num": 22,
+        "den": 35,
+        "rate": 0.6285714285714286
+      },
+      "orders_correct": {
+        "num": 26,
+        "den": 44,
+        "rate": 0.5909090909090909
+      },
+      "resolved_orders_correct": {
+        "num": 26,
+        "den": 29,
+        "rate": 0.896551724137931
+      },
+      "orders_univocally_aligned": {
+        "num": 40,
+        "den": 44,
+        "rate": 0.9090909090909091
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 54,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 37.76894950078713,
+        "p95_ms": 72.05029325014038
+      }
+    },
+    "coverage": {
+      "num": 15,
+      "den": 44,
+      "rate": 0.3409090909090909
+    },
+    "nonacceptance": {
+      "num": 29,
+      "den": 44,
+      "rate": 0.6590909090909091
+    },
+    "abstain": {
+      "num": 8,
+      "den": 44,
+      "rate": 0.18181818181818182
+    },
+    "clarify": {
+      "num": 21,
+      "den": 44,
+      "rate": 0.4772727272727273
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "origin",
+    "value": "test/mixed",
+    "baseline": {
+      "sku": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "quantity": {
+        "num": 42,
+        "den": 46,
+        "rate": 0.9130434782608695
+      },
+      "packaging": {
+        "num": 39,
+        "den": 47,
+        "rate": 0.8297872340425532
+      },
+      "extracted_packaging": {
+        "num": 40,
+        "den": 47,
+        "rate": 0.851063829787234
+      },
+      "top1": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "triplet": {
+        "num": 32,
+        "den": 36,
+        "rate": 0.8888888888888888
+      },
+      "existing_triplet": {
+        "num": 18,
+        "den": 36,
+        "rate": 0.5
+      },
+      "orders_correct": {
+        "num": 26,
+        "den": 44,
+        "rate": 0.5909090909090909
+      },
+      "resolved_orders_correct": {
+        "num": 26,
+        "den": 30,
+        "rate": 0.8666666666666667
+      },
+      "orders_univocally_aligned": {
+        "num": 39,
+        "den": 44,
+        "rate": 0.8863636363636364
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 55,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 35.85409900006198,
+        "p95_ms": 69.07452570130772
+      }
+    },
+    "coverage": {
+      "num": 6,
+      "den": 44,
+      "rate": 0.13636363636363635
+    },
+    "nonacceptance": {
+      "num": 38,
+      "den": 44,
+      "rate": 0.8636363636363636
+    },
+    "abstain": {
+      "num": 18,
+      "den": 44,
+      "rate": 0.4090909090909091
+    },
+    "clarify": {
+      "num": 20,
+      "den": 44,
+      "rate": 0.45454545454545453
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 6,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 14,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "packaging",
+    "value": "BOX",
+    "baseline": {
+      "sku": {
+        "num": 35,
+        "den": 43,
+        "rate": 0.813953488372093
+      },
+      "quantity": {
+        "num": 40,
+        "den": 43,
+        "rate": 0.9302325581395349
+      },
+      "packaging": {
+        "num": 41,
+        "den": 49,
+        "rate": 0.8367346938775511
+      },
+      "extracted_packaging": {
+        "num": 41,
+        "den": 49,
+        "rate": 0.8367346938775511
+      },
+      "top1": {
+        "num": 35,
+        "den": 43,
+        "rate": 0.813953488372093
+      },
+      "triplet": {
+        "num": 30,
+        "den": 35,
+        "rate": 0.8571428571428571
+      },
+      "existing_triplet": {
+        "num": 13,
+        "den": 35,
+        "rate": 0.37142857142857144
+      },
+      "orders_correct": {
+        "num": 22,
+        "den": 41,
+        "rate": 0.5365853658536586
+      },
+      "resolved_orders_correct": {
+        "num": 22,
+        "den": 26,
+        "rate": 0.8461538461538461
+      },
+      "orders_univocally_aligned": {
+        "num": 36,
+        "den": 41,
+        "rate": 0.8780487804878049
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 55,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 41,
+        "median_ms": 36.23134700137598,
+        "p95_ms": 71.32627600003616
+      }
+    },
+    "coverage": {
+      "num": 7,
+      "den": 41,
+      "rate": 0.17073170731707318
+    },
+    "nonacceptance": {
+      "num": 34,
+      "den": 41,
+      "rate": 0.8292682926829268
+    },
+    "abstain": {
+      "num": 12,
+      "den": 41,
+      "rate": 0.2926829268292683
+    },
+    "clarify": {
+      "num": 22,
+      "den": 41,
+      "rate": 0.5365853658536586
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 7,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 15,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "packaging",
+    "value": "CARTON",
+    "baseline": {
+      "sku": {
+        "num": 34,
+        "den": 46,
+        "rate": 0.7391304347826086
+      },
+      "quantity": {
+        "num": 45,
+        "den": 51,
+        "rate": 0.8823529411764706
+      },
+      "packaging": {
+        "num": 42,
+        "den": 51,
+        "rate": 0.8235294117647058
+      },
+      "extracted_packaging": {
+        "num": 44,
+        "den": 51,
+        "rate": 0.8627450980392157
+      },
+      "top1": {
+        "num": 34,
+        "den": 46,
+        "rate": 0.7391304347826086
+      },
+      "triplet": {
+        "num": 32,
+        "den": 42,
+        "rate": 0.7619047619047619
+      },
+      "existing_triplet": {
+        "num": 20,
+        "den": 42,
+        "rate": 0.47619047619047616
+      },
+      "orders_correct": {
+        "num": 23,
+        "den": 43,
+        "rate": 0.5348837209302325
+      },
+      "resolved_orders_correct": {
+        "num": 23,
+        "den": 33,
+        "rate": 0.696969696969697
+      },
+      "orders_univocally_aligned": {
+        "num": 37,
+        "den": 43,
+        "rate": 0.8604651162790697
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 58,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 43,
+        "median_ms": 39.42835800080502,
+        "p95_ms": 71.17914440004824
+      }
+    },
+    "coverage": {
+      "num": 10,
+      "den": 43,
+      "rate": 0.23255813953488372
+    },
+    "nonacceptance": {
+      "num": 33,
+      "den": 43,
+      "rate": 0.7674418604651163
+    },
+    "abstain": {
+      "num": 18,
+      "den": 43,
+      "rate": 0.4186046511627907
+    },
+    "clarify": {
+      "num": 15,
+      "den": 43,
+      "rate": 0.3488372093023256
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 10,
+      "rate": 0.1
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 10,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "packaging",
+    "value": "PACK",
+    "baseline": {
+      "sku": {
+        "num": 41,
+        "den": 47,
+        "rate": 0.8723404255319149
+      },
+      "quantity": {
+        "num": 44,
+        "den": 49,
+        "rate": 0.8979591836734694
+      },
+      "packaging": {
+        "num": 43,
+        "den": 51,
+        "rate": 0.8431372549019608
+      },
+      "extracted_packaging": {
+        "num": 44,
+        "den": 51,
+        "rate": 0.8627450980392157
+      },
+      "top1": {
+        "num": 41,
+        "den": 47,
+        "rate": 0.8723404255319149
+      },
+      "triplet": {
+        "num": 37,
+        "den": 43,
+        "rate": 0.8604651162790697
+      },
+      "existing_triplet": {
+        "num": 20,
+        "den": 43,
+        "rate": 0.46511627906976744
+      },
+      "orders_correct": {
+        "num": 28,
+        "den": 43,
+        "rate": 0.6511627906976745
+      },
+      "resolved_orders_correct": {
+        "num": 28,
+        "den": 34,
+        "rate": 0.8235294117647058
+      },
+      "orders_univocally_aligned": {
+        "num": 38,
+        "den": 43,
+        "rate": 0.8837209302325582
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 57,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 43,
+        "median_ms": 36.95433999928355,
+        "p95_ms": 68.32319100012683
+      }
+    },
+    "coverage": {
+      "num": 13,
+      "den": 43,
+      "rate": 0.3023255813953488
+    },
+    "nonacceptance": {
+      "num": 30,
+      "den": 43,
+      "rate": 0.6976744186046512
+    },
+    "abstain": {
+      "num": 16,
+      "den": 43,
+      "rate": 0.37209302325581395
+    },
+    "clarify": {
+      "num": 14,
+      "den": 43,
+      "rate": 0.32558139534883723
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 13,
+      "rate": 0.07692307692307693
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 9,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "packaging",
+    "value": "PIECE",
+    "baseline": {
+      "sku": {
+        "num": 39,
+        "den": 49,
+        "rate": 0.7959183673469388
+      },
+      "quantity": {
+        "num": 47,
+        "den": 52,
+        "rate": 0.9038461538461539
+      },
+      "packaging": {
+        "num": 46,
+        "den": 54,
+        "rate": 0.8518518518518519
+      },
+      "extracted_packaging": {
+        "num": 46,
+        "den": 54,
+        "rate": 0.8518518518518519
+      },
+      "top1": {
+        "num": 39,
+        "den": 49,
+        "rate": 0.7959183673469388
+      },
+      "triplet": {
+        "num": 36,
+        "den": 45,
+        "rate": 0.8
+      },
+      "existing_triplet": {
+        "num": 22,
+        "den": 45,
+        "rate": 0.4888888888888889
+      },
+      "orders_correct": {
+        "num": 25,
+        "den": 44,
+        "rate": 0.5681818181818182
+      },
+      "resolved_orders_correct": {
+        "num": 25,
+        "den": 34,
+        "rate": 0.7352941176470589
+      },
+      "orders_univocally_aligned": {
+        "num": 38,
+        "den": 44,
+        "rate": 0.8636363636363636
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 61,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 44,
+        "median_ms": 37.77017850006814,
+        "p95_ms": 69.31476119943909
+      }
+    },
+    "coverage": {
+      "num": 10,
+      "den": 44,
+      "rate": 0.22727272727272727
+    },
+    "nonacceptance": {
+      "num": 34,
+      "den": 44,
+      "rate": 0.7727272727272727
+    },
+    "abstain": {
+      "num": 21,
+      "den": 44,
+      "rate": 0.4772727272727273
+    },
+    "clarify": {
+      "num": 13,
+      "den": 44,
+      "rate": 0.29545454545454547
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 10,
+      "rate": 0.1
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 10,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "packaging",
+    "value": "REAM",
+    "baseline": {
+      "sku": {
+        "num": 5,
+        "den": 7,
+        "rate": 0.7142857142857143
+      },
+      "quantity": {
+        "num": 5,
+        "den": 5,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 4,
+        "den": 7,
+        "rate": 0.5714285714285714
+      },
+      "extracted_packaging": {
+        "num": 6,
+        "den": 7,
+        "rate": 0.8571428571428571
+      },
+      "top1": {
+        "num": 5,
+        "den": 7,
+        "rate": 0.7142857142857143
+      },
+      "triplet": {
+        "num": 2,
+        "den": 3,
+        "rate": 0.6666666666666666
+      },
+      "existing_triplet": {
+        "num": 1,
+        "den": 3,
+        "rate": 0.3333333333333333
+      },
+      "orders_correct": {
+        "num": 2,
+        "den": 7,
+        "rate": 0.2857142857142857
+      },
+      "resolved_orders_correct": {
+        "num": 2,
+        "den": 3,
+        "rate": 0.6666666666666666
+      },
+      "orders_univocally_aligned": {
+        "num": 6,
+        "den": 7,
+        "rate": 0.8571428571428571
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 7,
+        "median_ms": 36.766999000974465,
+        "p95_ms": 62.23536990037244
+      }
+    },
+    "coverage": {
+      "num": 1,
+      "den": 7,
+      "rate": 0.14285714285714285
+    },
+    "nonacceptance": {
+      "num": 6,
+      "den": 7,
+      "rate": 0.8571428571428571
+    },
+    "abstain": {
+      "num": 3,
+      "den": 7,
+      "rate": 0.42857142857142855
+    },
+    "clarify": {
+      "num": 3,
+      "den": 7,
+      "rate": 0.42857142857142855
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 1,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "packaging",
+    "value": "missing_or_conflicting",
+    "baseline": {
+      "sku": {
+        "num": 17,
+        "den": 20,
+        "rate": 0.85
+      },
+      "quantity": {
+        "num": 20,
+        "den": 20,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 17,
+        "den": 20,
+        "rate": 0.85
+      },
+      "triplet": {
+        "num": 3,
+        "den": 4,
+        "rate": 0.75
+      },
+      "existing_triplet": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 16,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 20,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 16,
+        "median_ms": 35.85335249954369,
+        "p95_ms": 68.74556625007244
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 16,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 16,
+      "den": 16,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 6,
+      "den": 16,
+      "rate": 0.375
+    },
+    "clarify": {
+      "num": 10,
+      "den": 16,
+      "rate": 0.625
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 16,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "abbreviation",
+    "baseline": {
+      "sku": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "triplet": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "existing_triplet": {
+        "num": 5,
+        "den": 8,
+        "rate": 0.625
+      },
+      "orders_correct": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "resolved_orders_correct": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 35.28164050021587,
+        "p95_ms": 42.97201679983118
+      }
+    },
+    "coverage": {
+      "num": 4,
+      "den": 8,
+      "rate": 0.5
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 8,
+      "rate": 0.5
+    },
+    "abstain": {
+      "num": 4,
+      "den": 8,
+      "rate": 0.5
+    },
+    "clarify": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 4,
+      "rate": 0.25
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "ambiguous_family",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 35.426444000222546,
+        "p95_ms": 39.672260499446566
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 1,
+      "den": 8,
+      "rate": 0.125
+    },
+    "clarify": {
+      "num": 7,
+      "den": 8,
+      "rate": 0.875
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "conflicting_packaging",
+    "baseline": {
+      "sku": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "quantity": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "extracted_packaging": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "top1": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 37.60417699959362,
+        "p95_ms": 45.18711639911999
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "conflicting_quantity",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "quantity": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "packaging": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "extracted_packaging": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 67.42803349970927,
+        "p95_ms": 71.10161955024523
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "designation",
+    "baseline": {
+      "sku": {
+        "num": 23,
+        "den": 28,
+        "rate": 0.8214285714285714
+      },
+      "quantity": {
+        "num": 28,
+        "den": 28,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 28,
+        "den": 28,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 28,
+        "den": 28,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 23,
+        "den": 28,
+        "rate": 0.8214285714285714
+      },
+      "triplet": {
+        "num": 23,
+        "den": 28,
+        "rate": 0.8214285714285714
+      },
+      "existing_triplet": {
+        "num": 9,
+        "den": 28,
+        "rate": 0.32142857142857145
+      },
+      "orders_correct": {
+        "num": 23,
+        "den": 28,
+        "rate": 0.8214285714285714
+      },
+      "resolved_orders_correct": {
+        "num": 23,
+        "den": 28,
+        "rate": 0.8214285714285714
+      },
+      "orders_univocally_aligned": {
+        "num": 28,
+        "den": 28,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 28,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 28,
+        "median_ms": 36.425367000447295,
+        "p95_ms": 46.706964149325344
+      }
+    },
+    "coverage": {
+      "num": 6,
+      "den": 28,
+      "rate": 0.21428571428571427
+    },
+    "nonacceptance": {
+      "num": 22,
+      "den": 28,
+      "rate": 0.7857142857142857
+    },
+    "abstain": {
+      "num": 12,
+      "den": 28,
+      "rate": 0.42857142857142855
+    },
+    "clarify": {
+      "num": 10,
+      "den": 28,
+      "rate": 0.35714285714285715
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 6,
+      "rate": 0.16666666666666666
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "exact_ref",
+    "baseline": {
+      "sku": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "quantity": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "triplet": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "existing_triplet": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "orders_correct": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "resolved_orders_correct": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "orders_univocally_aligned": {
+        "num": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 16,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 16,
+        "median_ms": 7.992853499672492,
+        "p95_ms": 9.226696249697852
+      }
+    },
+    "coverage": {
+      "num": 16,
+      "den": 16,
+      "rate": 1.0
+    },
+    "nonacceptance": {
+      "num": 0,
+      "den": 16,
+      "rate": 0.0
+    },
+    "abstain": {
+      "num": 0,
+      "den": 16,
+      "rate": 0.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 16,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 16,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "incompatible_pack",
+    "baseline": {
+      "sku": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "quantity": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "extracted_packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 36.05180900012783,
+        "p95_ms": 37.90113509867297
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "invalid_quantity",
+    "baseline": {
+      "sku": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "quantity": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 35.22638449976512,
+        "p95_ms": 36.115862300994195
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "clarify": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "missing_packaging",
+    "baseline": {
+      "sku": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "extracted_packaging": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "top1": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 34.379936500045005,
+        "p95_ms": 35.82027905003997
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 2,
+      "den": 8,
+      "rate": 0.25
+    },
+    "clarify": {
+      "num": 6,
+      "den": 8,
+      "rate": 0.75
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "missing_quantity",
+    "baseline": {
+      "sku": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "quantity": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "packaging": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "extracted_packaging": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "top1": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 37.07290500005911,
+        "p95_ms": 40.69566229918564
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 2,
+      "den": 8,
+      "rate": 0.25
+    },
+    "clarify": {
+      "num": 6,
+      "den": 8,
+      "rate": 0.75
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "multiline",
+    "baseline": {
+      "sku": {
+        "num": 39,
+        "den": 48,
+        "rate": 0.8125
+      },
+      "quantity": {
+        "num": 41,
+        "den": 48,
+        "rate": 0.8541666666666666
+      },
+      "packaging": {
+        "num": 37,
+        "den": 44,
+        "rate": 0.8409090909090909
+      },
+      "extracted_packaging": {
+        "num": 37,
+        "den": 44,
+        "rate": 0.8409090909090909
+      },
+      "top1": {
+        "num": 39,
+        "den": 48,
+        "rate": 0.8125
+      },
+      "triplet": {
+        "num": 35,
+        "den": 44,
+        "rate": 0.7954545454545454
+      },
+      "existing_triplet": {
+        "num": 19,
+        "den": 44,
+        "rate": 0.4318181818181818
+      },
+      "orders_correct": {
+        "num": 12,
+        "den": 24,
+        "rate": 0.5
+      },
+      "resolved_orders_correct": {
+        "num": 12,
+        "den": 20,
+        "rate": 0.6
+      },
+      "orders_univocally_aligned": {
+        "num": 17,
+        "den": 24,
+        "rate": 0.7083333333333334
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 55,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 24,
+        "median_ms": 67.56823400064604,
+        "p95_ms": 76.96174709972182
+      }
+    },
+    "coverage": {
+      "num": 2,
+      "den": 24,
+      "rate": 0.08333333333333333
+    },
+    "nonacceptance": {
+      "num": 22,
+      "den": 24,
+      "rate": 0.9166666666666666
+    },
+    "abstain": {
+      "num": 10,
+      "den": 24,
+      "rate": 0.4166666666666667
+    },
+    "clarify": {
+      "num": 12,
+      "den": 24,
+      "rate": 0.5
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 2,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "partial_ref",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 35.93398800057912,
+        "p95_ms": 41.77794805009398
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "clarify": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "quantity_last",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "quantity": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "packaging": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "extracted_packaging": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "triplet": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "orders_univocally_aligned": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 16,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 65.28521799918963,
+        "p95_ms": 68.46870620038317
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 8,
+      "den": 8,
+      "rate": 1.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 8,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "regional",
+    "baseline": {
+      "sku": {
+        "num": 19,
+        "den": 20,
+        "rate": 0.95
+      },
+      "quantity": {
+        "num": 20,
+        "den": 20,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 20,
+        "den": 20,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 20,
+        "den": 20,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 19,
+        "den": 20,
+        "rate": 0.95
+      },
+      "triplet": {
+        "num": 19,
+        "den": 20,
+        "rate": 0.95
+      },
+      "existing_triplet": {
+        "num": 9,
+        "den": 20,
+        "rate": 0.45
+      },
+      "orders_correct": {
+        "num": 19,
+        "den": 20,
+        "rate": 0.95
+      },
+      "resolved_orders_correct": {
+        "num": 19,
+        "den": 20,
+        "rate": 0.95
+      },
+      "orders_univocally_aligned": {
+        "num": 20,
+        "den": 20,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 20,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 20,
+        "median_ms": 35.869554500095546,
+        "p95_ms": 42.045197350489644
+      }
+    },
+    "coverage": {
+      "num": 7,
+      "den": 20,
+      "rate": 0.35
+    },
+    "nonacceptance": {
+      "num": 13,
+      "den": 20,
+      "rate": 0.65
+    },
+    "abstain": {
+      "num": 5,
+      "den": 20,
+      "rate": 0.25
+    },
+    "clarify": {
+      "num": 8,
+      "den": 20,
+      "rate": 0.4
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 7,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "typo",
+    "baseline": {
+      "sku": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "triplet": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "existing_triplet": {
+        "num": 2,
+        "den": 8,
+        "rate": 0.25
+      },
+      "orders_correct": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "resolved_orders_correct": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 35.283681500004604,
+        "p95_ms": 41.759426149656065
+      }
+    },
+    "coverage": {
+      "num": 2,
+      "den": 8,
+      "rate": 0.25
+    },
+    "nonacceptance": {
+      "num": 6,
+      "den": 8,
+      "rate": 0.75
+    },
+    "abstain": {
+      "num": 4,
+      "den": 8,
+      "rate": 0.5
+    },
+    "clarify": {
+      "num": 2,
+      "den": 8,
+      "rate": 0.25
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 2,
+      "rate": 0.0
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "typography",
+    "baseline": {
+      "sku": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "quantity": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "triplet": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "existing_triplet": {
+        "num": 3,
+        "den": 8,
+        "rate": 0.375
+      },
+      "orders_correct": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "resolved_orders_correct": {
+        "num": 7,
+        "den": 8,
+        "rate": 0.875
+      },
+      "orders_univocally_aligned": {
+        "num": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 8,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 8,
+        "median_ms": 39.437766999071755,
+        "p95_ms": 43.907030149875936
+      }
+    },
+    "coverage": {
+      "num": 2,
+      "den": 8,
+      "rate": 0.25
+    },
+    "nonacceptance": {
+      "num": 6,
+      "den": 8,
+      "rate": 0.75
+    },
+    "abstain": {
+      "num": 3,
+      "den": 8,
+      "rate": 0.375
+    },
+    "clarify": {
+      "num": 3,
+      "den": 8,
+      "rate": 0.375
+    },
+    "critical_risk": {
+      "num": 1,
+      "den": 2,
+      "rate": 0.5
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "unknown_near",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "quantity": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "extracted_packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 35.67935500086605,
+        "p95_ms": 38.10153805125083
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 2,
+      "den": 4,
+      "rate": 0.5
+    },
+    "clarify": {
+      "num": 2,
+      "den": 4,
+      "rate": 0.5
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  },
+  {
+    "stratum": "scenario",
+    "value": "unknown_other",
+    "baseline": {
+      "sku": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "quantity": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "packaging": {
+        "num": 3,
+        "den": 4,
+        "rate": 0.75
+      },
+      "extracted_packaging": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "top1": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "existing_triplet": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_correct": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "resolved_orders_correct": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "orders_univocally_aligned": {
+        "num": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "fallback_lines": {
+        "num": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "pipeline_latency": {
+        "n": 4,
+        "median_ms": 35.66107450023992,
+        "p95_ms": 38.914843650127295
+      }
+    },
+    "coverage": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "nonacceptance": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "abstain": {
+      "num": 4,
+      "den": 4,
+      "rate": 1.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 0,
+      "den": 0,
+      "rate": null
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 4,
+      "rate": 0.0
+    }
+  }
+]

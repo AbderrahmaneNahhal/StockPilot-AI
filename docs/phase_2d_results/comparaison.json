@@ -1,0 +1,395 @@
+{
+  "forced": {
+    "coverage": {
+      "num": 176,
+      "den": 176,
+      "rate": 1.0
+    },
+    "nonacceptance": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "abstain": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 85,
+      "den": 176,
+      "rate": 0.48295454545454547
+    },
+    "unresolvable_acceptance": {
+      "num": 60,
+      "den": 60,
+      "rate": 1.0
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 36.349859500660386,
+      "p95_ms": 69.46272749928539
+    }
+  },
+  "existing": {
+    "coverage": {
+      "num": 58,
+      "den": 176,
+      "rate": 0.32954545454545453
+    },
+    "nonacceptance": {
+      "num": 118,
+      "den": 176,
+      "rate": 0.6704545454545454
+    },
+    "abstain": {
+      "num": 118,
+      "den": 176,
+      "rate": 0.6704545454545454
+    },
+    "clarify": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 10,
+      "den": 58,
+      "rate": 0.1724137931034483
+    },
+    "unresolvable_acceptance": {
+      "num": 4,
+      "den": 60,
+      "rate": 0.06666666666666667
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 36.349859500660386,
+      "p95_ms": 69.46272749928539
+    }
+  },
+  "lexical_forced": {
+    "coverage": {
+      "num": 176,
+      "den": 176,
+      "rate": 1.0
+    },
+    "nonacceptance": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "abstain": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "clarify": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 106,
+      "den": 176,
+      "rate": 0.6022727272727273
+    },
+    "unresolvable_acceptance": {
+      "num": 60,
+      "den": 60,
+      "rate": 1.0
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 6.972454501010361,
+      "p95_ms": 13.800934750634042
+    }
+  },
+  "logistic": {
+    "coverage": {
+      "num": 41,
+      "den": 176,
+      "rate": 0.23295454545454544
+    },
+    "nonacceptance": {
+      "num": 135,
+      "den": 176,
+      "rate": 0.7670454545454546
+    },
+    "abstain": {
+      "num": 135,
+      "den": 176,
+      "rate": 0.7670454545454546
+    },
+    "clarify": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 3,
+      "den": 41,
+      "rate": 0.07317073170731707
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 60,
+      "rate": 0.0
+    },
+    "threshold": 0.67,
+    "brier": 0.14101122773952304,
+    "ece": 0.09744373437644836,
+    "aurc": 0.21146355339413872,
+    "aurc_kind": "full",
+    "max_curve_coverage": {
+      "num": 176,
+      "den": 176,
+      "rate": 1.0
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 36.352959999931045,
+      "p95_ms": 69.46570349873582
+    }
+  },
+  "logistic_gated": {
+    "coverage": {
+      "num": 39,
+      "den": 176,
+      "rate": 0.2215909090909091
+    },
+    "nonacceptance": {
+      "num": 137,
+      "den": 176,
+      "rate": 0.7784090909090909
+    },
+    "abstain": {
+      "num": 69,
+      "den": 176,
+      "rate": 0.39204545454545453
+    },
+    "clarify": {
+      "num": 68,
+      "den": 176,
+      "rate": 0.38636363636363635
+    },
+    "critical_risk": {
+      "num": 3,
+      "den": 39,
+      "rate": 0.07692307692307693
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 60,
+      "rate": 0.0
+    },
+    "threshold": 0.67,
+    "brier": 0.14101122773952304,
+    "ece": 0.09744373437644836,
+    "aurc": 0.01492901364798061,
+    "aurc_kind": "partial",
+    "max_curve_coverage": {
+      "num": 54,
+      "den": 176,
+      "rate": 0.3068181818181818
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 36.35256050074531,
+      "p95_ms": 69.46587749916944
+    }
+  },
+  "isotonic": {
+    "coverage": {
+      "num": 48,
+      "den": 176,
+      "rate": 0.2727272727272727
+    },
+    "nonacceptance": {
+      "num": 128,
+      "den": 176,
+      "rate": 0.7272727272727273
+    },
+    "abstain": {
+      "num": 128,
+      "den": 176,
+      "rate": 0.7272727272727273
+    },
+    "clarify": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 5,
+      "den": 48,
+      "rate": 0.10416666666666667
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 60,
+      "rate": 0.0
+    },
+    "threshold": 0.52,
+    "brier": 0.16655911391345235,
+    "ece": 0.14938251881392517,
+    "aurc": 0.25115164289992775,
+    "aurc_kind": "full",
+    "max_curve_coverage": {
+      "num": 176,
+      "den": 176,
+      "rate": 1.0
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 36.35330950146454,
+      "p95_ms": 69.46700324897392
+    }
+  },
+  "isotonic_gated": {
+    "coverage": {
+      "num": 48,
+      "den": 176,
+      "rate": 0.2727272727272727
+    },
+    "nonacceptance": {
+      "num": 128,
+      "den": 176,
+      "rate": 0.7272727272727273
+    },
+    "abstain": {
+      "num": 60,
+      "den": 176,
+      "rate": 0.3409090909090909
+    },
+    "clarify": {
+      "num": 68,
+      "den": 176,
+      "rate": 0.38636363636363635
+    },
+    "critical_risk": {
+      "num": 5,
+      "den": 48,
+      "rate": 0.10416666666666667
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 60,
+      "rate": 0.0
+    },
+    "threshold": 0.52,
+    "brier": 0.16655911391345235,
+    "ece": 0.14938251881392517,
+    "aurc": 0.024014971048404127,
+    "aurc_kind": "partial",
+    "max_curve_coverage": {
+      "num": 54,
+      "den": 176,
+      "rate": 0.3068181818181818
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 36.35496000151761,
+      "p95_ms": 69.46907849896888
+    }
+  },
+  "heuristic": {
+    "coverage": {
+      "num": 48,
+      "den": 176,
+      "rate": 0.2727272727272727
+    },
+    "nonacceptance": {
+      "num": 128,
+      "den": 176,
+      "rate": 0.7272727272727273
+    },
+    "abstain": {
+      "num": 128,
+      "den": 176,
+      "rate": 0.7272727272727273
+    },
+    "clarify": {
+      "num": 0,
+      "den": 176,
+      "rate": 0.0
+    },
+    "critical_risk": {
+      "num": 5,
+      "den": 48,
+      "rate": 0.10416666666666667
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 60,
+      "rate": 0.0
+    },
+    "threshold": 0.74,
+    "brier": 0.1728705989144756,
+    "ece": 0.10803157178724732,
+    "aurc": 0.22723637265120547,
+    "aurc_kind": "full",
+    "max_curve_coverage": {
+      "num": 176,
+      "den": 176,
+      "rate": 1.0
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 36.35335950184526,
+      "p95_ms": 69.46652824990451
+    }
+  },
+  "heuristic_gated": {
+    "coverage": {
+      "num": 48,
+      "den": 176,
+      "rate": 0.2727272727272727
+    },
+    "nonacceptance": {
+      "num": 128,
+      "den": 176,
+      "rate": 0.7272727272727273
+    },
+    "abstain": {
+      "num": 60,
+      "den": 176,
+      "rate": 0.3409090909090909
+    },
+    "clarify": {
+      "num": 68,
+      "den": 176,
+      "rate": 0.38636363636363635
+    },
+    "critical_risk": {
+      "num": 5,
+      "den": 48,
+      "rate": 0.10416666666666667
+    },
+    "unresolvable_acceptance": {
+      "num": 0,
+      "den": 60,
+      "rate": 0.0
+    },
+    "threshold": 0.74,
+    "brier": 0.1728705989144756,
+    "ece": 0.10803157178724732,
+    "aurc": 0.01814277883849841,
+    "aurc_kind": "partial",
+    "max_curve_coverage": {
+      "num": 54,
+      "den": 176,
+      "rate": 0.3068181818181818
+    },
+    "latency": {
+      "n": 176,
+      "median_ms": 36.355410500618746,
+      "p95_ms": 69.46675249810141
+    }
+  }
+}

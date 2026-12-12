@@ -1,0 +1,80 @@
+{
+  "sealed_utc": "2026-12-10T22:22:11.684584+00:00",
+  "files": {
+    "/app/app/core/config.py": "f8b89cb60eafb5101109d4988d52e77fccde7d083af8032f282664ab462b9d72",
+    "/app/app/core/domain.py": "09e8f4d35881831c244651faf7931adf0ce5884d5fee87e9444ff7cf14a92716",
+    "/app/app/db/schema.py": "25a3e463eca7b1fbaa11af963197512be7050aebf20fa555f4789a714bf86d7b",
+    "/app/app/modules/catalog/alias_models.py": "ffffdc433168205b33e0dd3a41a9001056ad00ddb2e5256ac930f9733a228d2c",
+    "/app/app/modules/catalog/hybrid_rank.py": "6385ca1a0fd76c66719021a478962e72354d817f473e0cbb1bb2f584dcd7da6f",
+    "/app/app/modules/catalog/images.py": "664723f4b62d6db23594ece5d0ffd9140d3829d396c36ffb5116b02ac89108a5",
+    "/app/app/modules/catalog/intelligent_search.py": "716ab41fdc043d3291ec8ba9c4eaf9563fdd4512ba70fa5d6a430d676551f3d3",
+    "/app/app/modules/catalog/labels.py": "cb823b6b5908aeb841ce2a259d1c24e29085337874ca19879230738a3b931dd6",
+    "/app/app/modules/catalog/match_repository.py": "dd5b7d3bbb8e73cb1657fecd422f594c7539f95c1d39c2ad26503e541769b0a8",
+    "/app/app/modules/catalog/match_text.py": "a8a465f92d20b1526b20d1ef3b98e36ffb0bdf5ddb9a1fc93f5ef501e8e56d1f",
+    "/app/app/modules/catalog/matching.py": "ed04377b1e962fefafb644103ffc7db8c50d2fd0d8f41ffc3c931bfa0a511127",
+    "/app/app/modules/catalog/media_decode.py": "5b36e2085ac566902852b9d14043c6ef77e4560959551dfb750a5df14a0cd9c0",
+    "/app/app/modules/catalog/models.py": "c6b535dc638af9cc8ed3e10d4437fd0e936502a779c2089085d7d2cdb13fd040",
+    "/app/app/modules/catalog/order_text.py": "bf0343dc32f00c0e0925ce8dbb4d1d14206359da391dc112f022eddb984f8fef",
+    "/app/app/modules/catalog/reindex.py": "ba3456dee3b4786861ad1a796e59207cf2ddee22c003c37454ae501352e07a8f",
+    "/app/app/modules/catalog/repository.py": "d8772b72a73efd7ea61f30882b01b376d1206f8d12380a786088cc1d304e924c",
+    "/app/app/modules/catalog/routes.py": "761c014ea4c19bb7a32546194b631c1e040faeb0f0c60f3f56b11fb0d517240f",
+    "/app/app/modules/catalog/schemas.py": "ca55ea1730f0c6b5785ec2ea6878964b3ddce1aa6a2fd1d1665ad98524bb64ae",
+    "/app/app/modules/catalog/service.py": "9d3681917edac943074cbd712b18ecb973e694f285907f79189c247cb2dba0ac",
+    "/app/app/modules/catalog/vector_models.py": "25a212e0c12b19bea3591676c770eb091741abbf7a884fa47ba7f865eef4f779",
+    "/app/app/modules/catalog/vector_search.py": "8df284256fb55624ff8d6fa8c1122d56d9f02b14201a199e4cc2ba66498043d0",
+    "/app/app/modules/catalog/vector_sources.py": "72a9c5855ebec0de2196d84ccae908ba3ec72c5a3d01c5d236aa14960978649a",
+    "/work/ai_lab/configs/phase_2b/models.json": "31e651bdcccc63ecea2b8eb554edd6e25447df4efdc343f7f7715e22d10ef914",
+    "/work/ai_lab/configs/phase_2d/compose.yml": "81881ee0b614e58b70075f7b4fb1eb1618eb8a445fcddbc67fdcc86808f227c0",
+    "/work/ai_lab/configs/phase_2d/protocol.json": "c2df018a2d5ec9cc173b6c5d82f4fd2c652256b5a63ba4ead0a9e61a328473d3",
+    "/work/ai_lab/phase_2d/__init__.py": "fda66573df35ccd98af9fbf5fd9f12ee7c7db5f175885b9e72e7f8a5bb5dd8e6",
+    "/work/ai_lab/phase_2d/corpus.py": "358d7b0dbd258087593f0b56fab18c563480187ffe92d23c83e88b89e478e2a5",
+    "/work/ai_lab/phase_2d/database.py": "a200c2e68045621b95466eace142a281e4e7876832dd76a3f6f144be0834763b",
+    "/work/ai_lab/phase_2d/metrics.py": "ba5e0202f7c57b6af40ce95b490453407934f8a543fdb02cc5f60ecb951880db",
+    "/work/ai_lab/phase_2d/pipeline.py": "cc96be70105174fad06fcd943fcbd71c6823f9476e26344a99657a5a56c95c01",
+    "/work/ai_lab/phase_2d/policy.py": "4e3f9bf4805326f70df567e4787c863ba1a85dcd4089120d86f9ebee48672dd8",
+    "/work/ai_lab/phase_2d/run.py": "0104d091b431be24951e9b05bc02d73dbccd8d40c96b04b214729d550ce0ecf9",
+    "/work/ai_lab/scripts/calibration_integrity.py": "79de375649851d97ce054c59eafabd2d9822a6b0cd4a97940d471e6d93e0e32a",
+    "/work/ai_lab/scripts/matching_fixtures.py": "5f9708b4474479070b4df78587a902ff0058d5d100fd32c863dcebd767860734",
+    "/work/docs/PHASE_2D_EXPERIMENT_PROTOCOL.md": "09ec7843c93763c4f601e5f2543fc80df10ba2b789930d9b34908c9171cc4f73"
+  },
+  "corpus_manifest_sha256": "726d84ed8261ba47214ec684b8a8625bc38bec96e2c23778a8ccfb2b66b7a505",
+  "partition_sha256": {
+    "catalogue.json": "abd5437d3bec9f2498d0f8a4561845eb3c788e272a242e665c67166555c449a1",
+    "development.jsonl": "2052ea6d5333d231859222f08550b0daf3e2291a5c22e026ce46564b3b0407d5",
+    "calibration.jsonl": "c9a3c75cac5671e90e883f4cf0672bd2d5257a3ca15cc07d03d324fb88b43aad",
+    "test.jsonl": "8d5bbd89767760cb8638da0469b146db4279996c087e377866af671ebac02d0f"
+  },
+  "policy_sha256": "42add3751a15e2818b2cf49f07e811a4bf327f636c5021044844a48a195017e8",
+  "runtime": {
+    "row_counts": {
+      "products": 64,
+      "product_packagings": 140,
+      "product_aliases": 192,
+      "product_embeddings": 384,
+      "stock_balances": 0,
+      "stock_movements": 0,
+      "stock_operations": 0,
+      "stock_reservations": 0
+    },
+    "write_privileges": {
+      "products": false,
+      "product_packagings": false,
+      "product_aliases": false,
+      "product_embeddings": false,
+      "stock_balances": false,
+      "stock_movements": false,
+      "stock_operations": false,
+      "stock_reservations": false
+    },
+    "transaction_read_only": true,
+    "postgresql_version": "17.12 (Debian 17.12-1.pgdg12+1)",
+    "extensions": {
+      "pg_trgm": "1.6",
+      "vector": "0.8.7"
+    },
+    "index_sha256": "a27e94f6ea7da5e25f4f4de153d5e0e91379acc48ccdc47dc6cd26cfdbcbc20e",
+    "python": "3.11.18",
+    "sqlalchemy": "2.0.58",
+    "psycopg": "3.3.9"
+  }
+}

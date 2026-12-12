@@ -1,0 +1,256 @@
+{
+  "dataset": "stockpilot-selective-orders-v1",
+  "origin": "synthetic",
+  "schema": 1,
+  "catalogue_skus": 64,
+  "fixed_catalogue_context": true,
+  "split_seeds": {
+    "development": 211,
+    "calibration": 467,
+    "test": 853
+  },
+  "partitions": {
+    "development": {
+      "groups": 112,
+      "orders": 112,
+      "lines": 128,
+      "multiline_orders": 16,
+      "unresolvable_orders": 44,
+      "origin": {
+        "development/fr": 28,
+        "development/ar": 28,
+        "development/ary-latn": 28,
+        "development/mixed": 28
+      },
+      "language": {
+        "fr": 28,
+        "ar": 28,
+        "ary-latn": 28,
+        "mixed": 28
+      },
+      "difficulty": {
+        "medium": 24,
+        "easy": 24,
+        "hard": 64
+      },
+      "scenario": {
+        "regional": 12,
+        "designation": 16,
+        "typo": 4,
+        "ambiguous_family": 4,
+        "abbreviation": 4,
+        "conflicting_packaging": 4,
+        "multiline": 16,
+        "quantity_last": 8,
+        "missing_quantity": 4,
+        "invalid_quantity": 4,
+        "incompatible_pack": 4,
+        "unknown_other": 4,
+        "missing_packaging": 4,
+        "partial_ref": 4,
+        "unknown_near": 4,
+        "typography": 4,
+        "exact_ref": 8,
+        "conflicting_quantity": 4
+      },
+      "formulation_family": {
+        "development/fr/0": 10,
+        "development/fr/1": 9,
+        "development/fr/2": 9,
+        "development/ar/0": 10,
+        "development/ar/1": 9,
+        "development/ar/2": 9,
+        "development/ary-latn/0": 10,
+        "development/ary-latn/1": 9,
+        "development/ary-latn/2": 9,
+        "development/mixed/0": 10,
+        "development/mixed/1": 9,
+        "development/mixed/2": 9
+      },
+      "line_status": {
+        "resolved": 84,
+        "ambiguous": 4,
+        "contradictory_packaging": 4,
+        "missing_packaging": 8,
+        "missing_quantity": 4,
+        "invalid_quantity": 4,
+        "incompatible_packaging": 4,
+        "not_in_catalog": 8,
+        "ambiguous_reference": 4,
+        "contradictory_quantity": 4
+      },
+      "packaging": {
+        "PIECE": 27,
+        "BOX": 22,
+        "PACK": 37,
+        "missing": 12,
+        "CARTON": 25,
+        "REAM": 5
+      }
+    },
+    "calibration": {
+      "groups": 144,
+      "orders": 144,
+      "lines": 164,
+      "multiline_orders": 20,
+      "unresolvable_orders": 52,
+      "origin": {
+        "calibration/fr": 36,
+        "calibration/ar": 36,
+        "calibration/ary-latn": 36,
+        "calibration/mixed": 36
+      },
+      "language": {
+        "fr": 36,
+        "ar": 36,
+        "ary-latn": 36,
+        "mixed": 36
+      },
+      "difficulty": {
+        "hard": 76,
+        "medium": 36,
+        "easy": 32
+      },
+      "scenario": {
+        "conflicting_quantity": 4,
+        "unknown_other": 4,
+        "regional": 16,
+        "exact_ref": 12,
+        "multiline": 20,
+        "designation": 20,
+        "typography": 4,
+        "missing_packaging": 8,
+        "ambiguous_family": 4,
+        "quantity_last": 8,
+        "missing_quantity": 4,
+        "abbreviation": 8,
+        "invalid_quantity": 4,
+        "partial_ref": 8,
+        "typo": 8,
+        "unknown_near": 4,
+        "incompatible_pack": 4,
+        "conflicting_packaging": 4
+      },
+      "formulation_family": {
+        "calibration/fr/0": 12,
+        "calibration/fr/1": 12,
+        "calibration/fr/2": 12,
+        "calibration/ar/0": 12,
+        "calibration/ar/1": 12,
+        "calibration/ar/2": 12,
+        "calibration/ary-latn/0": 12,
+        "calibration/ary-latn/1": 12,
+        "calibration/ary-latn/2": 12,
+        "calibration/mixed/0": 12,
+        "calibration/mixed/1": 12,
+        "calibration/mixed/2": 12
+      },
+      "line_status": {
+        "contradictory_quantity": 4,
+        "not_in_catalog": 8,
+        "resolved": 112,
+        "missing_packaging": 12,
+        "ambiguous": 4,
+        "missing_quantity": 4,
+        "invalid_quantity": 4,
+        "ambiguous_reference": 8,
+        "incompatible_packaging": 4,
+        "contradictory_packaging": 4
+      },
+      "packaging": {
+        "PIECE": 44,
+        "BOX": 34,
+        "REAM": 5,
+        "missing": 16,
+        "CARTON": 30,
+        "PACK": 35
+      }
+    },
+    "test": {
+      "groups": 176,
+      "orders": 176,
+      "lines": 200,
+      "multiline_orders": 24,
+      "unresolvable_orders": 60,
+      "origin": {
+        "test/fr": 44,
+        "test/ar": 44,
+        "test/ary-latn": 44,
+        "test/mixed": 44
+      },
+      "language": {
+        "fr": 44,
+        "ar": 44,
+        "ary-latn": 44,
+        "mixed": 44
+      },
+      "difficulty": {
+        "hard": 88,
+        "medium": 44,
+        "easy": 44
+      },
+      "scenario": {
+        "multiline": 24,
+        "regional": 20,
+        "designation": 28,
+        "exact_ref": 16,
+        "missing_quantity": 8,
+        "partial_ref": 8,
+        "ambiguous_family": 8,
+        "unknown_near": 4,
+        "abbreviation": 8,
+        "quantity_last": 8,
+        "conflicting_quantity": 4,
+        "conflicting_packaging": 4,
+        "missing_packaging": 8,
+        "invalid_quantity": 4,
+        "unknown_other": 4,
+        "incompatible_pack": 4,
+        "typo": 8,
+        "typography": 8
+      },
+      "formulation_family": {
+        "test/fr/0": 15,
+        "test/fr/1": 15,
+        "test/fr/2": 14,
+        "test/ar/0": 15,
+        "test/ar/1": 15,
+        "test/ar/2": 14,
+        "test/ary-latn/0": 15,
+        "test/ary-latn/1": 15,
+        "test/ary-latn/2": 14,
+        "test/mixed/0": 15,
+        "test/mixed/1": 15,
+        "test/mixed/2": 14
+      },
+      "line_status": {
+        "resolved": 140,
+        "missing_quantity": 8,
+        "ambiguous_reference": 8,
+        "ambiguous": 8,
+        "not_in_catalog": 8,
+        "contradictory_quantity": 4,
+        "contradictory_packaging": 4,
+        "missing_packaging": 12,
+        "invalid_quantity": 4,
+        "incompatible_packaging": 4
+      },
+      "packaging": {
+        "BOX": 43,
+        "PIECE": 45,
+        "PACK": 44,
+        "CARTON": 45,
+        "missing": 16,
+        "REAM": 7
+      }
+    }
+  },
+  "sha256": {
+    "catalogue.json": "abd5437d3bec9f2498d0f8a4561845eb3c788e272a242e665c67166555c449a1",
+    "development.jsonl": "2052ea6d5333d231859222f08550b0daf3e2291a5c22e026ce46564b3b0407d5",
+    "calibration.jsonl": "c9a3c75cac5671e90e883f4cf0672bd2d5257a3ca15cc07d03d324fb88b43aad",
+    "test.jsonl": "8d5bbd89767760cb8638da0469b146db4279996c087e377866af671ebac02d0f"
+  },
+  "deduplication": "NFKC normalized order text and cross-split character 5-gram Jaccard >= 0.85",
+  "annotation": "Deterministic scenario truth, Unicode offsets [start,end), no independent adjudication"
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "dataset": "stockpilot-selective-orders-v1",
+  "git_reference": "cac72fedecdcc48bb2593b9b98dcc7e66ed704ab",
+  "images": {
+    "postgres": "sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+    "encoder": "sha256:d7eae34e693afdc9e4555be93f59c533ce2e25302ef62ab18d640142affd084c",
+    "backend": "sha256:d6ccc8e785ea70c41a82e341489ed74f6c4cef5a57dff0e5b1e75382c0a3feef"
+  },
+  "fit_split": "development",
+  "threshold_split": "calibration",
+  "final_split": "test",
+  "primary_unit": "whole_order_one_per_scenario_group",
+  "features": ["lexical", "semantic", "hybrid", "margin", "alias", "reference", "pack_compatible",
+               "quantity_valid", "complete", "consistent", "evidence", "viable_proposal"],
+  "heuristic_weights": [12, 8, 7, 8, 9, 8, 10, 8, 10, 7, 6, 7],
+  "logistic": {"l2": 0.015, "step": 0.25, "iterations": 1600},
+  "isotonic_min_per_class": 20,
+  "reliability_equal_width_bins": 10,
+  "threshold_grid_steps": 100,
+  "pilot_constraints": {"max_empirical_risk": 0.01, "max_accepted_unresolvable": 0},
+  "recipe_gate": {"min_coverage_each_of_calibration_and_test": 0.5,
+                  "max_critical_errors_each_of_calibration_and_test": 0, "max_test_p95_ms": 300},
+  "bootstrap": {"replications": 4000, "seed": 2302, "stratum": "generation_source", "confidence": 0.95},
+  "confirmatory_targets": {"max_critical_risk": 0.01, "min_coverage": 0.5, "min_independent_acceptances": 1000}
+}

@@ -6,6 +6,8 @@ suivent des critères de passage et la disponibilité des données. Les
 estimations sont des ordres de grandeur pour une personne, hors attente
 d’accès aux données, recette grossiste et calendrier de soutenance.
 
+**10 décembre 2026.** Le pilote synthétique 2D est terminé. La politique logistique reste une référence de laboratoire. La recette attend une couverture et un risque compatibles avec ses critères de passage. [Rapport 2D](PHASE_2D_REPORT.md)
+
 ## Socle et points de départ
 
 | Phase | Statut et preuve | Critère de clôture restant |
@@ -35,7 +37,7 @@ Référence de preuve [rapport E2E](PHASE_1B_1C_E2E_REPORT.md) et
 | 2B · Recherche hybride et multimodale | Textes multilingues, E5, BGE-M3, SigLIP 2, fusion RRF et pgvector exact jusqu’à 20 000 vecteurs. | Top-K, erreurs et ressources mesurés sur corpus synthétique gelé. E5 CPU en recette. Photos commerciales à qualifier. | Recherche lexicale, contrôles métier et validation humaine. | Recette isolée livrée. [Rapport](PHASE_2B_REPORT.md) |
 | 2C · Adaptation supervisée | LoRA, dégel partiel, reranking et extraction évalués sur un test synthétique gelé, avec généralisation par familles. | Entraînements locaux et comparaisons livrés. Intégration du modèle spécialisé écartée après application des seuils. | E5 pré-entraîné en recette et confirmation humaine. | Campagne terminée. [Rapport](PHASE_2C_REPORT.md) |
 | 2C.1 · Stabilisation | Remédiation et qualification sur une pile isolée. | Contrat de schéma, médias, ACL, activation, reprise et dossier qualité. | Revue des preuves et quatre décisions séparées. | [Campagne et limites](PHASE_2C1_REPORT.md). |
-| 2D · Calibration et abstention | Jalon distinct, à ouvrir sur protocole approuvé et corpus suffisamment diversifié. | Évaluation du risque et de la couverture sur données indépendantes, avec incertitude par langue et canal. | Revue et clarification humaine. | Autorisation séparée attendue. |
+| 2D · Calibration et abstention | Pilote synthétique réalisé sur 432 groupes et trois partitions gelées. | Politique expérimentale avec 39/176 acceptations et 3/39 erreurs critiques au test. Résultats par langue, risques et incertitude documentés. | Revue et clarification humaine. | Laboratoire livré. NO-GO recette. Confirmatoire soumis à autorisation distincte. [Rapport](PHASE_2D_REPORT.md) |
 | 3 · RAG sourcé | Priorité académique. Procédures, doc et preuves autorisées, ACL et citations validées. Peut progresser sur documentation pendant collecte photo. | Comparaison extractif/local et distant autorisé au besoin. Cibles E4, aucun accès croisé et valeurs stock issues des services. | Extraits et lectures structurées dans l’interface. | 1–2 semaines |
 | 4 · Assistant à outils | Limité à un cas utile, par exemple expliquer une rupture avec procédure et stocks. Dépend des lectures typées, de 3 et du test E5. | outils bornés, refus d’accès, reprise sans doublon. LangGraph ou MCP restent conditionnels à un usage démontré. | Workflow déterministe ou bouton de lecture métier. | 3–7 jours |
 | 5 · Démonstration et évaluation | Préparer la soutenance du module génératif avec étapes 2A, 2B et 3 au niveau validé. | Scripts de mesure, récit action–preuve–correction humaine, métriques et limites, démo reproductible sans exposition de données réelles. | Mode hors ligne sur corpus fictif avec extraits, recherche et revue humaine. | 3–5 jours |

@@ -1,0 +1,329 @@
+{
+  "logistic": {
+    "n": 176,
+    "squared_error_sum": 24.817976082156058,
+    "weighted_gap_sum": 17.150097250254912,
+    "brier": 0.14101122773952304,
+    "ece": 0.09744373437644836,
+    "bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "observed": {
+          "num": 0,
+          "den": 39,
+          "rate": 0.0
+        },
+        "mean_score": 0.03549233347638774
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "observed": {
+          "num": 0,
+          "den": 6,
+          "rate": 0.0
+        },
+        "mean_score": 0.12059280126631791
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "observed": {
+          "num": 0,
+          "den": 2,
+          "rate": 0.0
+        },
+        "mean_score": 0.23828733144965403
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "observed": {
+          "num": 0,
+          "den": 0,
+          "rate": null
+        },
+        "mean_score": null
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "observed": {
+          "num": 32,
+          "den": 59,
+          "rate": 0.5423728813559322
+        },
+        "mean_score": 0.4569285523541339
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "observed": {
+          "num": 10,
+          "den": 14,
+          "rate": 0.7142857142857143
+        },
+        "mean_score": 0.5386592457590654
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "observed": {
+          "num": 22,
+          "den": 29,
+          "rate": 0.7586206896551724
+        },
+        "mean_score": 0.668678232899899
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "observed": {
+          "num": 9,
+          "den": 9,
+          "rate": 1.0
+        },
+        "mean_score": 0.7209466550588566
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "observed": {
+          "num": 17,
+          "den": 17,
+          "rate": 1.0
+        },
+        "mean_score": 0.8913082245366347
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "observed": {
+          "num": 1,
+          "den": 1,
+          "rate": 1.0
+        },
+        "mean_score": 0.9017927295510361
+      }
+    ]
+  },
+  "isotonic": {
+    "n": 176,
+    "squared_error_sum": 29.314404048767614,
+    "weighted_gap_sum": 26.29132331125083,
+    "brier": 0.16655911391345235,
+    "ece": 0.14938251881392517,
+    "bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "observed": {
+          "num": 0,
+          "den": 27,
+          "rate": 0.0
+        },
+        "mean_score": 0.0
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "observed": {
+          "num": 1,
+          "den": 22,
+          "rate": 0.045454545454545456
+        },
+        "mean_score": 0.1684676644603901
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "observed": {
+          "num": 1,
+          "den": 2,
+          "rate": 0.5
+        },
+        "mean_score": 0.27353441501324366
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "observed": {
+          "num": 46,
+          "den": 77,
+          "rate": 0.5974025974025974
+        },
+        "mean_score": 0.34984822210178085
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "observed": {
+          "num": 0,
+          "den": 0,
+          "rate": null
+        },
+        "mean_score": null
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "observed": {
+          "num": 1,
+          "den": 2,
+          "rate": 0.5
+        },
+        "mean_score": 0.5834415273232804
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "observed": {
+          "num": 3,
+          "den": 4,
+          "rate": 0.75
+        },
+        "mean_score": 0.6361391553235869
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "observed": {
+          "num": 2,
+          "den": 2,
+          "rate": 1.0
+        },
+        "mean_score": 0.7882316516367432
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "observed": {
+          "num": 33,
+          "den": 36,
+          "rate": 0.9166666666666666
+        },
+        "mean_score": 0.8326512918081351
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "observed": {
+          "num": 4,
+          "den": 4,
+          "rate": 1.0
+        },
+        "mean_score": 1.0
+      }
+    ]
+  },
+  "heuristic": {
+    "n": 176,
+    "squared_error_sum": 30.425225408947703,
+    "weighted_gap_sum": 19.013556634555528,
+    "brier": 0.1728705989144756,
+    "ece": 0.10803157178724732,
+    "bins": [
+      {
+        "lower": 0.0,
+        "upper": 0.1,
+        "observed": {
+          "num": 0,
+          "den": 7,
+          "rate": 0.0
+        },
+        "mean_score": 0.07
+      },
+      {
+        "lower": 0.1,
+        "upper": 0.2,
+        "observed": {
+          "num": 0,
+          "den": 14,
+          "rate": 0.0
+        },
+        "mean_score": 0.1507179437140119
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.3,
+        "observed": {
+          "num": 0,
+          "den": 3,
+          "rate": 0.0
+        },
+        "mean_score": 0.267440736946663
+      },
+      {
+        "lower": 0.3,
+        "upper": 0.4,
+        "observed": {
+          "num": 0,
+          "den": 7,
+          "rate": 0.0
+        },
+        "mean_score": 0.34648952025060065
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "observed": {
+          "num": 15,
+          "den": 37,
+          "rate": 0.40540540540540543
+        },
+        "mean_score": 0.4552091206226858
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "observed": {
+          "num": 14,
+          "den": 32,
+          "rate": 0.4375
+        },
+        "mean_score": 0.5701697757850144
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "observed": {
+          "num": 14,
+          "den": 20,
+          "rate": 0.7
+        },
+        "mean_score": 0.63584855487936
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "observed": {
+          "num": 48,
+          "den": 56,
+          "rate": 0.8571428571428571
+        },
+        "mean_score": 0.7533114753679905
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "observed": {
+          "num": 0,
+          "den": 0,
+          "rate": null
+        },
+        "mean_score": null
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "observed": {
+          "num": 0,
+          "den": 0,
+          "rate": null
+        },
+        "mean_score": null
+      }
+    ]
+  }
+}

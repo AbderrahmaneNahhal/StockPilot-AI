@@ -1,5 +1,7 @@
 # Les empreintes SHA-256 des fixtures portent sur les octets UTF-8 avec fins LF.
 ai_lab/datasets/synthetic/* text eol=lf
+/ai_lab/datasets/synthetic/selective-orders-v1/*.json* text eol=lf
+/docs/phase_2d_results/*.json* text eol=lf
 
 # Préserver les octets de ces fichiers gelés lors de leur mise en dépôt.
 /ai_lab/datasets/synthetic/catalog-adaptation-v1/catalogue.json -text whitespace=cr-at-eol

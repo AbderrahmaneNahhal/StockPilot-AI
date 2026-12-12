@@ -1,0 +1,1685 @@
+{
+  "products": [
+    {
+      "id": "0bf67c1f-6ef8-5a78-a225-49875105026c",
+      "sku": "P2D-011",
+      "name": "Stylo gel bleu",
+      "description": "Collection fictive Nacrel. Stylo gel bleu. Conditionnements disponibles BOX / CARTON / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "CARTON",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "0a032087-0eec-5865-8913-1da69b16f9b3",
+      "sku": "P2D-012",
+      "name": "Stylo gel rouge",
+      "description": "Collection fictive Nacrel. Stylo gel rouge. Conditionnements disponibles BOX / CARTON / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "CARTON",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "fe0f9162-ce51-5ba1-873a-5a5e5f0ab7b5",
+      "sku": "P2D-013",
+      "name": "Stylo gel noir",
+      "description": "Collection fictive Nacrel. Stylo gel noir. Conditionnements disponibles BOX / CARTON / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "CARTON",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "d8688e78-a8b5-5fb9-9d55-7e562c6447d6",
+      "sku": "P2D-014",
+      "name": "Stylo gel vert",
+      "description": "Collection fictive Nacrel. Stylo gel vert. Conditionnements disponibles BOX / CARTON / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "CARTON",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "6dfe60cc-c3d4-5213-9f7e-961c1823c0dc",
+      "sku": "P2D-021",
+      "name": "Feutre pinceau bleu",
+      "description": "Collection fictive Nacrel. Feutre pinceau bleu. Conditionnements disponibles BOX / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "1fca48a8-db31-5ad8-9f16-4f877eec818c",
+      "sku": "P2D-022",
+      "name": "Feutre pinceau rouge",
+      "description": "Collection fictive Nacrel. Feutre pinceau rouge. Conditionnements disponibles BOX / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "9d41ea1a-c0be-54d9-8c46-13674b565c1b",
+      "sku": "P2D-023",
+      "name": "Feutre pinceau noir",
+      "description": "Collection fictive Nacrel. Feutre pinceau noir. Conditionnements disponibles BOX / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "e963bbc8-0f3c-54ae-bfcd-af615084782c",
+      "sku": "P2D-024",
+      "name": "Feutre pinceau vert",
+      "description": "Collection fictive Nacrel. Feutre pinceau vert. Conditionnements disponibles BOX / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "1180c4a9-d80c-54e8-90bc-d6efc353d75b",
+      "sku": "P2D-031",
+      "name": "Craie grasse bleu",
+      "description": "Collection fictive Nacrel. Craie grasse bleu. Conditionnements disponibles BOX / PACK.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "dde8ec2c-9a60-5ad9-ae7c-b89f6a7c9f95",
+      "sku": "P2D-032",
+      "name": "Craie grasse rouge",
+      "description": "Collection fictive Nacrel. Craie grasse rouge. Conditionnements disponibles BOX / PACK.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "af148e4b-e409-5ab4-903c-d2e6aeec86f1",
+      "sku": "P2D-033",
+      "name": "Craie grasse noir",
+      "description": "Collection fictive Nacrel. Craie grasse noir. Conditionnements disponibles BOX / PACK.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "0705870c-c470-5e45-8141-7c71ee94e1ad",
+      "sku": "P2D-034",
+      "name": "Craie grasse vert",
+      "description": "Collection fictive Nacrel. Craie grasse vert. Conditionnements disponibles BOX / PACK.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "f0a3f53b-d8d0-556e-bc42-1c1f8541a624",
+      "sku": "P2D-041",
+      "name": "Peinture gouache bleu",
+      "description": "Collection fictive Nacrel. Peinture gouache bleu. Conditionnements disponibles BOX / PACK.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "5be67f8e-7f43-5694-a8a4-c5dca477c67b",
+      "sku": "P2D-042",
+      "name": "Peinture gouache rouge",
+      "description": "Collection fictive Nacrel. Peinture gouache rouge. Conditionnements disponibles BOX / PACK.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "ae16ceb2-10e2-5ea4-b342-c48485add286",
+      "sku": "P2D-043",
+      "name": "Peinture gouache noir",
+      "description": "Collection fictive Nacrel. Peinture gouache noir. Conditionnements disponibles BOX / PACK.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "9b312a29-1bda-54da-b33a-a74441131f56",
+      "sku": "P2D-044",
+      "name": "Peinture gouache vert",
+      "description": "Collection fictive Nacrel. Peinture gouache vert. Conditionnements disponibles BOX / PACK.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PACK"
+      ]
+    },
+    {
+      "id": "78e6b742-a78c-5740-8eac-270439714dfe",
+      "sku": "P2D-051",
+      "name": "Étiquette adhésive A3",
+      "description": "Collection fictive Nacrel. Étiquette adhésive A3. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "d444a185-0964-512c-862e-a92c66598908",
+      "sku": "P2D-052",
+      "name": "Étiquette adhésive A4",
+      "description": "Collection fictive Nacrel. Étiquette adhésive A4. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "a7436a18-85df-5054-9aa4-b15955310d2d",
+      "sku": "P2D-053",
+      "name": "Étiquette adhésive A5",
+      "description": "Collection fictive Nacrel. Étiquette adhésive A5. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "c5f7ce54-9636-52ef-baa9-5262ba6a2f71",
+      "sku": "P2D-054",
+      "name": "Étiquette adhésive A6",
+      "description": "Collection fictive Nacrel. Étiquette adhésive A6. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "bb233ae3-3605-53e7-8848-200f49ede26f",
+      "sku": "P2D-061",
+      "name": "Pochette kraft A3",
+      "description": "Collection fictive Nacrel. Pochette kraft A3. Conditionnements disponibles PACK / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "210cdb00-c694-54a3-8d12-f91d5c35ef05",
+      "sku": "P2D-062",
+      "name": "Pochette kraft A4",
+      "description": "Collection fictive Nacrel. Pochette kraft A4. Conditionnements disponibles PACK / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "d9babae3-e37e-574b-89cf-7a856d2dd7e9",
+      "sku": "P2D-063",
+      "name": "Pochette kraft A5",
+      "description": "Collection fictive Nacrel. Pochette kraft A5. Conditionnements disponibles PACK / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "bede67e8-b910-5bc8-bf96-951f89c22f62",
+      "sku": "P2D-064",
+      "name": "Pochette kraft A6",
+      "description": "Collection fictive Nacrel. Pochette kraft A6. Conditionnements disponibles PACK / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "0989a44f-e0f4-5a9e-ab51-24146bd63123",
+      "sku": "P2D-071",
+      "name": "Papier vélin A3",
+      "description": "Collection fictive Nacrel. Papier vélin A3. Conditionnements disponibles REAM / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "a0094dc1-eb41-5cdf-b291-2c562b7e1e9f",
+      "sku": "P2D-072",
+      "name": "Papier vélin A4",
+      "description": "Collection fictive Nacrel. Papier vélin A4. Conditionnements disponibles REAM / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "b8ae5910-8007-528d-95fd-adbebb0747f0",
+      "sku": "P2D-073",
+      "name": "Papier vélin A5",
+      "description": "Collection fictive Nacrel. Papier vélin A5. Conditionnements disponibles REAM / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "ed5e8e8c-1a79-5562-90d2-c8298b58497d",
+      "sku": "P2D-074",
+      "name": "Papier vélin A6",
+      "description": "Collection fictive Nacrel. Papier vélin A6. Conditionnements disponibles REAM / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "REAM",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "2b5219e1-00c5-53c6-bee5-29a2124df976",
+      "sku": "P2D-081",
+      "name": "Intercalaire à onglets A3",
+      "description": "Collection fictive Nacrel. Intercalaire à onglets A3. Conditionnements disponibles PACK / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "BOX"
+      ]
+    },
+    {
+      "id": "9403f0e7-ff27-57e6-a6ae-779b50b75db8",
+      "sku": "P2D-082",
+      "name": "Intercalaire à onglets A4",
+      "description": "Collection fictive Nacrel. Intercalaire à onglets A4. Conditionnements disponibles PACK / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "BOX"
+      ]
+    },
+    {
+      "id": "ecfc752a-1202-5c90-87ae-14128528619e",
+      "sku": "P2D-083",
+      "name": "Intercalaire à onglets A5",
+      "description": "Collection fictive Nacrel. Intercalaire à onglets A5. Conditionnements disponibles PACK / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "BOX"
+      ]
+    },
+    {
+      "id": "7522ce3c-9026-5c58-9988-859fb872270f",
+      "sku": "P2D-084",
+      "name": "Intercalaire à onglets A6",
+      "description": "Collection fictive Nacrel. Intercalaire à onglets A6. Conditionnements disponibles PACK / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "BOX"
+      ]
+    },
+    {
+      "id": "3f6717fa-ba27-5d26-80ae-41ba30a88ac4",
+      "sku": "P2D-091",
+      "name": "Carnet aquarelle 40 pages",
+      "description": "Collection fictive Nacrel. Carnet aquarelle 40 pages. Conditionnements disponibles PIECE / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "ccf38649-cace-5d48-b1d8-b45379887a1d",
+      "sku": "P2D-092",
+      "name": "Carnet aquarelle 60 pages",
+      "description": "Collection fictive Nacrel. Carnet aquarelle 60 pages. Conditionnements disponibles PIECE / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "06fe65d0-cd8f-595c-acc1-a4b9950985b8",
+      "sku": "P2D-093",
+      "name": "Carnet aquarelle 80 pages",
+      "description": "Collection fictive Nacrel. Carnet aquarelle 80 pages. Conditionnements disponibles PIECE / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "5726baa3-5d93-52b8-848d-ab930db369b6",
+      "sku": "P2D-094",
+      "name": "Carnet aquarelle 120 pages",
+      "description": "Collection fictive Nacrel. Carnet aquarelle 120 pages. Conditionnements disponibles PIECE / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "768eb025-5342-5968-b14e-9532778981b0",
+      "sku": "P2D-101",
+      "name": "Cahier pointillé 40 pages",
+      "description": "Collection fictive Nacrel. Cahier pointillé 40 pages. Conditionnements disponibles PIECE / PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "5c3e3807-e045-5fa4-bae3-600f6431ac5b",
+      "sku": "P2D-102",
+      "name": "Cahier pointillé 60 pages",
+      "description": "Collection fictive Nacrel. Cahier pointillé 60 pages. Conditionnements disponibles PIECE / PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "df976fe3-b3d4-5272-9f3f-24867f322d1e",
+      "sku": "P2D-103",
+      "name": "Cahier pointillé 80 pages",
+      "description": "Collection fictive Nacrel. Cahier pointillé 80 pages. Conditionnements disponibles PIECE / PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "28b977b4-9408-50f7-ba86-d1c5e1020755",
+      "sku": "P2D-104",
+      "name": "Cahier pointillé 120 pages",
+      "description": "Collection fictive Nacrel. Cahier pointillé 120 pages. Conditionnements disponibles PIECE / PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "b558d812-b53f-5461-8b7f-7b7a45ea58f1",
+      "sku": "P2D-111",
+      "name": "Bloc sténographie 40 pages",
+      "description": "Collection fictive Nacrel. Bloc sténographie 40 pages. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "2ebc8652-e6cf-5be5-aa12-1d8330a2233d",
+      "sku": "P2D-112",
+      "name": "Bloc sténographie 60 pages",
+      "description": "Collection fictive Nacrel. Bloc sténographie 60 pages. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "cf2f10b3-3fc4-5c11-b7e2-10c65b5e19b8",
+      "sku": "P2D-113",
+      "name": "Bloc sténographie 80 pages",
+      "description": "Collection fictive Nacrel. Bloc sténographie 80 pages. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "23d42e9d-cf1f-5f4f-bf49-b340532aa4db",
+      "sku": "P2D-114",
+      "name": "Bloc sténographie 120 pages",
+      "description": "Collection fictive Nacrel. Bloc sténographie 120 pages. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "ddb9541e-bd6e-59d9-96d7-771b7ee621d8",
+      "sku": "P2D-121",
+      "name": "Registre inventaire 40 pages",
+      "description": "Collection fictive Nacrel. Registre inventaire 40 pages. Conditionnements disponibles PIECE / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "BOX"
+      ]
+    },
+    {
+      "id": "83f85b0b-2483-5544-bbab-fb56279d1a1c",
+      "sku": "P2D-122",
+      "name": "Registre inventaire 60 pages",
+      "description": "Collection fictive Nacrel. Registre inventaire 60 pages. Conditionnements disponibles PIECE / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "BOX"
+      ]
+    },
+    {
+      "id": "727f61cd-2900-50d8-902b-dfcbb7ddf97b",
+      "sku": "P2D-123",
+      "name": "Registre inventaire 80 pages",
+      "description": "Collection fictive Nacrel. Registre inventaire 80 pages. Conditionnements disponibles PIECE / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "BOX"
+      ]
+    },
+    {
+      "id": "d2bf6337-ab85-5c32-944c-88ffa8ced108",
+      "sku": "P2D-124",
+      "name": "Registre inventaire 120 pages",
+      "description": "Collection fictive Nacrel. Registre inventaire 120 pages. Conditionnements disponibles PIECE / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "BOX"
+      ]
+    },
+    {
+      "id": "fbd3b673-79f0-578f-82b2-858e900b3bb2",
+      "sku": "P2D-131",
+      "name": "Pince à dessin 8 mm",
+      "description": "Collection fictive Nacrel. Pince à dessin 8 mm. Conditionnements disponibles BOX / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "1c58b212-1a6e-545a-9c6f-d065b7268681",
+      "sku": "P2D-132",
+      "name": "Pince à dessin 12 mm",
+      "description": "Collection fictive Nacrel. Pince à dessin 12 mm. Conditionnements disponibles BOX / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "950c49e2-62d8-54de-bc63-8103a4d73893",
+      "sku": "P2D-133",
+      "name": "Pince à dessin 18 mm",
+      "description": "Collection fictive Nacrel. Pince à dessin 18 mm. Conditionnements disponibles BOX / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "cb923cdd-120f-5191-9207-6b09dcffb220",
+      "sku": "P2D-134",
+      "name": "Pince à dessin 24 mm",
+      "description": "Collection fictive Nacrel. Pince à dessin 24 mm. Conditionnements disponibles BOX / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "a82c812d-fa0b-54e2-86a8-3b044ab7bed5",
+      "sku": "P2D-141",
+      "name": "Ruban masquage 8 mm",
+      "description": "Collection fictive Nacrel. Ruban masquage 8 mm. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "b06317a1-f27a-5a98-8557-3623b0a4759e",
+      "sku": "P2D-142",
+      "name": "Ruban masquage 12 mm",
+      "description": "Collection fictive Nacrel. Ruban masquage 12 mm. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "2f3a5d0e-ba70-5f42-96e8-cf8bb5ae4fb9",
+      "sku": "P2D-143",
+      "name": "Ruban masquage 18 mm",
+      "description": "Collection fictive Nacrel. Ruban masquage 18 mm. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "9a389d35-b10c-56e9-a153-257c3d51f16d",
+      "sku": "P2D-144",
+      "name": "Ruban masquage 24 mm",
+      "description": "Collection fictive Nacrel. Ruban masquage 24 mm. Conditionnements disponibles PACK / CARTON.",
+      "brand": "Nacrel",
+      "packs": [
+        "PACK",
+        "CARTON"
+      ]
+    },
+    {
+      "id": "7ad36e23-6830-58f8-ab7a-237715afb88a",
+      "sku": "P2D-151",
+      "name": "Perforatrice ronde 8 mm",
+      "description": "Collection fictive Nacrel. Perforatrice ronde 8 mm. Conditionnements disponibles PIECE / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "BOX"
+      ]
+    },
+    {
+      "id": "4137f895-62f4-5898-8d17-36c1a228f15b",
+      "sku": "P2D-152",
+      "name": "Perforatrice ronde 12 mm",
+      "description": "Collection fictive Nacrel. Perforatrice ronde 12 mm. Conditionnements disponibles PIECE / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "BOX"
+      ]
+    },
+    {
+      "id": "f3deb201-3477-5414-bf67-3adf13075d97",
+      "sku": "P2D-153",
+      "name": "Perforatrice ronde 18 mm",
+      "description": "Collection fictive Nacrel. Perforatrice ronde 18 mm. Conditionnements disponibles PIECE / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "BOX"
+      ]
+    },
+    {
+      "id": "e8d7b676-7e41-5eb0-b78b-f8d1f22899a3",
+      "sku": "P2D-154",
+      "name": "Perforatrice ronde 24 mm",
+      "description": "Collection fictive Nacrel. Perforatrice ronde 24 mm. Conditionnements disponibles PIECE / BOX.",
+      "brand": "Nacrel",
+      "packs": [
+        "PIECE",
+        "BOX"
+      ]
+    },
+    {
+      "id": "3aee7cd4-c039-5565-babb-f81d74b194b9",
+      "sku": "P2D-161",
+      "name": "Bâton colle 8 mm",
+      "description": "Collection fictive Nacrel. Bâton colle 8 mm. Conditionnements disponibles BOX / CARTON / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "CARTON",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "b52c9dae-d532-580f-8262-9616e1cd457b",
+      "sku": "P2D-162",
+      "name": "Bâton colle 12 mm",
+      "description": "Collection fictive Nacrel. Bâton colle 12 mm. Conditionnements disponibles BOX / CARTON / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "CARTON",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "2b3b0ec0-9f2b-5b1d-81f3-be8ab5ba5b65",
+      "sku": "P2D-163",
+      "name": "Bâton colle 18 mm",
+      "description": "Collection fictive Nacrel. Bâton colle 18 mm. Conditionnements disponibles BOX / CARTON / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "CARTON",
+        "PIECE"
+      ]
+    },
+    {
+      "id": "cadad4fd-56e1-5c96-ba22-d06cfdb5c6d6",
+      "sku": "P2D-164",
+      "name": "Bâton colle 24 mm",
+      "description": "Collection fictive Nacrel. Bâton colle 24 mm. Conditionnements disponibles BOX / CARTON / PIECE.",
+      "brand": "Nacrel",
+      "packs": [
+        "BOX",
+        "CARTON",
+        "PIECE"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "original": "قلم جل أزرق",
+      "product_id": "0bf67c1f-6ef8-5a78-a225-49875105026c",
+      "supplier_id": null
+    },
+    {
+      "original": "stilo jell zreq",
+      "product_id": "0bf67c1f-6ef8-5a78-a225-49875105026c",
+      "supplier_id": null
+    },
+    {
+      "original": "stylo جل أزرق",
+      "product_id": "0bf67c1f-6ef8-5a78-a225-49875105026c",
+      "supplier_id": null
+    },
+    {
+      "original": "قلم جل أحمر",
+      "product_id": "0a032087-0eec-5865-8913-1da69b16f9b3",
+      "supplier_id": null
+    },
+    {
+      "original": "stilo jell 7mer",
+      "product_id": "0a032087-0eec-5865-8913-1da69b16f9b3",
+      "supplier_id": null
+    },
+    {
+      "original": "stylo جل rouge",
+      "product_id": "0a032087-0eec-5865-8913-1da69b16f9b3",
+      "supplier_id": null
+    },
+    {
+      "original": "قلم جل أسود",
+      "product_id": "fe0f9162-ce51-5ba1-873a-5a5e5f0ab7b5",
+      "supplier_id": null
+    },
+    {
+      "original": "stilo jell k7el",
+      "product_id": "fe0f9162-ce51-5ba1-873a-5a5e5f0ab7b5",
+      "supplier_id": null
+    },
+    {
+      "original": "stylo جل أسود",
+      "product_id": "fe0f9162-ce51-5ba1-873a-5a5e5f0ab7b5",
+      "supplier_id": null
+    },
+    {
+      "original": "قلم جل أخضر",
+      "product_id": "d8688e78-a8b5-5fb9-9d55-7e562c6447d6",
+      "supplier_id": null
+    },
+    {
+      "original": "stilo jell khder",
+      "product_id": "d8688e78-a8b5-5fb9-9d55-7e562c6447d6",
+      "supplier_id": null
+    },
+    {
+      "original": "stylo جل vert",
+      "product_id": "d8688e78-a8b5-5fb9-9d55-7e562c6447d6",
+      "supplier_id": null
+    },
+    {
+      "original": "قلم فرشاة أزرق",
+      "product_id": "6dfe60cc-c3d4-5213-9f7e-961c1823c0dc",
+      "supplier_id": null
+    },
+    {
+      "original": "feutre dyal rasm zreq",
+      "product_id": "6dfe60cc-c3d4-5213-9f7e-961c1823c0dc",
+      "supplier_id": null
+    },
+    {
+      "original": "feutre فرشاة أزرق",
+      "product_id": "6dfe60cc-c3d4-5213-9f7e-961c1823c0dc",
+      "supplier_id": null
+    },
+    {
+      "original": "قلم فرشاة أحمر",
+      "product_id": "1fca48a8-db31-5ad8-9f16-4f877eec818c",
+      "supplier_id": null
+    },
+    {
+      "original": "feutre dyal rasm 7mer",
+      "product_id": "1fca48a8-db31-5ad8-9f16-4f877eec818c",
+      "supplier_id": null
+    },
+    {
+      "original": "feutre فرشاة rouge",
+      "product_id": "1fca48a8-db31-5ad8-9f16-4f877eec818c",
+      "supplier_id": null
+    },
+    {
+      "original": "قلم فرشاة أسود",
+      "product_id": "9d41ea1a-c0be-54d9-8c46-13674b565c1b",
+      "supplier_id": null
+    },
+    {
+      "original": "feutre dyal rasm k7el",
+      "product_id": "9d41ea1a-c0be-54d9-8c46-13674b565c1b",
+      "supplier_id": null
+    },
+    {
+      "original": "feutre فرشاة أسود",
+      "product_id": "9d41ea1a-c0be-54d9-8c46-13674b565c1b",
+      "supplier_id": null
+    },
+    {
+      "original": "قلم فرشاة أخضر",
+      "product_id": "e963bbc8-0f3c-54ae-bfcd-af615084782c",
+      "supplier_id": null
+    },
+    {
+      "original": "feutre dyal rasm khder",
+      "product_id": "e963bbc8-0f3c-54ae-bfcd-af615084782c",
+      "supplier_id": null
+    },
+    {
+      "original": "feutre فرشاة vert",
+      "product_id": "e963bbc8-0f3c-54ae-bfcd-af615084782c",
+      "supplier_id": null
+    },
+    {
+      "original": "طبشور زيتي أزرق",
+      "product_id": "1180c4a9-d80c-54e8-90bc-d6efc353d75b",
+      "supplier_id": null
+    },
+    {
+      "original": "tbachir zit zreq",
+      "product_id": "1180c4a9-d80c-54e8-90bc-d6efc353d75b",
+      "supplier_id": null
+    },
+    {
+      "original": "craie زيتية أزرق",
+      "product_id": "1180c4a9-d80c-54e8-90bc-d6efc353d75b",
+      "supplier_id": null
+    },
+    {
+      "original": "طبشور زيتي أحمر",
+      "product_id": "dde8ec2c-9a60-5ad9-ae7c-b89f6a7c9f95",
+      "supplier_id": null
+    },
+    {
+      "original": "tbachir zit 7mer",
+      "product_id": "dde8ec2c-9a60-5ad9-ae7c-b89f6a7c9f95",
+      "supplier_id": null
+    },
+    {
+      "original": "craie زيتية rouge",
+      "product_id": "dde8ec2c-9a60-5ad9-ae7c-b89f6a7c9f95",
+      "supplier_id": null
+    },
+    {
+      "original": "طبشور زيتي أسود",
+      "product_id": "af148e4b-e409-5ab4-903c-d2e6aeec86f1",
+      "supplier_id": null
+    },
+    {
+      "original": "tbachir zit k7el",
+      "product_id": "af148e4b-e409-5ab4-903c-d2e6aeec86f1",
+      "supplier_id": null
+    },
+    {
+      "original": "craie زيتية أسود",
+      "product_id": "af148e4b-e409-5ab4-903c-d2e6aeec86f1",
+      "supplier_id": null
+    },
+    {
+      "original": "طبشور زيتي أخضر",
+      "product_id": "0705870c-c470-5e45-8141-7c71ee94e1ad",
+      "supplier_id": null
+    },
+    {
+      "original": "tbachir zit khder",
+      "product_id": "0705870c-c470-5e45-8141-7c71ee94e1ad",
+      "supplier_id": null
+    },
+    {
+      "original": "craie زيتية vert",
+      "product_id": "0705870c-c470-5e45-8141-7c71ee94e1ad",
+      "supplier_id": null
+    },
+    {
+      "original": "ألوان غواش أزرق",
+      "product_id": "f0a3f53b-d8d0-556e-bc42-1c1f8541a624",
+      "supplier_id": null
+    },
+    {
+      "original": "sbaga gouach zreq",
+      "product_id": "f0a3f53b-d8d0-556e-bc42-1c1f8541a624",
+      "supplier_id": null
+    },
+    {
+      "original": "gouache للرسم أزرق",
+      "product_id": "f0a3f53b-d8d0-556e-bc42-1c1f8541a624",
+      "supplier_id": null
+    },
+    {
+      "original": "ألوان غواش أحمر",
+      "product_id": "5be67f8e-7f43-5694-a8a4-c5dca477c67b",
+      "supplier_id": null
+    },
+    {
+      "original": "sbaga gouach 7mer",
+      "product_id": "5be67f8e-7f43-5694-a8a4-c5dca477c67b",
+      "supplier_id": null
+    },
+    {
+      "original": "gouache للرسم rouge",
+      "product_id": "5be67f8e-7f43-5694-a8a4-c5dca477c67b",
+      "supplier_id": null
+    },
+    {
+      "original": "ألوان غواش أسود",
+      "product_id": "ae16ceb2-10e2-5ea4-b342-c48485add286",
+      "supplier_id": null
+    },
+    {
+      "original": "sbaga gouach k7el",
+      "product_id": "ae16ceb2-10e2-5ea4-b342-c48485add286",
+      "supplier_id": null
+    },
+    {
+      "original": "gouache للرسم أسود",
+      "product_id": "ae16ceb2-10e2-5ea4-b342-c48485add286",
+      "supplier_id": null
+    },
+    {
+      "original": "ألوان غواش أخضر",
+      "product_id": "9b312a29-1bda-54da-b33a-a74441131f56",
+      "supplier_id": null
+    },
+    {
+      "original": "sbaga gouach khder",
+      "product_id": "9b312a29-1bda-54da-b33a-a74441131f56",
+      "supplier_id": null
+    },
+    {
+      "original": "gouache للرسم vert",
+      "product_id": "9b312a29-1bda-54da-b33a-a74441131f56",
+      "supplier_id": null
+    },
+    {
+      "original": "ملصق لاصق أ٣",
+      "product_id": "78e6b742-a78c-5740-8eac-270439714dfe",
+      "supplier_id": null
+    },
+    {
+      "original": "etiketa las9a A3",
+      "product_id": "78e6b742-a78c-5740-8eac-270439714dfe",
+      "supplier_id": null
+    },
+    {
+      "original": "étiquette لاصقة A3",
+      "product_id": "78e6b742-a78c-5740-8eac-270439714dfe",
+      "supplier_id": null
+    },
+    {
+      "original": "ملصق لاصق أ٤",
+      "product_id": "d444a185-0964-512c-862e-a92c66598908",
+      "supplier_id": null
+    },
+    {
+      "original": "etiketa las9a A4",
+      "product_id": "d444a185-0964-512c-862e-a92c66598908",
+      "supplier_id": null
+    },
+    {
+      "original": "étiquette لاصقة A4",
+      "product_id": "d444a185-0964-512c-862e-a92c66598908",
+      "supplier_id": null
+    },
+    {
+      "original": "ملصق لاصق أ٥",
+      "product_id": "a7436a18-85df-5054-9aa4-b15955310d2d",
+      "supplier_id": null
+    },
+    {
+      "original": "etiketa las9a A5",
+      "product_id": "a7436a18-85df-5054-9aa4-b15955310d2d",
+      "supplier_id": null
+    },
+    {
+      "original": "étiquette لاصقة A5",
+      "product_id": "a7436a18-85df-5054-9aa4-b15955310d2d",
+      "supplier_id": null
+    },
+    {
+      "original": "ملصق لاصق أ٦",
+      "product_id": "c5f7ce54-9636-52ef-baa9-5262ba6a2f71",
+      "supplier_id": null
+    },
+    {
+      "original": "etiketa las9a A6",
+      "product_id": "c5f7ce54-9636-52ef-baa9-5262ba6a2f71",
+      "supplier_id": null
+    },
+    {
+      "original": "étiquette لاصقة A6",
+      "product_id": "c5f7ce54-9636-52ef-baa9-5262ba6a2f71",
+      "supplier_id": null
+    },
+    {
+      "original": "حافظة كرافت أ٣",
+      "product_id": "bb233ae3-3605-53e7-8848-200f49ede26f",
+      "supplier_id": null
+    },
+    {
+      "original": "pochita kraft A3",
+      "product_id": "bb233ae3-3605-53e7-8848-200f49ede26f",
+      "supplier_id": null
+    },
+    {
+      "original": "pochette كرافت A3",
+      "product_id": "bb233ae3-3605-53e7-8848-200f49ede26f",
+      "supplier_id": null
+    },
+    {
+      "original": "حافظة كرافت أ٤",
+      "product_id": "210cdb00-c694-54a3-8d12-f91d5c35ef05",
+      "supplier_id": null
+    },
+    {
+      "original": "pochita kraft A4",
+      "product_id": "210cdb00-c694-54a3-8d12-f91d5c35ef05",
+      "supplier_id": null
+    },
+    {
+      "original": "pochette كرافت A4",
+      "product_id": "210cdb00-c694-54a3-8d12-f91d5c35ef05",
+      "supplier_id": null
+    },
+    {
+      "original": "حافظة كرافت أ٥",
+      "product_id": "d9babae3-e37e-574b-89cf-7a856d2dd7e9",
+      "supplier_id": null
+    },
+    {
+      "original": "pochita kraft A5",
+      "product_id": "d9babae3-e37e-574b-89cf-7a856d2dd7e9",
+      "supplier_id": null
+    },
+    {
+      "original": "pochette كرافت A5",
+      "product_id": "d9babae3-e37e-574b-89cf-7a856d2dd7e9",
+      "supplier_id": null
+    },
+    {
+      "original": "حافظة كرافت أ٦",
+      "product_id": "bede67e8-b910-5bc8-bf96-951f89c22f62",
+      "supplier_id": null
+    },
+    {
+      "original": "pochita kraft A6",
+      "product_id": "bede67e8-b910-5bc8-bf96-951f89c22f62",
+      "supplier_id": null
+    },
+    {
+      "original": "pochette كرافت A6",
+      "product_id": "bede67e8-b910-5bc8-bf96-951f89c22f62",
+      "supplier_id": null
+    },
+    {
+      "original": "ورق ناعم فاخر أ٣",
+      "product_id": "0989a44f-e0f4-5a9e-ab51-24146bd63123",
+      "supplier_id": null
+    },
+    {
+      "original": "wra9 velin A3",
+      "product_id": "0989a44f-e0f4-5a9e-ab51-24146bd63123",
+      "supplier_id": null
+    },
+    {
+      "original": "papier ناعم vélin A3",
+      "product_id": "0989a44f-e0f4-5a9e-ab51-24146bd63123",
+      "supplier_id": null
+    },
+    {
+      "original": "ورق ناعم فاخر أ٤",
+      "product_id": "a0094dc1-eb41-5cdf-b291-2c562b7e1e9f",
+      "supplier_id": null
+    },
+    {
+      "original": "wra9 velin A4",
+      "product_id": "a0094dc1-eb41-5cdf-b291-2c562b7e1e9f",
+      "supplier_id": null
+    },
+    {
+      "original": "papier ناعم vélin A4",
+      "product_id": "a0094dc1-eb41-5cdf-b291-2c562b7e1e9f",
+      "supplier_id": null
+    },
+    {
+      "original": "ورق ناعم فاخر أ٥",
+      "product_id": "b8ae5910-8007-528d-95fd-adbebb0747f0",
+      "supplier_id": null
+    },
+    {
+      "original": "wra9 velin A5",
+      "product_id": "b8ae5910-8007-528d-95fd-adbebb0747f0",
+      "supplier_id": null
+    },
+    {
+      "original": "papier ناعم vélin A5",
+      "product_id": "b8ae5910-8007-528d-95fd-adbebb0747f0",
+      "supplier_id": null
+    },
+    {
+      "original": "ورق ناعم فاخر أ٦",
+      "product_id": "ed5e8e8c-1a79-5562-90d2-c8298b58497d",
+      "supplier_id": null
+    },
+    {
+      "original": "wra9 velin A6",
+      "product_id": "ed5e8e8c-1a79-5562-90d2-c8298b58497d",
+      "supplier_id": null
+    },
+    {
+      "original": "papier ناعم vélin A6",
+      "product_id": "ed5e8e8c-1a79-5562-90d2-c8298b58497d",
+      "supplier_id": null
+    },
+    {
+      "original": "فاصل تبويب أ٣",
+      "product_id": "2b5219e1-00c5-53c6-bee5-29a2124df976",
+      "supplier_id": null
+    },
+    {
+      "original": "fasel onglet A3",
+      "product_id": "2b5219e1-00c5-53c6-bee5-29a2124df976",
+      "supplier_id": null
+    },
+    {
+      "original": "intercalaire تبويب A3",
+      "product_id": "2b5219e1-00c5-53c6-bee5-29a2124df976",
+      "supplier_id": null
+    },
+    {
+      "original": "فاصل تبويب أ٤",
+      "product_id": "9403f0e7-ff27-57e6-a6ae-779b50b75db8",
+      "supplier_id": null
+    },
+    {
+      "original": "fasel onglet A4",
+      "product_id": "9403f0e7-ff27-57e6-a6ae-779b50b75db8",
+      "supplier_id": null
+    },
+    {
+      "original": "intercalaire تبويب A4",
+      "product_id": "9403f0e7-ff27-57e6-a6ae-779b50b75db8",
+      "supplier_id": null
+    },
+    {
+      "original": "فاصل تبويب أ٥",
+      "product_id": "ecfc752a-1202-5c90-87ae-14128528619e",
+      "supplier_id": null
+    },
+    {
+      "original": "fasel onglet A5",
+      "product_id": "ecfc752a-1202-5c90-87ae-14128528619e",
+      "supplier_id": null
+    },
+    {
+      "original": "intercalaire تبويب A5",
+      "product_id": "ecfc752a-1202-5c90-87ae-14128528619e",
+      "supplier_id": null
+    },
+    {
+      "original": "فاصل تبويب أ٦",
+      "product_id": "7522ce3c-9026-5c58-9988-859fb872270f",
+      "supplier_id": null
+    },
+    {
+      "original": "fasel onglet A6",
+      "product_id": "7522ce3c-9026-5c58-9988-859fb872270f",
+      "supplier_id": null
+    },
+    {
+      "original": "intercalaire تبويب A6",
+      "product_id": "7522ce3c-9026-5c58-9988-859fb872270f",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر ألوان مائية ٤٠ صفحة",
+      "product_id": "3f6717fa-ba27-5d26-80ae-41ba30a88ac4",
+      "supplier_id": null
+    },
+    {
+      "original": "daftar dyal lma 40 saf7a",
+      "product_id": "3f6717fa-ba27-5d26-80ae-41ba30a88ac4",
+      "supplier_id": null
+    },
+    {
+      "original": "carnet ألوان مائية 40 صفحة",
+      "product_id": "3f6717fa-ba27-5d26-80ae-41ba30a88ac4",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر ألوان مائية ٦٠ صفحة",
+      "product_id": "ccf38649-cace-5d48-b1d8-b45379887a1d",
+      "supplier_id": null
+    },
+    {
+      "original": "daftar dyal lma 60 saf7a",
+      "product_id": "ccf38649-cace-5d48-b1d8-b45379887a1d",
+      "supplier_id": null
+    },
+    {
+      "original": "carnet ألوان مائية 60 p",
+      "product_id": "ccf38649-cace-5d48-b1d8-b45379887a1d",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر ألوان مائية ٨٠ صفحة",
+      "product_id": "06fe65d0-cd8f-595c-acc1-a4b9950985b8",
+      "supplier_id": null
+    },
+    {
+      "original": "daftar dyal lma 80 saf7a",
+      "product_id": "06fe65d0-cd8f-595c-acc1-a4b9950985b8",
+      "supplier_id": null
+    },
+    {
+      "original": "carnet ألوان مائية 80 صفحة",
+      "product_id": "06fe65d0-cd8f-595c-acc1-a4b9950985b8",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر ألوان مائية ١٢٠ صفحة",
+      "product_id": "5726baa3-5d93-52b8-848d-ab930db369b6",
+      "supplier_id": null
+    },
+    {
+      "original": "daftar dyal lma 120 saf7a",
+      "product_id": "5726baa3-5d93-52b8-848d-ab930db369b6",
+      "supplier_id": null
+    },
+    {
+      "original": "carnet ألوان مائية 120 p",
+      "product_id": "5726baa3-5d93-52b8-848d-ab930db369b6",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر تنقيط ٤٠ صفحة",
+      "product_id": "768eb025-5342-5968-b14e-9532778981b0",
+      "supplier_id": null
+    },
+    {
+      "original": "daftar b no9at 40 saf7a",
+      "product_id": "768eb025-5342-5968-b14e-9532778981b0",
+      "supplier_id": null
+    },
+    {
+      "original": "cahier تنقيط 40 صفحة",
+      "product_id": "768eb025-5342-5968-b14e-9532778981b0",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر تنقيط ٦٠ صفحة",
+      "product_id": "5c3e3807-e045-5fa4-bae3-600f6431ac5b",
+      "supplier_id": null
+    },
+    {
+      "original": "daftar b no9at 60 saf7a",
+      "product_id": "5c3e3807-e045-5fa4-bae3-600f6431ac5b",
+      "supplier_id": null
+    },
+    {
+      "original": "cahier تنقيط 60 p",
+      "product_id": "5c3e3807-e045-5fa4-bae3-600f6431ac5b",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر تنقيط ٨٠ صفحة",
+      "product_id": "df976fe3-b3d4-5272-9f3f-24867f322d1e",
+      "supplier_id": null
+    },
+    {
+      "original": "daftar b no9at 80 saf7a",
+      "product_id": "df976fe3-b3d4-5272-9f3f-24867f322d1e",
+      "supplier_id": null
+    },
+    {
+      "original": "cahier تنقيط 80 صفحة",
+      "product_id": "df976fe3-b3d4-5272-9f3f-24867f322d1e",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر تنقيط ١٢٠ صفحة",
+      "product_id": "28b977b4-9408-50f7-ba86-d1c5e1020755",
+      "supplier_id": null
+    },
+    {
+      "original": "daftar b no9at 120 saf7a",
+      "product_id": "28b977b4-9408-50f7-ba86-d1c5e1020755",
+      "supplier_id": null
+    },
+    {
+      "original": "cahier تنقيط 120 p",
+      "product_id": "28b977b4-9408-50f7-ba86-d1c5e1020755",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر اختزال ٤٠ صفحة",
+      "product_id": "b558d812-b53f-5461-8b7f-7b7a45ea58f1",
+      "supplier_id": null
+    },
+    {
+      "original": "blok ikhtizal 40 saf7a",
+      "product_id": "b558d812-b53f-5461-8b7f-7b7a45ea58f1",
+      "supplier_id": null
+    },
+    {
+      "original": "bloc اختزال 40 صفحة",
+      "product_id": "b558d812-b53f-5461-8b7f-7b7a45ea58f1",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر اختزال ٦٠ صفحة",
+      "product_id": "2ebc8652-e6cf-5be5-aa12-1d8330a2233d",
+      "supplier_id": null
+    },
+    {
+      "original": "blok ikhtizal 60 saf7a",
+      "product_id": "2ebc8652-e6cf-5be5-aa12-1d8330a2233d",
+      "supplier_id": null
+    },
+    {
+      "original": "bloc اختزال 60 p",
+      "product_id": "2ebc8652-e6cf-5be5-aa12-1d8330a2233d",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر اختزال ٨٠ صفحة",
+      "product_id": "cf2f10b3-3fc4-5c11-b7e2-10c65b5e19b8",
+      "supplier_id": null
+    },
+    {
+      "original": "blok ikhtizal 80 saf7a",
+      "product_id": "cf2f10b3-3fc4-5c11-b7e2-10c65b5e19b8",
+      "supplier_id": null
+    },
+    {
+      "original": "bloc اختزال 80 صفحة",
+      "product_id": "cf2f10b3-3fc4-5c11-b7e2-10c65b5e19b8",
+      "supplier_id": null
+    },
+    {
+      "original": "دفتر اختزال ١٢٠ صفحة",
+      "product_id": "23d42e9d-cf1f-5f4f-bf49-b340532aa4db",
+      "supplier_id": null
+    },
+    {
+      "original": "blok ikhtizal 120 saf7a",
+      "product_id": "23d42e9d-cf1f-5f4f-bf49-b340532aa4db",
+      "supplier_id": null
+    },
+    {
+      "original": "bloc اختزال 120 p",
+      "product_id": "23d42e9d-cf1f-5f4f-bf49-b340532aa4db",
+      "supplier_id": null
+    },
+    {
+      "original": "سجل الجرد ٤٠ صفحة",
+      "product_id": "ddb9541e-bd6e-59d9-96d7-771b7ee621d8",
+      "supplier_id": null
+    },
+    {
+      "original": "sijil dyal jerd 40 saf7a",
+      "product_id": "ddb9541e-bd6e-59d9-96d7-771b7ee621d8",
+      "supplier_id": null
+    },
+    {
+      "original": "registre الجرد 40 صفحة",
+      "product_id": "ddb9541e-bd6e-59d9-96d7-771b7ee621d8",
+      "supplier_id": null
+    },
+    {
+      "original": "سجل الجرد ٦٠ صفحة",
+      "product_id": "83f85b0b-2483-5544-bbab-fb56279d1a1c",
+      "supplier_id": null
+    },
+    {
+      "original": "sijil dyal jerd 60 saf7a",
+      "product_id": "83f85b0b-2483-5544-bbab-fb56279d1a1c",
+      "supplier_id": null
+    },
+    {
+      "original": "registre الجرد 60 p",
+      "product_id": "83f85b0b-2483-5544-bbab-fb56279d1a1c",
+      "supplier_id": null
+    },
+    {
+      "original": "سجل الجرد ٨٠ صفحة",
+      "product_id": "727f61cd-2900-50d8-902b-dfcbb7ddf97b",
+      "supplier_id": null
+    },
+    {
+      "original": "sijil dyal jerd 80 saf7a",
+      "product_id": "727f61cd-2900-50d8-902b-dfcbb7ddf97b",
+      "supplier_id": null
+    },
+    {
+      "original": "registre الجرد 80 صفحة",
+      "product_id": "727f61cd-2900-50d8-902b-dfcbb7ddf97b",
+      "supplier_id": null
+    },
+    {
+      "original": "سجل الجرد ١٢٠ صفحة",
+      "product_id": "d2bf6337-ab85-5c32-944c-88ffa8ced108",
+      "supplier_id": null
+    },
+    {
+      "original": "sijil dyal jerd 120 saf7a",
+      "product_id": "d2bf6337-ab85-5c32-944c-88ffa8ced108",
+      "supplier_id": null
+    },
+    {
+      "original": "registre الجرد 120 p",
+      "product_id": "d2bf6337-ab85-5c32-944c-88ffa8ced108",
+      "supplier_id": null
+    },
+    {
+      "original": "مشبك رسم ٨ ملم",
+      "product_id": "fbd3b673-79f0-578f-82b2-858e900b3bb2",
+      "supplier_id": null
+    },
+    {
+      "original": "pinssa rasm 8 mm",
+      "product_id": "fbd3b673-79f0-578f-82b2-858e900b3bb2",
+      "supplier_id": null
+    },
+    {
+      "original": "pince للرسم 8 ملم",
+      "product_id": "fbd3b673-79f0-578f-82b2-858e900b3bb2",
+      "supplier_id": null
+    },
+    {
+      "original": "مشبك رسم ١٢ ملم",
+      "product_id": "1c58b212-1a6e-545a-9c6f-d065b7268681",
+      "supplier_id": null
+    },
+    {
+      "original": "pinssa rasm 12 mm",
+      "product_id": "1c58b212-1a6e-545a-9c6f-d065b7268681",
+      "supplier_id": null
+    },
+    {
+      "original": "pince للرسم 12 ملم",
+      "product_id": "1c58b212-1a6e-545a-9c6f-d065b7268681",
+      "supplier_id": null
+    },
+    {
+      "original": "مشبك رسم ١٨ ملم",
+      "product_id": "950c49e2-62d8-54de-bc63-8103a4d73893",
+      "supplier_id": null
+    },
+    {
+      "original": "pinssa rasm 18 mm",
+      "product_id": "950c49e2-62d8-54de-bc63-8103a4d73893",
+      "supplier_id": null
+    },
+    {
+      "original": "pince للرسم 18 ملم",
+      "product_id": "950c49e2-62d8-54de-bc63-8103a4d73893",
+      "supplier_id": null
+    },
+    {
+      "original": "مشبك رسم ٢٤ ملم",
+      "product_id": "cb923cdd-120f-5191-9207-6b09dcffb220",
+      "supplier_id": null
+    },
+    {
+      "original": "pinssa rasm 24 mm",
+      "product_id": "cb923cdd-120f-5191-9207-6b09dcffb220",
+      "supplier_id": null
+    },
+    {
+      "original": "pince للرسم 24 ملم",
+      "product_id": "cb923cdd-120f-5191-9207-6b09dcffb220",
+      "supplier_id": null
+    },
+    {
+      "original": "شريط تغطية ٨ ملم",
+      "product_id": "a82c812d-fa0b-54e2-86a8-3b044ab7bed5",
+      "supplier_id": null
+    },
+    {
+      "original": "ruban dyal taghtiya 8 mm",
+      "product_id": "a82c812d-fa0b-54e2-86a8-3b044ab7bed5",
+      "supplier_id": null
+    },
+    {
+      "original": "ruban تغطية 8 ملم",
+      "product_id": "a82c812d-fa0b-54e2-86a8-3b044ab7bed5",
+      "supplier_id": null
+    },
+    {
+      "original": "شريط تغطية ١٢ ملم",
+      "product_id": "b06317a1-f27a-5a98-8557-3623b0a4759e",
+      "supplier_id": null
+    },
+    {
+      "original": "ruban dyal taghtiya 12 mm",
+      "product_id": "b06317a1-f27a-5a98-8557-3623b0a4759e",
+      "supplier_id": null
+    },
+    {
+      "original": "ruban تغطية 12 ملم",
+      "product_id": "b06317a1-f27a-5a98-8557-3623b0a4759e",
+      "supplier_id": null
+    },
+    {
+      "original": "شريط تغطية ١٨ ملم",
+      "product_id": "2f3a5d0e-ba70-5f42-96e8-cf8bb5ae4fb9",
+      "supplier_id": null
+    },
+    {
+      "original": "ruban dyal taghtiya 18 mm",
+      "product_id": "2f3a5d0e-ba70-5f42-96e8-cf8bb5ae4fb9",
+      "supplier_id": null
+    },
+    {
+      "original": "ruban تغطية 18 ملم",
+      "product_id": "2f3a5d0e-ba70-5f42-96e8-cf8bb5ae4fb9",
+      "supplier_id": null
+    },
+    {
+      "original": "شريط تغطية ٢٤ ملم",
+      "product_id": "9a389d35-b10c-56e9-a153-257c3d51f16d",
+      "supplier_id": null
+    },
+    {
+      "original": "ruban dyal taghtiya 24 mm",
+      "product_id": "9a389d35-b10c-56e9-a153-257c3d51f16d",
+      "supplier_id": null
+    },
+    {
+      "original": "ruban تغطية 24 ملم",
+      "product_id": "9a389d35-b10c-56e9-a153-257c3d51f16d",
+      "supplier_id": null
+    },
+    {
+      "original": "مثقاب دائري ٨ ملم",
+      "product_id": "7ad36e23-6830-58f8-ab7a-237715afb88a",
+      "supplier_id": null
+    },
+    {
+      "original": "mte9ba mdawra 8 mm",
+      "product_id": "7ad36e23-6830-58f8-ab7a-237715afb88a",
+      "supplier_id": null
+    },
+    {
+      "original": "perforatrice دائرية 8 ملم",
+      "product_id": "7ad36e23-6830-58f8-ab7a-237715afb88a",
+      "supplier_id": null
+    },
+    {
+      "original": "مثقاب دائري ١٢ ملم",
+      "product_id": "4137f895-62f4-5898-8d17-36c1a228f15b",
+      "supplier_id": null
+    },
+    {
+      "original": "mte9ba mdawra 12 mm",
+      "product_id": "4137f895-62f4-5898-8d17-36c1a228f15b",
+      "supplier_id": null
+    },
+    {
+      "original": "perforatrice دائرية 12 ملم",
+      "product_id": "4137f895-62f4-5898-8d17-36c1a228f15b",
+      "supplier_id": null
+    },
+    {
+      "original": "مثقاب دائري ١٨ ملم",
+      "product_id": "f3deb201-3477-5414-bf67-3adf13075d97",
+      "supplier_id": null
+    },
+    {
+      "original": "mte9ba mdawra 18 mm",
+      "product_id": "f3deb201-3477-5414-bf67-3adf13075d97",
+      "supplier_id": null
+    },
+    {
+      "original": "perforatrice دائرية 18 ملم",
+      "product_id": "f3deb201-3477-5414-bf67-3adf13075d97",
+      "supplier_id": null
+    },
+    {
+      "original": "مثقاب دائري ٢٤ ملم",
+      "product_id": "e8d7b676-7e41-5eb0-b78b-f8d1f22899a3",
+      "supplier_id": null
+    },
+    {
+      "original": "mte9ba mdawra 24 mm",
+      "product_id": "e8d7b676-7e41-5eb0-b78b-f8d1f22899a3",
+      "supplier_id": null
+    },
+    {
+      "original": "perforatrice دائرية 24 ملم",
+      "product_id": "e8d7b676-7e41-5eb0-b78b-f8d1f22899a3",
+      "supplier_id": null
+    },
+    {
+      "original": "عصا غراء ٨ ملم",
+      "product_id": "3aee7cd4-c039-5565-babb-f81d74b194b9",
+      "supplier_id": null
+    },
+    {
+      "original": "stick dyal lghra 8 mm",
+      "product_id": "3aee7cd4-c039-5565-babb-f81d74b194b9",
+      "supplier_id": null
+    },
+    {
+      "original": "bâton غراء 8 ملم",
+      "product_id": "3aee7cd4-c039-5565-babb-f81d74b194b9",
+      "supplier_id": null
+    },
+    {
+      "original": "عصا غراء ١٢ ملم",
+      "product_id": "b52c9dae-d532-580f-8262-9616e1cd457b",
+      "supplier_id": null
+    },
+    {
+      "original": "stick dyal lghra 12 mm",
+      "product_id": "b52c9dae-d532-580f-8262-9616e1cd457b",
+      "supplier_id": null
+    },
+    {
+      "original": "bâton غراء 12 ملم",
+      "product_id": "b52c9dae-d532-580f-8262-9616e1cd457b",
+      "supplier_id": null
+    },
+    {
+      "original": "عصا غراء ١٨ ملم",
+      "product_id": "2b3b0ec0-9f2b-5b1d-81f3-be8ab5ba5b65",
+      "supplier_id": null
+    },
+    {
+      "original": "stick dyal lghra 18 mm",
+      "product_id": "2b3b0ec0-9f2b-5b1d-81f3-be8ab5ba5b65",
+      "supplier_id": null
+    },
+    {
+      "original": "bâton غراء 18 ملم",
+      "product_id": "2b3b0ec0-9f2b-5b1d-81f3-be8ab5ba5b65",
+      "supplier_id": null
+    },
+    {
+      "original": "عصا غراء ٢٤ ملم",
+      "product_id": "cadad4fd-56e1-5c96-ba22-d06cfdb5c6d6",
+      "supplier_id": null
+    },
+    {
+      "original": "stick dyal lghra 24 mm",
+      "product_id": "cadad4fd-56e1-5c96-ba22-d06cfdb5c6d6",
+      "supplier_id": null
+    },
+    {
+      "original": "bâton غراء 24 ملم",
+      "product_id": "cadad4fd-56e1-5c96-ba22-d06cfdb5c6d6",
+      "supplier_id": null
+    }
+  ],
+  "suppliers": [],
+  "barcodes": [],
+  "references": []
+}

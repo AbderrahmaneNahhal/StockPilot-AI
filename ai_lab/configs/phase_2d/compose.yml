@@ -1,0 +1,89 @@
+name: stockpilot-phase2d
+
+x-lab: &lab
+  image: stockpilot-phase2c1-backend:latest
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: [/tmp]
+  pids_limit: 64
+  cpus: 2
+  mem_limit: 768m
+  networks: [pilot]
+  environment:
+    APP_ENV: test
+    DATABASE_URL: postgresql+psycopg://phase2d@postgres/stockpilot_phase2d_pilot_test
+    CATALOG_ENCODER_URL: http://catalog-encoder:9079
+    PYTHONPATH: /work:/app
+  volumes: &common-mounts
+    - ../../../backend/app:/app/app:ro
+    - ../../../backend/alembic:/app/alembic:ro
+    - ../../../backend/alembic.ini:/app/alembic.ini:ro
+    - ../../phase_2d:/work/ai_lab/phase_2d:ro
+    - ../../scripts:/work/ai_lab/scripts:ro
+    - ../../configs/phase_2d:/work/ai_lab/configs/phase_2d:ro
+    - ../../configs/phase_2b/models.json:/work/ai_lab/configs/phase_2b/models.json:ro
+    - ../../../docs/PHASE_2D_EXPERIMENT_PROTOCOL.md:/work/docs/PHASE_2D_EXPERIMENT_PROTOCOL.md:ro
+    - ../../datasets/synthetic/selective-orders-v1/catalogue.json:/input/catalogue.json:ro
+    - ../../datasets/synthetic/selective-orders-v1/manifest.json:/input/manifest.json:ro
+    - ${PHASE2D_OUTPUT_DIR:-../../../.cache/phase2d}:/output
+
+services:
+  postgres:
+    image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    pull_policy: never
+    environment:
+      POSTGRES_DB: stockpilot_phase2d_pilot_test
+      POSTGRES_USER: phase2d
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs: [/var/lib/postgresql/data]
+    shm_size: 128m
+    cpus: 2
+    mem_limit: 768m
+    networks: [pilot]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "phase2d", "-d", "stockpilot_phase2d_pilot_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  catalog-encoder:
+    image: stockpilot-documents-demo-catalog-encoder:latest
+    pull_policy: never
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    pids_limit: 64
+    cpus: 2
+    mem_limit: 2048m
+    networks: [pilot]
+    volumes:
+      - ../../scripts:/lab/scripts:ro
+      - ../../configs/phase_2b/models.json:/lab/configs/phase_2b/models.json:ro
+      - ../../models/phase_2b/e5:/lab/models/phase_2b/e5:ro
+    command:
+      - python
+      - -c
+      - |
+        import sys
+        sys.path.insert(0, "/lab/scripts")
+        from fetch_retrieval_models import ASSETS, REGISTRY, verify
+        assert all(verify(ASSETS / "e5" / name, *lock) for name, lock in REGISTRY["e5"]["files"].items())
+        from serve_retrieval_encoder import serve
+        serve()
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9079/health', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 25
+
+  lab:
+    <<: *lab
+    profiles: [run]
+    command: [python, -m, ai_lab.phase_2d.database]
+
+networks:
+  pilot:
+    internal: true

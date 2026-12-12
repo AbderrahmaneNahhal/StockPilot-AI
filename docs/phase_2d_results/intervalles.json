@@ -1,0 +1,17 @@
+{
+  "coverage": {
+    "interval": [
+      0.16477272727272727,
+      0.2840909090909091
+    ],
+    "defined_draws": 4000
+  },
+  "critical_risk": {
+    "interval": [
+      0.0,
+      0.16279069767441862
+    ],
+    "defined_draws": 4000
+  },
+  "independence_scope": "conditional_on_frozen_generation_sources_and_catalogue"
+}
