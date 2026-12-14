@@ -1,0 +1,5 @@
+{
+  "http_adapter": "degraded",
+  "local_adapter": "answered",
+  "stock_http": 200
+}

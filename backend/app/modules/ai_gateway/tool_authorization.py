@@ -1,25 +1,53 @@
-"""Boundary for future read-only tool endpoints. No tool is registered here."""
+"""Business ownership of authority, grant consumption, and current permissions."""
 
-from collections.abc import Callable
-from uuid import UUID
+from fastapi import HTTPException
+from sqlalchemy import text
 
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-from sqlalchemy.orm import Session
+from app.modules.auth.permissions import PERMISSIONS, active_session_user
+from packages.contracts.tools_v1 import Resolve
+from packages.interservice.delegation import fingerprint
 
-from app.modules.auth.models import User
-from app.modules.auth.permissions import active_session_user, require
-from packages.interservice.delegation import Delegation, ForbiddenDelegation, TOOL_READ, verify
+PERMISSION = {
+    "catalog.resolve.read": "catalog.read",
+    "catalog.packaging.read": "catalog.read",
+    "stock.available.read": "stocks.read",
+}
+
+CONSUME = text("""
+    INSERT INTO rag_security.tool_uses (grant_id, expires_at, nonces)
+    SELECT :id, to_timestamp(:expires), ARRAY[CAST(:nonce AS uuid)]
+    WHERE to_timestamp(:expires) > clock_timestamp() AND to_timestamp(:proof_expires) > clock_timestamp()
+    ON CONFLICT (grant_id) DO UPDATE
+        SET nonces = array_append(tool_uses.nonces, CAST(:nonce AS uuid))
+        WHERE tool_uses.expires_at > clock_timestamp()
+          AND to_timestamp(:proof_expires) > clock_timestamp()
+          AND cardinality(tool_uses.nonces) < :budget
+          AND NOT CAST(:nonce AS uuid) = ANY(tool_uses.nonces)
+    RETURNING grant_id
+""")
 
 
-READ_PERMISSIONS = {"catalog.packaging.read": "catalog.read", "stock.available.read": "stocks.read"}
+def authorization_epoch(actor):
+    return fingerprint({"role": actor.role, "active": actor.is_active, "version": actor.updated_at.isoformat(),
+                        "permissions": sorted(PERMISSIONS[actor.role]), "policy": "tools.v1"})
 
 
-def authorize_tool_read(session: Session, token: str, key: Ed25519PublicKey, request_id: UUID, body: dict,
-                        consume_once: Callable[[Delegation], bool]) -> User:
-    actor = verify(token, key, TOOL_READ, request_id, body)
-    capability = body.get("capability")
-    permission = READ_PERMISSIONS.get(capability) if isinstance(capability, str) else None
-    if permission is None or not consume_once(actor):
-        raise ForbiddenDelegation()
-    # A future endpoint must additionally authorize the concrete product/location.
-    return require(permission)(active_session_user(session, actor.subject, actor.session))
+def permitted(actor):
+    return tuple(capability for capability, permission in PERMISSION.items() if permission in PERMISSIONS[actor.role])
+
+
+def authorize(session, subject, session_id, epoch, capabilities, data):
+    actor = active_session_user(session, subject, session_id)
+    if authorization_epoch(actor) != epoch:
+        raise HTTPException(403, "authorization_changed")
+    allowed = set(capabilities).intersection(permitted(actor))
+    required = {"catalog.resolve.read"} if isinstance(data, Resolve) else {"catalog.packaging.read", "stock.available.read"}
+    if not allowed.intersection(required) or "catalog.read" not in PERMISSIONS[actor.role]:
+        raise HTTPException(403, "tool_forbidden")
+    return actor, allowed
+
+
+def consume(session, grant, proof):
+    if session.scalar(CONSUME, {"id": grant.jti, "nonce": proof.jti, "expires": grant.exp,
+                                "proof_expires": proof.exp, "budget": grant.budget}) is None:
+        raise HTTPException(409, "call_rejected")

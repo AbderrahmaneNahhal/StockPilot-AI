@@ -1,0 +1,12 @@
+{
+  "isolation": "REPEATABLE READ READ ONLY",
+  "old_pair": [
+    "12",
+    "25"
+  ],
+  "next_pair": [
+    "10",
+    "35"
+  ],
+  "fixtures_restored": true
+}

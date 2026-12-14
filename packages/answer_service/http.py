@@ -32,7 +32,8 @@ class AnswerTransport:
             raise ValueError("Origine du service IA invalide.")
         if not 0 < timeout <= 5 or not 1 <= concurrency <= 8:
             raise ValueError("Budget du client IA hors limites.")
-        self.url = origin.rstrip("/") + ANSWER_PATH
+        self.origin = origin.rstrip("/")
+        self.url = self.origin + ANSWER_PATH
         self.timeout = timeout
         self.slots = BoundedSemaphore(concurrency)
         self.pool = ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="answer-http")
@@ -41,12 +42,37 @@ class AnswerTransport:
     def close(self):
         self.pool.shutdown(wait=False, cancel_futures=True)
 
-    def send(self, request: Request) -> AnswerResponse:
+    def send(self, request: Request, response_type=AnswerResponse):
         with self.opener.open(request, timeout=self.timeout) as response:
             payload = response.read(MAX_REPLY_BYTES + 1)
         if len(payload) > MAX_REPLY_BYTES:
             raise ValueError("Réponse IA trop volumineuse.")
-        return AnswerResponse.model_validate_json(payload)
+        return response_type.model_validate_json(payload)
+
+    def exchange(self, outbound, response_type=None):
+        if not self.slots.acquire(blocking=False):
+            return None, "overloaded"
+        try:
+            args = (outbound,) if response_type is None else (outbound, response_type)
+            pending = self.pool.submit(self.send, *args)
+        except (RuntimeError, ValueError):
+            self.slots.release()
+            return None, "service_unavailable"
+        # A caller timeout does not imply that DNS or transport stopped.
+        pending.add_done_callback(lambda _: self.slots.release())
+        try:
+            return pending.result(timeout=self.timeout), None
+        except TimeoutError:
+            return None, "timeout"
+        except HTTPError as error:
+            with error:
+                return None, "overloaded" if error.code == 429 else "service_unavailable"
+        except URLError as error:
+            return None, "timeout" if isinstance(error.reason, TimeoutError) else "service_unavailable"
+        except (HTTPException, OSError):
+            return None, "service_unavailable"
+        except (ValidationError, ValueError):
+            return None, "invalid_response"
 
 
 class HttpAnswerService:
@@ -60,33 +86,17 @@ class HttpAnswerService:
         def degraded(code):
             return AnswerResponse(request_id=request.request_id, status="degraded", fixture=True, reason=Reason(code=code))
 
-        if not self.transport.slots.acquire(blocking=False):
-            return degraded("overloaded")
         try:
             token = issue(self.key, ANSWER, self.subject, self.session, request.request_id, request.model_dump(mode="json"))
             outbound = Request(self.transport.url, data=request.model_dump_json().encode(), headers={
                 "Authorization": "Bearer " + token, "Content-Type": "application/json",
                 "X-Request-ID": str(request.request_id),
             }, method="POST")
-            pending = self.transport.pool.submit(self.transport.send, outbound)
         except (RuntimeError, ValueError):
-            self.transport.slots.release()
             return degraded("service_unavailable")
-        # A caller timeout does not imply that DNS, transport or inference stopped.
-        pending.add_done_callback(lambda _: self.transport.slots.release())
-        try:
-            result = pending.result(timeout=self.transport.timeout)
-        except TimeoutError:
-            return degraded("timeout")
-        except HTTPError as error:
-            with error:
-                return degraded("overloaded" if error.code == 429 else "service_unavailable")
-        except URLError as error:
-            return degraded("timeout" if isinstance(error.reason, TimeoutError) else "service_unavailable")
-        except (HTTPException, OSError):
-            return degraded("service_unavailable")
-        except (ValidationError, ValueError):
-            return degraded("invalid_response")
+        result, error = self.transport.exchange(outbound)
+        if error:
+            return degraded(error)
         if result.request_id != request.request_id or not result.fixture:
             return degraded("invalid_response")
         return result

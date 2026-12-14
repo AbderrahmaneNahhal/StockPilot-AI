@@ -1,0 +1,4 @@
+{
+  "replay_after_business_restart": 409,
+  "same_nonce_fresh_proof_window": true
+}

@@ -1,0 +1,8 @@
+{
+  "v1_equivalent_cases": 4,
+  "local_verification_ms": {
+    "n": 40,
+    "median": 0.548693999974148,
+    "p95": 0.6501561499760555
+  }
+}

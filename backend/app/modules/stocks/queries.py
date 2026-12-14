@@ -33,6 +33,10 @@ def scope(actor):
     )
 
 
+def available_quantity(saleable, reserved):
+    return saleable - reserved
+
+
 def search(query, q):
     if q:
         query = query.where(product_search(q))
@@ -111,7 +115,7 @@ def stock_page(
             T.target,
         ).outerjoin(T, and_(T.product_id == Product.id, T.location_id == L.id))
     rows = base.subquery()
-    available = rows.c.saleable - rows.c.reserved
+    available = available_quantity(rows.c.saleable, rows.c.reserved)
     query = select(rows)
     if state == "out":
         query = query.where(available == 0)
@@ -131,7 +135,7 @@ def stock_page(
     ).mappings():
         item = dict(row)
         item["physical"] = row["saleable"] + row["damaged"] + row["quarantine"]
-        item["available"] = row["saleable"] - row["reserved"]
+        item["available"] = available_quantity(row["saleable"], row["reserved"])
         item["state"] = (
             "RUPTURE"
             if not item["available"]

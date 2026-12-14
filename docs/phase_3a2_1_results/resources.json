@@ -1,0 +1,55 @@
+{
+  "engine": "12 vCPU 8224186368 octets",
+  "stats": [
+    {
+      "BlockIO": "4.56MB / 0B",
+      "CPUPerc": "16.38%",
+      "Container": "stockpilot-phase3a21-ai-1",
+      "ID": "1438d2d2bc9d",
+      "MemPerc": "21.05%",
+      "MemUsage": "53.89MiB / 256MiB",
+      "Name": "stockpilot-phase3a21-ai-1",
+      "NetIO": "161kB / 161kB",
+      "PIDs": "3"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "23.94%",
+      "Container": "stockpilot-phase3a21-business-1",
+      "ID": "b7bc4684a7cc",
+      "MemPerc": "22.35%",
+      "MemUsage": "85.84MiB / 384MiB",
+      "Name": "stockpilot-phase3a21-business-1",
+      "NetIO": "56.2kB / 76.4kB",
+      "PIDs": "3"
+    },
+    {
+      "BlockIO": "11MB / 0B",
+      "CPUPerc": "0.24%",
+      "Container": "stockpilot-phase3a21-business-local-1",
+      "ID": "7d09b65d8ecf",
+      "MemPerc": "25.40%",
+      "MemUsage": "97.55MiB / 384MiB",
+      "Name": "stockpilot-phase3a21-business-local-1",
+      "NetIO": "131kB / 178kB",
+      "PIDs": "3"
+    },
+    {
+      "BlockIO": "51.4MB / 96.7MB",
+      "CPUPerc": "9.95%",
+      "Container": "stockpilot-phase3a21-postgres-1",
+      "ID": "c3dc6628b94a",
+      "MemPerc": "13.56%",
+      "MemUsage": "104.2MiB / 768MiB",
+      "Name": "stockpilot-phase3a21-postgres-1",
+      "NetIO": "982kB / 906kB",
+      "PIDs": "8"
+    }
+  ],
+  "limits": [
+    "/stockpilot-phase3a21-ai-1 1000000000 268435456 {}",
+    "/stockpilot-phase3a21-business-1 1000000000 402653184 {}",
+    "/stockpilot-phase3a21-business-local-1 1000000000 402653184 {}",
+    "/stockpilot-phase3a21-postgres-1 2000000000 805306368 {}"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "security_http": {
+    "valid_grant": 200,
+    "sequential_replay": 409,
+    "forged_grant": 401,
+    "wrong_audience": 401,
+    "wrong_ai_key": 401,
+    "changed_body": 403,
+    "changed_destination": 403,
+    "changed_proof_destination": 401,
+    "expired": 401,
+    "impersonation": 401,
+    "scope_widening": 403
+  },
+  "concurrent_replay": [
+    200,
+    409
+  ],
+  "concurrent_budget": [
+    200,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409
+  ],
+  "epoch_changed": 403,
+  "revoked_session": 401,
+  "v2_parity_cases": [
+    "answered",
+    "partial",
+    "needs_clarification",
+    "needs_clarification",
+    "insufficient_evidence"
+  ],
+  "scope_hidden": true,
+  "partial_scope": true,
+  "zero_stock": true,
+  "whole_packs": 2,
+  "remainder": "1",
+  "commercial_snapshot_unchanged": true,
+  "tool_path_ms": {
+    "n": 30,
+    "median": 33.71050649997187,
+    "p95": 34.93388109996545
+  },
+  "database_isolation": {
+    "rejected_connections": [
+      {
+        "role": "stockpilot_ai_runtime",
+        "target": "stockpilot",
+        "denied": true
+      },
+      {
+        "role": "stockpilot_ai_migrator",
+        "target": "stockpilot",
+        "denied": true
+      },
+      {
+        "role": "stockpilot_business_runtime",
+        "target": "stockpilot_ai",
+        "denied": true
+      }
+    ],
+    "ai_identity": [
+      "stockpilot_ai",
+      "stockpilot_ai_runtime"
+    ],
+    "ai_owner_no_login": true,
+    "runtime_cannot_create_update_delete_read_expiry_or_use_public_schema": true,
+    "ai_tables": [
+      "ai_security.schema_revision",
+      "ai_security.used_delegations"
+    ],
+    "ai_pgvector_installed": false
+  }
+}

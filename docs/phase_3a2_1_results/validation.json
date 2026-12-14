@@ -1,0 +1,29 @@
+{
+  "baseline": "e9e62db2f8941ddd3ca31fcb7104d5cd08976faa",
+  "published_checkpoint_paths": 56,
+  "historical_sha256_verified": 164,
+  "tests": {
+    "backend_postgresql": {
+      "passed": 56,
+      "skipped": 0,
+      "failures": 0,
+      "warnings": 1
+    },
+    "ai_control_unittest": 4,
+    "ai_laboratory_pytest": 68,
+    "v1_parity": 4,
+    "v2_parity": 5
+  },
+  "recipe": "stockpilot-phase3a21",
+  "recipe_stopped": true,
+  "recipe_volume_retained": "stockpilot-phase3a21_postgres_data",
+  "artifact_sha256": {
+    "full.json": "20b70f9c800e532341ea1e57a9ff5144759700bdbb48d762a1a5c06b4f6bb18b",
+    "snapshot.json": "cd73b52c13604d00424fa3c337acea2464ada61d9d967c6786908addc0328311",
+    "restart.json": "2d36e98f984a5898f177afa38c98ba12c170bbdc66ff9376e47116476c93e65a",
+    "compatibility.json": "c9cc1cf5c12a1c820b1d99cc42aaed5f0e0af9c90ea994b902c3f764c3fec740",
+    "outage.json": "e82a1505b2099629df0eea757605977051f12cb2d17b3235a2bc084281da3f14",
+    "resources.json": "46064bde5faf5621e8b7fba516e24bfa580e3b5f21ed41afe01bfd0873d9f5f4"
+  },
+  "aud11": "open"
+}

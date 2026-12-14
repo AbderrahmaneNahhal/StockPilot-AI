@@ -1,4 +1,3 @@
-from datetime import timedelta
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -73,43 +72,14 @@ def test_gateway_releases_the_only_sql_connection_and_revalidates(monkeypatch, r
     engine.dispose()
 
 
-def test_reverse_profile_rechecks_live_session_and_is_read_only(db, accounts):
+def test_legacy_ai_delegation_cannot_authorize_new_tools():
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-    from app.modules.ai_gateway.tool_authorization import authorize_tool_read
-    from app.modules.auth.models import AuthSession
-    from app.modules.auth.security import now
-    from packages.interservice.delegation import TOOL_READ, ForbiddenDelegation, issue
+    from packages.interservice.delegation import TOOL_READ, InvalidToken, issue
+    from packages.interservice.tools import verify_grant
 
-    user = accounts["users"]["SALES_AGENT"]
-    auth_session = AuthSession(user_id=user.id, expires_at=now() + timedelta(minutes=2),
-                               refresh_hash="fixture", csrf_hash="fixture")
-    db.add(auth_session)
-    db.flush()
-    key = Ed25519PrivateKey.generate()
-    captured = set()
-
-    def consume_once(grant):
-        if grant.token_id in captured:
-            return False
-        captured.add(grant.token_id)
-        return True
-
-    request_id = uuid4()
-    body = {"capability": "stock.available.read", "product_ref": "FIXTURE"}
-
-    def mint(payload=body):
-        return issue(key, TOOL_READ, user.id, auth_session.id, request_id, payload)
-
-    token = mint()
-    assert authorize_tool_read(db, token, key.public_key(), request_id, body, consume_once).id == user.id
-    with pytest.raises(ForbiddenDelegation):
-        authorize_tool_read(db, token, key.public_key(), request_id, body, consume_once)
-    mutation = {**body, "capability": "stock.write"}
-    with pytest.raises(ForbiddenDelegation):
-        authorize_tool_read(db, mint(mutation), key.public_key(), request_id, mutation, consume_once)
-    auth_session.revoked = True
-    db.flush()
-    with pytest.raises(HTTPException) as error:
-        authorize_tool_read(db, mint(), key.public_key(), request_id, body, consume_once)
-    assert error.value.status_code == 401
+    ai = Ed25519PrivateKey.generate()
+    business = Ed25519PrivateKey.generate()
+    token = issue(ai, TOOL_READ, uuid4(), uuid4(), uuid4(), {"capability": "stock.available.read"})
+    with pytest.raises(InvalidToken):
+        verify_grant(token, business.public_key(), ai.public_key())

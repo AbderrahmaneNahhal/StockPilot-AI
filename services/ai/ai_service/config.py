@@ -16,3 +16,5 @@ class Settings(BaseSettings):
     e5_url: AnyHttpUrl | None = None
     llm_url: AnyHttpUrl | None = None
     reranker_url: AnyHttpUrl | None = None
+    tool_origin: AnyHttpUrl | None = None
+    tool_signing_key: Path | None = None
