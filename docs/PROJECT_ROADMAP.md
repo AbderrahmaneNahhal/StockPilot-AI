@@ -8,6 +8,8 @@ d’accès aux données, recette grossiste et calendrier de soutenance.
 
 **10 décembre 2026.** Le pilote synthétique 2D est terminé. La politique logistique reste une référence de laboratoire. La recette attend une couverture et un risque compatibles avec ses critères de passage. [Rapport 2D](PHASE_2D_REPORT.md)
 
+L’architecture C′ valide une séparation progressive entre métier, contrôle IA et inférence. La Phase 3A.0 a corrigé la détention de connexions SQL pendant les appels E5. AUD‑11 reste ouvert après la qualification des fondations 3A.1 en recette fictive. [Décision C′](PHASE_3_ARCHITECTURE_DECISION.md) · [Phase 3A.0](PHASE_3A0_REPORT.md) · [Phase 3A.1](PHASE_3A1_REPORT.md)
+
 ## Socle et points de départ
 
 | Phase | Statut et preuve | Critère de clôture restant |
@@ -38,8 +40,12 @@ Référence de preuve [rapport E2E](PHASE_1B_1C_E2E_REPORT.md) et
 | 2C · Adaptation supervisée | LoRA, dégel partiel, reranking et extraction évalués sur un test synthétique gelé, avec généralisation par familles. | Entraînements locaux et comparaisons livrés. Intégration du modèle spécialisé écartée après application des seuils. | E5 pré-entraîné en recette et confirmation humaine. | Campagne terminée. [Rapport](PHASE_2C_REPORT.md) |
 | 2C.1 · Stabilisation | Remédiation et qualification sur une pile isolée. | Contrat de schéma, médias, ACL, activation, reprise et dossier qualité. | Revue des preuves et quatre décisions séparées. | [Campagne et limites](PHASE_2C1_REPORT.md). |
 | 2D · Calibration et abstention | Pilote synthétique réalisé sur 432 groupes et trois partitions gelées. | Politique expérimentale avec 39/176 acceptations et 3/39 erreurs critiques au test. Résultats par langue, risques et incertitude documentés. | Revue et clarification humaine. | Laboratoire livré. NO-GO recette. Confirmatoire soumis à autorisation distincte. [Rapport](PHASE_2D_REPORT.md) |
-| 3 · RAG sourcé | Priorité académique. Procédures, doc et preuves autorisées, ACL et citations validées. Peut progresser sur documentation pendant collecte photo. | Comparaison extractif/local et distant autorisé au besoin. Cibles E4, aucun accès croisé et valeurs stock issues des services. | Extraits et lectures structurées dans l’interface. | 1–2 semaines |
-| 4 · Assistant à outils | Limité à un cas utile, par exemple expliquer une rupture avec procédure et stocks. Dépend des lectures typées, de 3 et du test E5. | outils bornés, refus d’accès, reprise sans doublon. LangGraph ou MCP restent conditionnels à un usage démontré. | Workflow déterministe ou bouton de lecture métier. | 3–7 jours |
+| 3A.0 · Optimisation AUD‑11 | Recette fictive, mesures appariées et correction de la détention SQL autour d’E5. | Preuves, latence du catalogue et maintien des latences métier sous charge. | Référence existante et repli lexical. | [Rapport](PHASE_3A0_REPORT.md) |
+| 3A.1 · Fondation du service IA et contrats | Contrats versionnés, deux adaptateurs AnswerService, service privé et bases séparées en recette fictive. | Contrats comparés, délégation à usage unique, isolation SQL, saturation et arrêt IA mesurés. | Adaptateur en processus et désactivation de la route. | GO fondations en recette. AUD‑11 ouvert. [Rapport](PHASE_3A1_REPORT.md) |
+| 3A.2 · RAG métier et récupération | Cas conditionnement, disponibilité, retours et clarification. | Baseline extractive sourcée, ACL et valeurs issues des services métier. | Extraits et lectures structurées. | Autorisation distincte et corpus à valider |
+| 3A.3 · RAG génératif et qualification LLM | Comparateurs de génération sur corpus autorisé avec qualification matérielle et linguistique. | Fidélité, citations, latences et coûts comparés à la baseline. | Réponse extractive. | À qualifier |
+| 3B · LangGraph | Graphe déterministe avec clarification, interruption et reprise. | Reprise avec droits actualisés et contrôle des effets. | Workflow déterministe sans reprise longue. | Après contrats et récupération |
+| 3C · MCP | Adaptateur métier en lecture seule avec client dans le service IA. | Outils bornés, authentification, refus et revalidation par objet. | Contrats internes typés. | Après qualification des outils |
 | 5 · Démonstration et évaluation | Préparer la soutenance du module génératif avec étapes 2A, 2B et 3 au niveau validé. | Scripts de mesure, récit action–preuve–correction humaine, métriques et limites, démo reproductible sans exposition de données réelles. | Mode hors ligne sur corpus fictif avec extraits, recherche et revue humaine. | 3–5 jours |
 
 ## Master 2 et évolution métier
@@ -63,8 +69,9 @@ flowchart LR
     A3 --> D["2A · pièces, commandes et revue"]
     A1 --> C["M2.1 · corpus des commandes"]
     D --> V["2B · recherche multimodale"]
-    D --> R["3 · RAG et citations"]
-    R --> G["4 · assistant à outils"]
+    D --> R["3A · AUD-11, fondation, RAG"]
+    R --> G["3B · LangGraph"]
+    G --> MCP["3C · MCP en lecture seule"]
     D --> E["5 · soutenance générative"]
     V --> E
     G -.-> E

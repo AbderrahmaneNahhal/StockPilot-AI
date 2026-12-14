@@ -1,10 +1,15 @@
-import pytest
 from threading import Event
-from sqlalchemy import func, select, text
+from types import SimpleNamespace
+
+import pytest
+from fastapi import HTTPException, Response
+from sqlalchemy import create_engine, func, select, text
+from sqlalchemy.orm import Session
+from sqlalchemy.pool import QueuePool
 
 from app.core.config import get_settings
 from app.modules.catalog.alias_models import ProductAlias
-from app.modules.catalog.hybrid_rank import EncoderUnavailable
+from app.modules.catalog.hybrid_rank import EncoderSaturated, EncoderUnavailable
 from app.modules.catalog.intelligent_search import E5_SPACE, LocalEncoder
 from app.modules.catalog.models import Product, ProductPackaging
 from app.modules.catalog.vector_search import Source, Space, VectorStore, vector_literal
@@ -93,16 +98,18 @@ def test_global_alias_collision_invalidates_combined_and_excludes_ambiguous_alia
     assert "partagé" not in next(source.content for source in text_sources(db, one.id) if source.kind == "combined")
 
 
-@pytest.mark.parametrize("unavailable", [None, TimeoutError, EncoderUnavailable])
+@pytest.mark.parametrize("unavailable", [None, TimeoutError, EncoderUnavailable, EncoderSaturated])
 def test_intelligent_catalog_endpoint_ranks_and_falls_back_without_modifying_stock(api_client, db, auth_headers,
                                                                                    products, monkeypatch, unavailable):
     monkeypatch.setattr(get_settings(), "catalog_encoder_url", "http://catalog-encoder:9079")
     source = [Source("enriched", "enriched", "text", "Boîte de stylos")]
     dense_vector = [1] + [0] * (E5_SPACE.dimensions - 1)
     assert VectorStore(db).publish(products[0].id, E5_SPACE, source, {"enriched": dense_vector}, lambda: source)
+    db.commit()
     before = [db.scalar(select(func.count()).select_from(model)) for model in (Product, StockMovement)]
 
     def encode(_self, values, *, query):
+        assert not db.in_transaction()
         if unavailable:
             raise unavailable()
         return [dense_vector for _ in values]
@@ -117,8 +124,68 @@ def test_intelligent_catalog_endpoint_ranks_and_falls_back_without_modifying_sto
     if unavailable is None:
         assert result["candidates"][0]["retrieval"]["dense"]["source_kind"] == "enriched"
     else:
-        assert result["candidates"] == [] and result["fallback"] in {"encoder_unavailable", "timeout"}
+        assert result["candidates"] == [] and result["fallback"] in {"encoder_unavailable", "timeout", "saturated"}
     assert [db.scalar(select(func.count()).select_from(model)) for model in (Product, StockMovement)] == before
+
+
+@pytest.mark.parametrize(("failure", "fallback", "revoked"), [
+    (None, None, False),
+    (TimeoutError, "timeout", False),
+    (EncoderUnavailable, "encoder_unavailable", False),
+    (EncoderSaturated, "saturated", False),
+    (None, None, True),
+])
+def test_catalog_search_releases_pool_and_refreshes_after_encoding(monkeypatch, failure, fallback, revoked):
+    from app.modules.catalog import intelligent_search, routes
+    from app.modules.catalog.matching import MatchInput
+
+    engine = create_engine("sqlite://", poolclass=QueuePool, pool_size=1, max_overflow=0, pool_timeout=.05)
+    with engine.begin() as connection:
+        connection.execute(text("CREATE TABLE fixture (snapshot INT)"))
+        connection.execute(text("INSERT INTO fixture VALUES (1)"))
+    principal = SimpleNamespace(role="ADMIN")
+    checks = []
+
+    def current_user(session, _credentials):
+        snapshot = session.scalar(text("SELECT snapshot FROM fixture"))
+        checks.append(snapshot)
+        if revoked and snapshot == 2:
+            raise HTTPException(401)
+        return principal
+
+    def build_input(session, query):
+        return MatchInput(query), session.scalar(text("SELECT snapshot FROM fixture"))
+
+    def encode(_self, values, *, query):
+        assert query and values == ["stylo"]
+        assert engine.pool.checkedout() == 0
+        assert not session.in_transaction()
+        # Simulate a concurrent publication using the only physical connection.
+        with engine.begin() as connection:
+            connection.execute(text("UPDATE fixture SET snapshot=2"))
+        if failure:
+            raise failure()
+        return [[1.]]
+
+    monkeypatch.setattr(get_settings(), "catalog_encoder_url", "http://catalog-encoder:9079")
+    monkeypatch.setattr(routes, "current_user", current_user)
+    monkeypatch.setattr(intelligent_search, "catalog_input", build_input)
+    monkeypatch.setattr(intelligent_search, "has_tables", lambda *_args: True)
+    monkeypatch.setattr(intelligent_search, "match", lambda _line, snapshot: {"state": "PROPOSED", "snapshot": snapshot})
+    monkeypatch.setattr(intelligent_search, "combine", lambda _s, _l, snapshot, baseline, _vec: {**baseline, "dense": snapshot})
+    monkeypatch.setattr(LocalEncoder, "text", encode)
+
+    with Session(engine) as session:
+        if revoked:
+            with pytest.raises(HTTPException) as error:
+                routes.search_products(session, Response(), credentials=None, q="stylo")
+            assert error.value.status_code == 401
+        else:
+            answer = routes.search_products(session, Response(), credentials=None, q="stylo")
+            assert answer == {"state": "PROPOSED", "snapshot": 2, **({"fallback": fallback} if fallback else {"dense": 2})}
+    assert checks == [1, 2]
+    assert engine.pool.checkedout() == 0
+    engine.dispose()
 
 
 def test_encoder_deadline_also_bounds_dns_and_rejects_extra_queued_work(monkeypatch):

@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException as TransportError
 from threading import BoundedSemaphore
@@ -77,31 +78,68 @@ class LocalEncoder:
             raise EncoderUnavailable() from error
 
 
+def encoder_origin(line: MatchInput, baseline: dict) -> str:
+    if line.description.strip() and baseline["state"] != "EXACT":
+        return get_settings().catalog_encoder_url
+    return ""
+
+
+def combine(session: Session, line: MatchInput, lexical: PostgresCandidates, baseline: dict, vector: list[float]):
+    dense = VectorStore(session).search(E5_SPACE, vector, kinds=("enriched", "alias"), supplier_id=line.supplier_id)
+    if not dense:
+        return {**baseline, "fallback": "empty_index"}
+    return merge_candidates(line, baseline, {"dense": dense}, lambda ids: load_candidates(session, ids),
+                            lexical.brands(line.description))
+
+
 def intelligent_match(session: Session, line: MatchInput, lexical: PostgresCandidates | None = None):
+    # Transactional callers own their Session, including documentary review locks.
     lexical = lexical or PostgresCandidates(session)
     baseline = match(line, lexical)
-    origin = get_settings().catalog_encoder_url
-    if not origin or not line.description.strip() or baseline["state"] == "EXACT":
+    if not (origin := encoder_origin(line, baseline)):
         return baseline
     if not has_tables(session.connection(), "product_embeddings"):
         return {**baseline, "fallback": "empty_index"}
 
     def retrieve():
-        query = LocalEncoder(origin).text([line.description], query=True)[0]
-        dense = VectorStore(session).search(E5_SPACE, query, kinds=("enriched", "alias"), supplier_id=line.supplier_id)
-        if not dense:
-            return {**baseline, "fallback": "empty_index"}
-        return merge_candidates(line, baseline, {"dense": dense}, lambda ids: load_candidates(session, ids),
-                                lexical.brands(line.description))
+        vector = LocalEncoder(origin).text([line.description], query=True)[0]
+        return combine(session, line, lexical, baseline, vector)
 
     return with_lexical_fallback(baseline, retrieve)
 
 
-def catalog_query(session: Session, query: str):
+def catalog_input(session: Session, query: str) -> tuple[MatchInput, PostgresCandidates]:
     aliases_ready = has_tables(session.connection(), "product_aliases")
     lexical = PostgresCandidates(session, None if aliases_ready else {
         "sku", "barcode", "supplier_reference", "designation", "supplier_designation", "trigram", "terms",
     })
     possible_code = re.fullmatch(r"(?=.*\d)[A-Za-z0-9_./-]{5,64}", query)
     reference = query if possible_code or any(lexical.references(MatchInput(reference=query))) else None
-    return intelligent_match(session, MatchInput(query, reference), lexical)
+    return MatchInput(query, reference), lexical
+
+
+def catalog_query(session: Session, query: str, *, encode: Callable[[str, str], list[float]]):
+    """Use the read endpoint's transaction boundary around encoding."""
+    line, lexical = catalog_input(session, query)
+    origin = get_settings().catalog_encoder_url
+    if not origin or not line.description.strip():
+        return match(line, lexical)
+    # A designation without a reference cannot be EXACT. Build its lexical
+    # result only once, after encoding, using the current catalogue.
+    baseline = match(line, lexical) if line.reference else None
+    if baseline is not None and baseline["state"] == "EXACT":
+        return baseline
+    if not has_tables(session.connection(), "product_embeddings"):
+        return {**(baseline if baseline is not None else match(line, lexical)), "fallback": "empty_index"}
+
+    result = with_lexical_fallback({}, lambda: {"vector": encode(origin, line.description)})
+    # Catalogue or alias changes during HTTP must also be visible in the lexical result.
+    line, lexical = catalog_input(session, query)
+    baseline = match(line, lexical)
+    if baseline["state"] == "EXACT":
+        return baseline
+    if result.get("fallback"):
+        return {**baseline, "fallback": result["fallback"]}
+    if not has_tables(session.connection(), "product_embeddings"):
+        return {**baseline, "fallback": "empty_index"}
+    return combine(session, line, lexical, baseline, result["vector"])

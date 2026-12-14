@@ -1,0 +1,344 @@
+{
+  "$defs": {
+    "BusinessFact": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "packaging",
+            "available_stock"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "product_ref": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Product Ref",
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Amount"
+        },
+        "unit": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "fixture",
+            "business"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "product_ref",
+        "amount",
+        "unit",
+        "origin"
+      ],
+      "title": "BusinessFact",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "excerpt": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "locator",
+        "excerpt"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Clarification": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "field": {
+          "enum": [
+            "product",
+            "packaging",
+            "quantity"
+          ],
+          "title": "Field",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "field"
+      ],
+      "title": "Clarification",
+      "type": "object"
+    },
+    "DocumentSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "revision",
+        "title"
+      ],
+      "title": "DocumentSource",
+      "type": "object"
+    },
+    "Progress": {
+      "additionalProperties": false,
+      "properties": {
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "queued",
+            "retrieving",
+            "generating",
+            "completed",
+            "failed"
+          ],
+          "title": "Stage",
+          "type": "string"
+        },
+        "percent": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Percent"
+        }
+      },
+      "required": [
+        "job_id",
+        "stage"
+      ],
+      "title": "Progress",
+      "type": "object"
+    },
+    "Reason": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "no_evidence",
+            "scope_unavailable",
+            "generation_unavailable",
+            "timeout",
+            "overloaded",
+            "service_unavailable",
+            "invalid_response",
+            "processing_failed"
+          ],
+          "title": "Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "Reason",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "v1",
+      "default": "v1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "answered",
+        "needs_clarification",
+        "insufficient_evidence",
+        "degraded",
+        "pending",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "mode_used": {
+      "anyOf": [
+        {
+          "enum": [
+            "fixture",
+            "extractive",
+            "generative"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mode Used"
+    },
+    "fixture": {
+      "title": "Fixture",
+      "type": "boolean"
+    },
+    "answer": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Answer"
+    },
+    "facts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/BusinessFact"
+      },
+      "maxItems": 20,
+      "title": "Facts",
+      "type": "array"
+    },
+    "sources": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/DocumentSource"
+      },
+      "maxItems": 12,
+      "title": "Sources",
+      "type": "array"
+    },
+    "citations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "maxItems": 24,
+      "title": "Citations",
+      "type": "array"
+    },
+    "clarification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Clarification"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Reason"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "progress": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Progress"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "request_id",
+    "status",
+    "fixture"
+  ],
+  "title": "AnswerResponse",
+  "type": "object"
+}

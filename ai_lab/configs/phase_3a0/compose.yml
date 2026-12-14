@@ -1,0 +1,120 @@
+name: stockpilot-phase3a0
+
+x-runtime: &runtime
+  APP_ENV: test
+  DOCUMENTS_MODE: enabled
+  DOCUMENT_MATCHING_ENABLED: "true"
+  DOCUMENT_ROOT: /app/storage/documents
+  CATALOG_ENCODER_URL: http://catalog-encoder:9079
+  PYTHONPATH: /experiment:/lab:/app:/lab/ai_lab/scripts
+
+services:
+  postgres:
+    image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    pull_policy: never
+    environment:
+      POSTGRES_DB: stockpilot_phase3a0_test
+      POSTGRES_USER: phase3a0
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs: [/var/lib/postgresql/data]
+    shm_size: 128m
+    networks: [pilot]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "phase3a0", "-d", "stockpilot_phase3a0_test"]
+      interval: 2s
+      retries: 20
+
+  backend:
+    image: stockpilot-phase2c1-backend:latest
+    pull_policy: never
+    networks: [pilot]
+    environment:
+      <<: *runtime
+      DATABASE_URL: postgresql+psycopg://phase2c1_api@postgres/stockpilot_phase3a0_test
+      PHASE3A0_RUN: ${PHASE3A0_RUN:-before}
+    volumes:
+      - ${PHASE3A0_APP_DIR:-../../../backend/app}:/app/app:ro
+      - ../../phase_3a0:/experiment:ro
+      - ${PHASE3A0_OUTPUT_DIR:-../../../.cache/phase3a0}:/output
+      - documents:/app/storage/documents
+    command: ["python", "-m", "observe", "api"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=3)"]
+      interval: 2s
+      retries: 20
+
+  document-worker:
+    image: stockpilot-phase2c1-document-worker:latest
+    pull_policy: never
+    networks: [pilot]
+    environment:
+      <<: *runtime
+      DATABASE_URL: postgresql+psycopg://phase2c1_worker@postgres/stockpilot_phase3a0_test
+    volumes:
+      - ../../../backend/app:/app/app:ro
+      - ../../phase_3a0:/experiment:ro
+      - ${PHASE3A0_OUTPUT_DIR:-../../../.cache/phase3a0}:/output
+      - documents:/app/storage/documents
+    cpus: 1
+    mem_limit: 1024m
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    init: true
+    stop_grace_period: 12s
+    command: ["python", "-m", "observe", "worker"]
+
+  catalog-encoder:
+    image: stockpilot-documents-demo-catalog-encoder:latest
+    pull_policy: never
+    networks: [pilot]
+    volumes:
+      - ../../scripts:/lab/scripts:ro
+      - ../../configs/phase_2b:/lab/configs/phase_2b:ro
+      - ../../models/phase_2b/e5:/lab/models/phase_2b/e5:ro
+      - ../../phase_3a0:/experiment:ro
+      - ${PHASE3A0_OUTPUT_DIR:-../../../.cache/phase3a0}:/output
+    environment:
+      PYTHONPATH: /experiment:/lab/scripts
+    cpus: 4
+    mem_limit: 2048m
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    command: ["python", "-m", "observe", "encoder"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9079/health', timeout=3)"]
+      interval: 3s
+      retries: 25
+
+  lab:
+    image: stockpilot-phase2c1-backend:latest
+    pull_policy: never
+    profiles: [run]
+    networks: [pilot]
+    environment:
+      <<: *runtime
+      DATABASE_URL: postgresql+psycopg://phase3a0@postgres/stockpilot_phase3a0_test
+    volumes:
+      - ../../../backend/app:/app/app:ro
+      - ../../../backend/alembic:/app/alembic:ro
+      - ../../../backend/alembic.ini:/app/alembic.ini:ro
+      - ../../phase_3a0:/experiment:ro
+      - ${PHASE3A0_OUTPUT_DIR:-../../../.cache/phase3a0}:/output
+      - ../../../scripts/phase2c1_recipe.py:/lab/scripts/phase2c1_recipe.py:ro
+      - ../../scripts:/lab/ai_lab/scripts:ro
+      - ../../configs/phase_2b/protocol.json:/lab/ai_lab/configs/phase_2b/protocol.json:ro
+      - ../../datasets/synthetic/catalog-matching-v1:/lab/ai_lab/datasets/synthetic/catalog-matching-v1:ro
+      - ../../datasets/synthetic/documents-v1:/fixtures:ro
+    command: ["python", "-m", "campaign", "seed"]
+
+networks:
+  pilot:
+    internal: true
+
+volumes:
+  documents:

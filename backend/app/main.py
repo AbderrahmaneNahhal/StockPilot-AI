@@ -47,6 +47,12 @@ def create_app() -> FastAPI:
     application.add_exception_handler(Exception, unexpected_error_handler)
     application.add_exception_handler(RequestValidationError, validation_error_handler)
     application.include_router(router, prefix="/api/v1")
+    if settings.ai_answer_mode != "disabled":
+        if settings.app_env != "test":
+            raise RuntimeError("La passerelle IA fictive est réservée à la recette.")
+        from app.modules.ai_gateway.routes import answer_router
+
+        application.include_router(answer_router(settings.ai_answer_mode), prefix="/api/v1")
     if settings.documents_mode != "disabled":
         from app.modules.documents.routes import router as documents_router
 

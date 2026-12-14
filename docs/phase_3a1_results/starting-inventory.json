@@ -1,0 +1,116 @@
+{
+  "base": "1318f56a2a93e4e39a6e1d8a6b02c09aab4b96c9",
+  "historical_sha256_verified": 164,
+  "phase_2d": {
+    "manifest_sha256": "726d84ed8261ba47214ec684b8a8625bc38bec96e2c23778a8ccfb2b66b7a505",
+    "policy_sha256": "42add3751a15e2818b2cf49f07e811a4bf327f636c5021044844a48a195017e8",
+    "dataset_files": {
+      "catalogue.json": "abd5437d3bec9f2498d0f8a4561845eb3c788e272a242e665c67166555c449a1",
+      "development.jsonl": "2052ea6d5333d231859222f08550b0daf3e2291a5c22e026ce46564b3b0407d5",
+      "calibration.jsonl": "c9a3c75cac5671e90e883f4cf0672bd2d5257a3ca15cc07d03d324fb88b43aad",
+      "test.jsonl": "8d5bbd89767760cb8638da0469b146db4279996c087e377866af671ebac02d0f"
+    }
+  },
+  "prior_changes": {
+    "backend/app/modules/catalog/intelligent_search.py": {
+      "scope": "phase_3a0",
+      "git_status": " M",
+      "sha256": "b31da3c47f2529e2181f197abccf9839977305de65a4fbf4b62e36c11f92dd15"
+    },
+    "backend/app/modules/catalog/routes.py": {
+      "scope": "phase_3a0",
+      "git_status": " M",
+      "sha256": "c6507c5e499f60862960925a027af1409b3ad7a1ec2886eb829367cc3f613325"
+    },
+    "backend/tests/test_catalog_vectors.py": {
+      "scope": "phase_3a0",
+      "git_status": " M",
+      "sha256": "53e07bb0b02d60b7b669204e385fb85f5020c2b38513d05f9bd18f51817a8c90"
+    },
+    "docs/PROJECT_ROADMAP.md": {
+      "scope": "phase_3a0",
+      "git_status": " M",
+      "sha256": "41973bc5ee9f921147c2d9d24a5500c6ba233c9b82bd0a0de118ab889d734e1f"
+    },
+    "ai_lab/configs/phase_3a0/compose.yml": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "b0f6be5351a6a0f7cde99f1da0f57991cbd895656f79d88ab2200a958676dbcb"
+    },
+    "ai_lab/phase_3a0/campaign.py": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "eb7f0589106f5655c45f81986f1c81470636e8a75b4c9502a8a49a9b6a80d01f"
+    },
+    "ai_lab/phase_3a0/export.py": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "88f7161097632a3bb89197f6242cdb49a40f083088d30501a1e1e40f2fe7d0d5"
+    },
+    "ai_lab/phase_3a0/observe.py": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "592279a46921c2034ba5b4ef959edcdddaecc2206e7647ec48c0450e9c15f346"
+    },
+    "docs/PHASE_3A0_REPORT.md": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "a411dc2f835c665b66fa79be5c64bb10d4322e27de441ce3e97a6d53315255ff"
+    },
+    "docs/PHASE_3_ARCHITECTURE_DECISION.md": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "af6245852f92a39696c587d42ed1813ae66ddf907d1c1d5103a4438ad94bed8e"
+    },
+    "docs/PHASE_3_ARCHITECTURE_MIGRATION_PLAN.md": {
+      "scope": "architecture_study",
+      "git_status": "??",
+      "sha256": "39fcf27e7c63fa423973c2912749a90ee7283124feb89d6299529d0bd0d4b310"
+    },
+    "docs/PHASE_3_ARCHITECTURE_OPTIONS.md": {
+      "scope": "architecture_study",
+      "git_status": "??",
+      "sha256": "d2f2688fc014cb8679b501e2de95a1c80ab2d1b90cb7215d01b027989c2f7b5c"
+    },
+    "docs/PHASE_3_ARCHITECTURE_PROPOSAL.md": {
+      "scope": "architecture_study",
+      "git_status": "??",
+      "sha256": "9cde1c0d358d882085fad1d03053b8036ddd8098604ca4b35dd3e0bc397117f1"
+    },
+    "docs/PHASE_3_ARCHITECTURE_STUDY.md": {
+      "scope": "architecture_study",
+      "git_status": "??",
+      "sha256": "77e2f07e6302444d84ff26acc26126d3a886fb6a6029a518159e1883cbcb7cac"
+    },
+    "docs/phase_3a0_results/README.md": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "8f984ae1954f49f18583819dd9b41040d292bf71106eefbf34147c0d82843381"
+    },
+    "docs/phase_3a0_results/early-release.json": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "6b780c3e0c27b3375228b95ff83344110181a839c4cf62f21add01f96d75a32e"
+    },
+    "docs/phase_3a0_results/execution.json": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "4b3948d1feba752fa5c2cc5f53c294d0baf98cfe3ddf279ed084e8e912b1a884"
+    },
+    "docs/phase_3a0_results/fault.json": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "810c5a0e4c9fb5c333420776aa5032cd060e49f31777fe917a64c4ad9ef0bb48"
+    },
+    "docs/phase_3a0_results/requests.csv": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "df6355dbae4009537d46c3e847dfdd24d610d249e6fbce5960cbcb8e187eb8b1"
+    },
+    "docs/phase_3a0_results/summary.json": {
+      "scope": "phase_3a0",
+      "git_status": "??",
+      "sha256": "47286264a756dbbeea4d5b209515328d5d3bc5fb25cf97f6351a606673a606d6"
+    }
+  }
+}

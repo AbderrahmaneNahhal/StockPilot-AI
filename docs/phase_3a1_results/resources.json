@@ -1,0 +1,59 @@
+{
+    "snapshot":  [
+                     {
+                         "BlockIO":  "0B / 0B",
+                         "CPUPerc":  "0.18%",
+                         "Container":  "stockpilot-phase3a1-ai-1",
+                         "ID":  "cf0c81efc35f",
+                         "MemPerc":  "19.83%",
+                         "MemUsage":  "50.77MiB / 256MiB",
+                         "Name":  "stockpilot-phase3a1-ai-1",
+                         "NetIO":  "532kB / 478kB",
+                         "PIDs":  "3"
+                     },
+                     {
+                         "BlockIO":  "12.5MB / 0B",
+                         "CPUPerc":  "8.07%",
+                         "Container":  "stockpilot-phase3a1-business-1",
+                         "ID":  "02bc294be614",
+                         "MemPerc":  "30.35%",
+                         "MemUsage":  "116.6MiB / 384MiB",
+                         "Name":  "stockpilot-phase3a1-business-1",
+                         "NetIO":  "171kB / 258kB",
+                         "PIDs":  "4"
+                     },
+                     {
+                         "BlockIO":  "0B / 0B",
+                         "CPUPerc":  "17.80%",
+                         "Container":  "stockpilot-phase3a1-business-local-1",
+                         "ID":  "9bfce7188d3f",
+                         "MemPerc":  "25.76%",
+                         "MemUsage":  "98.93MiB / 384MiB",
+                         "Name":  "stockpilot-phase3a1-business-local-1",
+                         "NetIO":  "105kB / 176kB",
+                         "PIDs":  "4"
+                     },
+                     {
+                         "BlockIO":  "51.5MB / 112MB",
+                         "CPUPerc":  "7.20%",
+                         "Container":  "stockpilot-phase3a1-postgres-1",
+                         "ID":  "6529c30822cc",
+                         "MemPerc":  "14.17%",
+                         "MemUsage":  "108.8MiB / 768MiB",
+                         "Name":  "stockpilot-phase3a1-postgres-1",
+                         "NetIO":  "2.62MB / 2.17MB",
+                         "PIDs":  "8"
+                     }
+                 ],
+    "engine":  "12 CPU 8224194560 RAM linux/x86_64",
+    "image_bytes":  [
+                        "sha256:097ebae46d99b510571d411e75906a138b4cd44616f287b6328de268c8cc9b7e 293439101",
+                        "sha256:4a14cb37cf30909ea4a1971ea4eeaf38f415d93f162ca9995904513022fbdbd9 352277739"
+                    ],
+    "container_limits_and_port_bindings":  [
+                                               "/stockpilot-phase3a1-ai-1 sha256:097ebae46d99b510571d411e75906a138b4cd44616f287b6328de268c8cc9b7e 1000000000 268435456 {}",
+                                               "/stockpilot-phase3a1-business-1 sha256:480522634b038bec4e0d6fce1d6fec4a6da669a413d2d343dac31c85f611ed3b 1000000000 402653184 {}",
+                                               "/stockpilot-phase3a1-business-local-1 sha256:480522634b038bec4e0d6fce1d6fec4a6da669a413d2d343dac31c85f611ed3b 1000000000 402653184 {}",
+                                               "/stockpilot-phase3a1-postgres-1 sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd 2000000000 805306368 {}"
+                                           ]
+}

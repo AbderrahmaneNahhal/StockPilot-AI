@@ -1,0 +1,41 @@
+{
+  "gateway": "degraded",
+  "reason": "service_unavailable",
+  "business_ready_http": 200,
+  "business_stock_http": 200,
+  "in_process": "answered",
+  "commercial_state": {
+    "products": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "product_packagings": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "customers": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "suppliers": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "stock_balances": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "stock_operations": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "stock_movements": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "stock_reservations": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ]
+  }
+}

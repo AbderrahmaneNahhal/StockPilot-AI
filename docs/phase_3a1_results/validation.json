@@ -1,0 +1,57 @@
+{
+  "baseline_commit": "1318f56a2a93e4e39a6e1d8a6b02c09aab4b96c9",
+  "compose_project": "stockpilot-phase3a1",
+  "tests": {
+    "ai_control_unittest": {"passed": 4, "failed": 0},
+    "laboratory_regression": {"passed": 68, "failed": 0},
+    "backend_postgresql_regression": {
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "modules": [
+        "tests.test_ai_gateway",
+        "tests.test_auth",
+        "tests.test_catalog_matching",
+        "tests.test_catalog_vectors",
+        "tests.test_phase2c1",
+        "tests.test_stock_integrity"
+      ]
+    },
+    "contract_cases_per_adapter": 4,
+    "paired_fixture_responses_equal": 120,
+    "independent_control_health_and_readiness": true,
+    "locked_environment_pip_check": true,
+    "source_import_boundaries_checked": true
+  },
+  "preservation": {
+    "historical_sha256_matched": 164,
+    "prior_paths": 20,
+    "prior_paths_byte_identical": 19,
+    "prior_path_extended_for_this_phase": "docs/PROJECT_ROADMAP.md",
+    "phase2d_dataset_payloads_matched": 4,
+    "phase2d_manifest_and_policy_matched": true,
+    "phase2d_published_sealed_source_blobs_matched": 35,
+    "phase2d_seal_reproduced_with_crlf": ["backend/app/core/config.py"],
+    "phase2d_source_paths_edited_later_in_workspace": [
+      "backend/app/core/config.py",
+      "backend/app/modules/catalog/intelligent_search.py",
+      "backend/app/modules/catalog/routes.py"
+    ],
+    "git_diff_check": "passed",
+    "git_index_empty": true
+  },
+  "shutdown": {
+    "ai_shutdown_logged": true,
+    "services_stopped": ["ai", "business", "business-local", "postgres"],
+    "retained_volume": "stockpilot-phase3a1_postgres_data"
+  },
+  "artifact_sha256": {
+    "qualification.json": "24391bbdef7c42b1646ea9b4ff953bc260d7c5398f8f768805135bfdb9b5ed92",
+    "outage.json": "66c6a4be7d3cedede47de7cc6180873a6e323da0b193ef73704a579803be1be8",
+    "resources.json": "4bca65800f387ac8c3d27d882d078068d6485487eb024e0ef854848e0d641468",
+    "schema-request.json": "3e08c96386925474c220878dc03b2853f0c9c018d2912f92472614cb54f23de3",
+    "schema-response.json": "685c061d978157f10062dadab0c2b6360eb0f93ceb6d96f81f2802177e91f504"
+  },
+  "aud11": "open"
+}

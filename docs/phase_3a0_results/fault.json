@@ -1,0 +1,25 @@
+{
+  "search": {
+    "http": 200,
+    "t": 1797074057776395925,
+    "ended": 1797074057800487755,
+    "trace": "deferred.fault.unavailable",
+    "query_id": 0,
+    "expected": "QA23-SBL",
+    "ranked": [
+      "QA23-SBL",
+      "QA23-SNR",
+      "QA23-SRG"
+    ],
+    "state": "PROPOSED",
+    "semantic": false,
+    "fallback": "encoder_unavailable"
+  },
+  "stock_http": 200,
+  "postgres": {
+    "stock_operations": 0,
+    "stock_movements": 0,
+    "balances": 12,
+    "saleable": 240
+  }
+}

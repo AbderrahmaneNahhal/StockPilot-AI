@@ -1,14 +1,15 @@
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query, Response, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.security import HTTPAuthorizationCredentials
 
 from app.core.domain import NameSort, Page, ProductSort, audit, commit
-from app.modules.auth.permissions import CatalogReader, CatalogWriter, Database
+from app.modules.auth.permissions import CatalogReader, CatalogWriter, Database, bearer, current_user, require
 from app.modules.catalog import repository, service
 from app.modules.catalog.images import image_path, remove_file, replace_image
-from app.modules.catalog.intelligent_search import catalog_query
+from app.modules.catalog.intelligent_search import LocalEncoder, catalog_query
 from app.modules.catalog.labels import render_labels
 from app.modules.catalog.models import Brand, Category
 from app.modules.catalog.schemas import (
@@ -24,6 +25,7 @@ from app.modules.catalog.schemas import (
 )
 
 router = APIRouter(tags=["Catalogue"])
+require_catalog_read = require("catalog.read")
 
 
 @router.get("/products", response_model=Page[ProductRead])
@@ -59,12 +61,25 @@ def create_product(data: ProductCreate, actor: CatalogWriter, session: Database)
 
 
 @router.get("/products/intelligent-search")
-def search_products(actor: CatalogReader, session: Database, response: Response,
-                    q: str = Query(min_length=1, max_length=200)):
+def search_products(
+    session: Database, response: Response,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+    q: str = Query(min_length=1, max_length=200),
+):
+    require_catalog_read(current_user(session, credentials))
     if not q.strip():
         raise HTTPException(422, "Indiquez une désignation ou une référence.")
     response.headers["Cache-Control"] = "private, no-store"
-    return catalog_query(session, q.strip())
+
+    def encode(origin: str, description: str) -> list[float]:
+        # This GET owns the request's read transaction. Release it before HTTP.
+        session.rollback()
+        try:
+            return LocalEncoder(origin).text([description], query=True)[0]
+        finally:
+            require_catalog_read(current_user(session, credentials))
+
+    return catalog_query(session, q.strip(), encode=encode)
 
 
 @router.get("/products/{product_id}", response_model=ProductRead)

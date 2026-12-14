@@ -1,0 +1,165 @@
+name: stockpilot-phase3a1
+
+x-control: &control
+  image: stockpilot-phase3a1-control:local
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:size=16m"]
+  cpus: 1
+  mem_limit: 256m
+  pids_limit: 48
+  init: true
+  stop_grace_period: 8s
+
+x-business: &business
+  image: stockpilot-phase3a1-business:local
+  pull_policy: never
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:size=16m"]
+  cpus: 1
+  mem_limit: 384m
+  pids_limit: 64
+  init: true
+  stop_grace_period: 8s
+  volumes:
+    - ../../../backend/app:/app/app:ro
+    - ../../../backend/alembic:/app/alembic:ro
+    - ../../../backend/alembic.ini:/app/alembic.ini:ro
+    - ../../phase_3a1:/recipe:ro
+  command: ["python", "/recipe/recipe.py", "business"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready',timeout=2)"]
+    interval: 3s
+    retries: 20
+
+services:
+  postgres:
+    image: pgvector/pgvector@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    pull_policy: never
+    environment:
+      POSTGRES_USER: phase3a1_provisioner
+      POSTGRES_DB: stockpilot_phase3a1_control
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    secrets: [postgres_admin]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    networks: [ai_data, business_data]
+    cpus: 2
+    mem_limit: 768m
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "phase3a1_provisioner", "-d", "stockpilot_phase3a1_control"]
+      interval: 3s
+      retries: 20
+
+  ai:
+    <<: *control
+    networks: [ai_data, control]
+    environment:
+      SPO_AI_DB_HOST: postgres
+      SPO_AI_DB_PASSWORD_FILE: /run/secrets/ai_db
+      SPO_AI_ANSWER_PUBLIC_KEY: /run/secrets/answer_public
+    secrets: [ai_db, answer_public]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=2)"]
+      interval: 3s
+      retries: 20
+
+  business:
+    <<: *business
+    networks: [business_data, control]
+    environment:
+      APP_ENV: test
+      AI_ANSWER_MODE: http
+      SPO_GATEWAY_AI_ORIGIN: http://ai:8000
+      SPO_GATEWAY_SIGNING_KEY_FILE: /run/secrets/answer_private
+    secrets: [business_db, web_jwt, answer_private]
+
+  business-local:
+    <<: *business
+    profiles: [compare]
+    networks: [business_data, control]
+    environment:
+      APP_ENV: test
+      AI_ANSWER_MODE: in_process
+    secrets: [business_db, web_jwt]
+
+  provision:
+    <<: *control
+    profiles: [setup]
+    networks: [ai_data, business_data]
+    volumes: ["../../phase_3a1:/recipe:ro"]
+    secrets: [postgres_admin, business_db, ai_db, ai_migrator]
+    command: ["python", "/recipe/recipe.py", "provision"]
+
+  ai-migrate:
+    <<: *control
+    profiles: [setup]
+    networks: [ai_data]
+    environment:
+      SPO_AI_DB_HOST: postgres
+      SPO_AI_MIGRATION_PASSWORD_FILE: /run/secrets/ai_migrator
+    secrets: [ai_migrator]
+    command: ["python", "-m", "ai_service.migrate"]
+
+  business-init:
+    <<: *business
+    profiles: [setup]
+    networks: [business_data]
+    environment:
+      APP_ENV: test
+    secrets: [postgres_admin, fixture_user, denied_user]
+    command: ["python", "/recipe/recipe.py", "business-init"]
+
+  qualify:
+    <<: *control
+    profiles: [verify]
+    networks: [ai_data, business_data, control]
+    environment:
+      PYTHONPATH: /srv:/srv/control:/contract-tests
+    volumes:
+      - ../../phase_3a1:/recipe:ro
+      - ../../../services/ai/tests:/contract-tests:ro
+      - ../../../.cache/phase3a1/evidence:/evidence
+    secrets: [postgres_admin, business_db, ai_db, ai_migrator, fixture_user, denied_user, answer_private, tool_private, tool_public]
+    command: ["python", "/recipe/qualify.py"]
+
+secrets:
+  postgres_admin:
+    file: ../../../.cache/phase3a1/credentials/postgres_admin
+  business_db:
+    file: ../../../.cache/phase3a1/credentials/business_db
+  ai_db:
+    file: ../../../.cache/phase3a1/credentials/ai_db
+  ai_migrator:
+    file: ../../../.cache/phase3a1/credentials/ai_migrator
+  web_jwt:
+    file: ../../../.cache/phase3a1/credentials/web_jwt
+  fixture_user:
+    file: ../../../.cache/phase3a1/credentials/fixture_user
+  denied_user:
+    file: ../../../.cache/phase3a1/credentials/denied_user
+  answer_private:
+    file: ../../../.cache/phase3a1/credentials/answer_private
+  answer_public:
+    file: ../../../.cache/phase3a1/credentials/answer_public
+  tool_private:
+    file: ../../../.cache/phase3a1/credentials/tool_private
+  tool_public:
+    file: ../../../.cache/phase3a1/credentials/tool_public
+
+networks:
+  business_data:
+    internal: true
+  ai_data:
+    internal: true
+  control:
+    internal: true
+
+volumes:
+  postgres_data:

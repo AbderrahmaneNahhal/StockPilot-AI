@@ -50,6 +50,10 @@ def current_user(
         user_id, session_id = UUID(claims["sub"]), UUID(claims["sid"])
     except (jwt.InvalidTokenError, ValueError, KeyError, TypeError):
         raise unauthorized() from None
+    return active_session_user(session, user_id, session_id)
+
+
+def active_session_user(session: Session, user_id: UUID, session_id: UUID) -> User:
     user = session.get(User, user_id)
     auth_session = session.get(AuthSession, session_id)
     if (

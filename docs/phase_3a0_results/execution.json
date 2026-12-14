@@ -1,0 +1,48 @@
+{
+  "reference": "1318f56a2a93e4e39a6e1d8a6b02c09aab4b96c9",
+  "host": {
+    "logical_cpus": 12,
+    "cpu": "Intel Core i7-8850H",
+    "installed_memory_bytes": 17179869184,
+    "gpu": "Quadro P2000",
+    "gpu_memory_mib": 4096,
+    "gpu_driver": "573.71"
+  },
+  "docker": {
+    "logical_cpus": 12,
+    "memory_bytes": 8224186368,
+    "os": "linux/x86_64",
+    "images": {
+      "api": "sha256:d6ccc8e785ea70c41a82e341489ed74f6c4cef5a57dff0e5b1e75382c0a3feef",
+      "ocr": "sha256:fa2c0d05ed930dcda86cc92b105f2890684ebeb098bec53982930235a57961bd",
+      "postgres": "sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+      "encoder": "sha256:d7eae34e693afdc9e4555be93f59c533ce2e25302ef62ab18d640142affd084c"
+    },
+    "services_stopped": true,
+    "intentional_encoder_stop_exit_code": 137,
+    "encoder_oom_killed": false
+  },
+  "corpus": {
+    "catalog-matching-v1/manifest.json": "841123188e407437b29389a952035d3c21d1b3068e61a049bb1890f6e8571cc8",
+    "documents-v1/fictif-test-ar-scan.pdf": "3e514786f9ea8cc0168c7f7bd48b3009f5f8d1664b429823b7a5551648655897",
+    "documents-v1/fictif-test-fr-scan.pdf": "1dafb58a3bc6850ab6155a94ed821e85c014d092bdccc782fec903668f5abc05"
+  },
+  "tests": {
+    "backend_passed": 52,
+    "laboratory_passed": 68,
+    "historical_hashes_verified": 164,
+    "phase2d_partitions_verified": true
+  },
+  "sha256": {
+    "backend/app/modules/catalog/intelligent_search.py": "b31da3c47f2529e2181f197abccf9839977305de65a4fbf4b62e36c11f92dd15",
+    "backend/app/modules/catalog/routes.py": "c6507c5e499f60862960925a027af1409b3ad7a1ec2886eb829367cc3f613325",
+    "ai_lab/configs/phase_3a0/compose.yml": "b0f6be5351a6a0f7cde99f1da0f57991cbd895656f79d88ab2200a958676dbcb",
+    "ai_lab/phase_3a0/campaign.py": "eb7f0589106f5655c45f81986f1c81470636e8a75b4c9502a8a49a9b6a80d01f",
+    "ai_lab/phase_3a0/observe.py": "592279a46921c2034ba5b4ef959edcdddaecc2206e7647ec48c0450e9c15f346",
+    "ai_lab/phase_3a0/export.py": "88f7161097632a3bb89197f6242cdb49a40f083088d30501a1e1e40f2fe7d0d5",
+    "docs/phase_3a0_results/summary.json": "47286264a756dbbeea4d5b209515328d5d3bc5fb25cf97f6351a606673a606d6",
+    "docs/phase_3a0_results/requests.csv": "df6355dbae4009537d46c3e847dfdd24d610d249e6fbce5960cbcb8e187eb8b1",
+    "docs/phase_3a0_results/early-release.json": "6b780c3e0c27b3375228b95ff83344110181a839c4cf62f21add01f96d75a32e",
+    "docs/phase_3a0_results/fault.json": "810c5a0e4c9fb5c333420776aa5032cd060e49f31777fe917a64c4ad9ef0bb48"
+  }
+}

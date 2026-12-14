@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "AnswerScope": {
+      "additionalProperties": false,
+      "properties": {
+        "corpus_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Corpus Id",
+          "type": "string"
+        },
+        "corpus_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Corpus Version",
+          "type": "string"
+        },
+        "capabilities": {
+          "items": {
+            "enum": [
+              "catalog.packaging.read",
+              "stock.available.read",
+              "policy.returns.read"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Capabilities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "corpus_id",
+        "corpus_version",
+        "capabilities"
+      ],
+      "title": "AnswerScope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "v1",
+      "default": "v1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "question": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Question",
+      "type": "string"
+    },
+    "mode": {
+      "default": "auto",
+      "enum": [
+        "auto",
+        "extractive",
+        "generative"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/AnswerScope"
+    }
+  },
+  "required": [
+    "request_id",
+    "question",
+    "scope"
+  ],
+  "title": "AnswerRequest",
+  "type": "object"
+}

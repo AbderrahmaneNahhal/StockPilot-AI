@@ -1,0 +1,14 @@
+**
+!packages/
+!packages/contracts/
+!packages/contracts/**
+!packages/answer_service/
+!packages/answer_service/**
+!packages/interservice/
+!packages/interservice/**
+!services/
+!services/ai/
+!services/ai/requirements.lock
+!services/ai/ai_service/
+!services/ai/ai_service/**
+**/__pycache__/
