@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="review-token" content="__REVIEW_TOKEN__">
+<title>StockPilot · Relecture 3A.2.2</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#182c37;background:#f3f6f5;--ink:#182c37;--muted:#5b6e76;--line:#dce5e3;--accent:#126b60;--light:#e8f4ef;--alert:#8d4a0a}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button,input,select,textarea{border:1px solid #c8d5d2;border-radius:7px;background:#fff;color:var(--ink)}button{font-size:.86rem;font-weight:600;padding:9px 13px}button:hover:not(:disabled){border-color:var(--accent);background:#eff7f4}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover:not(:disabled){background:#0c594f}button.danger{color:#9a3d35}input,select,textarea{padding:9px 10px;min-width:0;width:100%}textarea{resize:vertical;line-height:1.5}input:focus,select:focus,textarea:focus{outline:2px solid #6db5a6;outline-offset:1px}input[type=checkbox]{width:auto;accent-color:var(--accent)}label{display:block;font-size:.82rem;font-weight:600}label>span{display:block;margin-bottom:5px}small,.muted{color:var(--muted);font-size:.81rem;line-height:1.45}.top{background:#173b3b;color:#ecf6f2;padding:19px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand strong{font-size:1.15rem;letter-spacing:.01em}.brand span{display:block;font-size:.78rem;color:#c6e0d9;margin-top:3px}.owner{display:flex;align-items:center;gap:10px;min-width:280px}.owner label{white-space:nowrap}.owner input{max-width:280px}.main{max-width:1680px;margin:0 auto;padding:24px 28px}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}.heading h1{font-size:1.65rem;letter-spacing:-.035em;margin:0 0 5px}.heading p{margin:0;color:var(--muted);font-size:.9rem}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.stat{border:1px solid var(--line);border-radius:9px;background:white;padding:13px 16px}.stat span{font-size:.8rem;color:var(--muted)}.stat strong{display:block;font-size:1.5rem;margin-top:5px;letter-spacing:-.04em}.bar{height:4px;background:#e4ecea;border-radius:8px;margin-top:10px;overflow:hidden}.bar div{height:100%;background:#249381}.work{display:grid;grid-template-columns:minmax(385px, .88fr) minmax(480px, 1.12fr);gap:16px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:11px;min-width:0;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line)}h2{font-size:1.12rem;letter-spacing:-.015em;margin:0 0 10px}h3{font-size:.92rem;margin:15px 0 8px}.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.filters select{font-size:.83rem}.search{margin-top:8px}.batch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:11px 16px;background:#edf4f1;border-bottom:1px solid var(--line)}.batch small{flex:1}.queue{padding:0}.item{border-bottom:1px solid var(--line);padding:13px 15px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}.item.active{background:#f1faf6;box-shadow:inset 3px 0 #228679}.item:last-child{border-bottom:0}.item input{margin-top:4px}.question{cursor:pointer;font-size:.91rem;line-height:1.4;font-weight:600;overflow-wrap:anywhere}.question:hover{color:var(--accent)}.meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px}.pill{display:inline-block;border:1px solid #d9e3e2;border-radius:4px;padding:2px 6px;font-size:.7rem;font-weight:600;color:#50676a;background:#f8fbfa}.pill.ok{color:#17694e;background:#e4f4e9;border-color:#c9e7d5}.pill.warn{background:#fff4df;border-color:#efd4a3;color:#825416}.pill.bad{color:#954631;background:#fff0e8;border-color:#f1d3c4}.warntext{color:#875217;font-size:.76rem;line-height:1.4;margin-top:4px}.details{font-size:.78rem;color:var(--muted);margin-top:6px}.details summary{cursor:pointer;color:#28685e}.details p{margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}.page{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);gap:6px}.editor{padding:18px}.editor-top{display:flex;justify-content:space-between;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:13px}.editor-top h2{margin-bottom:4px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.span2{grid-column:span 2}.section{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}.callout{background:#fff5e4;color:#7a4b14;border:1px solid #f1dbb2;border-radius:7px;padding:11px 13px;font-size:.82rem;line-height:1.5;margin-bottom:13px}.callout ul{margin:0;padding-left:18px}.unit{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:#fafcfb;padding:10px}.unit-title{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:.8rem;font-weight:600}.unit p{font-size:.82rem;line-height:1.5;margin:5px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.unit .variant{border-top:1px solid #e4ebe9;margin-top:7px;padding-top:7px}.variant-head{display:flex;align-items:center;justify-content:space-between;gap:5px}.variant-head small{overflow-wrap:anywhere}.tiny{padding:4px 8px;font-size:.72rem}.picker{background:#edf4f1;border:1px solid var(--line);padding:12px;border-radius:8px;margin-top:12px}.picker textarea{font-size:.83rem;background:white;margin-top:8px}.flex{display:flex;align-items:center;gap:8px}.flex>*{min-width:0}.flex select{flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}.attest{display:flex;align-items:start;gap:8px;font-weight:500;line-height:1.4;margin-top:9px}.flash{display:none;background:#e6f4ec;border:1px solid #addac1;color:#175c3e;border-radius:8px;padding:11px 14px;margin:0 0 15px;overflow-wrap:anywhere;white-space:pre-wrap}.flash.error{background:#fff0eb;border-color:#e8b6a6;color:#8f3e27}.flash.show{display:block}.empty{padding:30px;color:var(--muted);text-align:center}.foot{font-size:.77rem;color:var(--muted);padding:15px 0 4px}.pair{display:inline-flex;align-items:center;gap:7px;background:#e9f1ef;border-radius:6px;padding:4px 8px;margin:4px 5px 4px 0;font-size:.8rem}
+@media(max-width:1050px){.work{grid-template-columns:1fr}.top{padding:17px}.main{padding:18px}.editor{padding:16px}.owner{min-width:0}}@media(max-width:600px){.top,.heading{flex-direction:column;align-items:stretch}.stats{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.span2{grid-column:auto}.main{padding:13px}.owner input{max-width:none}.owner label{white-space:normal}.work{display:block}.editor{margin-top:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><strong>StockPilot AI</strong><span>Phase 3A.2.2 · Atelier de relecture locale</span></div><div class="owner"><label for="reviewer">Votre identité de relecteur</label><input id="reviewer" maxlength="100" placeholder="Nom ou identifiant réel" autocomplete="off"></div></header>
+<main class="main"><div class="heading"><div><h1>Questions et oracles de sélection</h1><p>Développement et validation · Corpus Draft-2 approuvé</p></div><button id="export" class="primary">Exporter les annotations</button></div>
+<div id="flash" class="flash" role="status"></div><div class="stats" id="stats"></div>
+<div class="work"><section class="panel"><div class="panel-head"><h2>File de relecture</h2><div class="filters">
+<select id="track" aria-label="Jeu"><option value="">Tous les jeux</option><option value="G">G synthétique</option><option value="S">S adversarial</option><option value="H">H humain</option></select>
+<select id="partition" aria-label="Partition"><option value="">Deux partitions</option><option value="development">Développement</option><option value="validation">Validation</option></select>
+<select id="status" aria-label="Statut"><option value="">Tous statuts</option><option value="pending">À relire / vierge</option><option value="draft">Brouillon</option><option value="approved">Validé</option><option value="correction">À corriger</option><option value="excluded">Exclu</option></select>
+<select id="family" aria-label="Famille"><option value="">Toutes familles</option></select><select id="language" aria-label="Langue"><option value="">Tous registres</option><option value="fr">Français</option><option value="ar">Arabe</option><option value="darija-latn">Darija latine</option><option value="mix">Mixte</option></select>
+<select id="attention" aria-label="Attention"><option value="">Tous cas</option><option value="warn">Avec alertes</option><option value="clear">Sans alerte</option></select></div><input class="search" id="search" placeholder="Question, groupe, scénario, identifiant…" aria-label="Rechercher"></div>
+<div class="batch"><button id="choose-page">Sélectionner la page G/S</button><button id="approve-batch" class="primary" disabled>Valider le lot</button><small id="chosen-count">0 sélectionné</small></div><div id="queue" class="queue"></div><div class="page"><button id="prev">← Précédent</button><small id="page-info"></small><button id="next">Suivant →</button></div></section>
+<section class="panel" id="detail"><div class="editor empty">Sélectionnez une question ou une fiche H pour la relire.</div></section></div>
+<div class="foot">Sauvegarde locale sur disque à chaque décision enregistrée. Les exports sont des instantanés datés de la sélection.</div></main>
+<script>
+const $ = id => document.getElementById(id);
+const TOKEN = document.querySelector('meta[name="review-token"]').content;
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const labels = { pending: 'À relire', draft: 'Brouillon', approved: 'Validé', correction: 'À corriger', excluded: 'Exclu' };
+const statusClass = { approved: 'ok', correction: 'warn', excluded: 'bad' };
+const outcomes = { resolved: 'Résoluble', clarify: 'À clarifier', abstain: 'Abstention' };
+const langs = { 'fr': 'Français', 'ar': 'Arabe', 'darija-latn': 'Darija latine', 'mix': 'Mixte' };
+const roles = { admin: 'Administrateur', stock: 'Gestionnaire stock', commercial: 'Commercial', client: 'Client sans accès' };
+const parts = { development: 'Développement', validation: 'Validation' };
+const PAGE = 12;
+let payload, rows = [], sections = [], groups = {}, currentId = null, editing = null, dirty = false, page = 0, selected = new Set();
+const key = s => `${s.source}@${s.revision}#${s.section}`;
+const item = id => rows.find(r => r.id === id);
+const findSection = span => sections.find(s => key(s) === key(span));
+const sourceRole = s => !s ? '' : ['returns','exception'].includes(s.meta.kind) ? (s.meta.authoritative ? 'référence normative' : 'traduction normative') : ('informatif' + (s.meta.policy_ref ? ' vers ' + s.meta.policy_ref.source + '@' + s.meta.policy_ref.revision : ''));
+const excerpt = span => { const s = findSection(span); return s ? [...s.text].slice(span.start - s.start, span.end - s.start).join('') : 'Preuve inconnue'; };
+const options = (values, value, empty = 'Choisir…') => `<option value="">${esc(empty)}</option>` + Object.entries(values).map(([k, v]) => `<option value="${esc(k)}" ${k === value ? 'selected' : ''}>${esc(v)}</option>`).join('');
+function announce(message, error = false) { const el = $('flash'); el.textContent = message; el.className = 'flash show' + (error ? ' error' : ''); el.scrollIntoView({ block: 'nearest' }); }
+async function api(path, body) { const r = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Review-Token': TOKEN, 'Content-Type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) }); const data = await r.json(); if (!r.ok)
+    throw Error(data.error || 'Erreur locale'); return data; }
+function statusPill(row) { return `<span class="pill ${statusClass[row.status] || ''}">${esc(row.track === 'H' && row.status === 'pending' ? 'Vierge' : labels[row.status])}</span>`; }
+function stats() { const series = ['G', 'S', 'H']; $('stats').innerHTML = series.map(t => { const subset = rows.filter(r => r.track === t), n = subset.filter(r => r.status === 'approved').length; return `<div class="stat"><span>${t === 'G' ? 'G · synthétique' : t === 'S' ? 'S · adversarial' : 'H · humain'}</span><strong>${n} / ${subset.length}</strong><div class="bar"><div style="width:${100 * n / subset.length}%"></div></div></div>`; }).join('') + `<div class="stat"><span>Cas à corriger / exclus</span><strong>${rows.filter(r => ['correction', 'excluded'].includes(r.status)).length}</strong><small>${rows.filter(r => r.warnings.length).length} avec alertes</small></div>`; }
+function filtered() { const q = $('search').value.trim().toLowerCase(); return rows.filter(r => (!$('track').value || r.track === $('track').value) && (!$('partition').value || r.partition === $('partition').value) && (!$('status').value || r.status === $('status').value) && (!$('family').value || r.row.family === $('family').value) && (!$('language').value || r.row.language === $('language').value) && (!$('attention').value || ($('attention').value === 'warn') === Boolean(r.warnings.length)) && (!q || [r.id, r.row.group, r.row.question, r.scenario.scenario, r.row.family].join(' ').toLowerCase().includes(q))).sort((a, b) => a.track.localeCompare(b.track) || a.partition.localeCompare(b.partition) || a.row.group.localeCompare(b.row.group) || a.id.localeCompare(b.id)); }
+function batchable(r) { return r.track !== 'H' && ['pending', 'draft'].includes(r.status); }
+function drawQueue() { const list = filtered(); page = Math.max(0, Math.min(page, Math.ceil(list.length / PAGE) - 1)); const shown = list.slice(page * PAGE, (page + 1) * PAGE); for (const id of selected)
+    if (!shown.some(r => r.id === id && batchable(r)))
+        selected.delete(id); $('queue').innerHTML = shown.length ? shown.map(r => `<div class="item ${currentId === r.id ? 'active' : ''}"><input type="checkbox" aria-label="Sélectionner ${esc(r.id)}" data-check="${esc(r.id)}" ${selected.has(r.id) ? 'checked' : ''} ${batchable(r) ? '' : 'disabled'}><div><div class="meta"><span class="pill">${r.track} · ${esc(parts[r.partition])}</span>${statusPill(r)}<span class="pill">${esc(r.row.family)} · ${esc(r.row.language)}</span>${r.warnings.length ? '<span class="pill warn">Attention</span>' : ''}</div><div class="question" role="button" tabindex="0" data-open="${esc(r.id)}" dir="auto">${esc(r.row.question || 'Fiche H vierge · ' + r.id)}</div><small>${esc(r.row.group || r.id)}${r.row.outcome ? ' · ' + esc(outcomes[r.row.outcome]) : ''}</small>${r.warnings.length ? `<div class="warntext">${esc(r.warnings.join(' · '))}</div>` : ''}${r.row.evidence_units.length ? `<details class="details"><summary>Afficher les ${r.row.evidence_units.length} unités d'oracle</summary>${r.row.evidence_units.map((u, i) => { const p = u.find(s => s.source.endsWith('-' + r.row.language)) || u[0]; return `<p><strong>U${i + 1} · ${esc(p.source)}@${esc(p.revision)} #${esc(p.section)}</strong><br><span dir="auto">${esc(excerpt(p))}</span></p>`; }).join('')}</details>` : ''}</div></div>`).join('') : '<div class="empty">Aucune fiche correspondant aux filtres.</div>'; $('page-info').textContent = `${list.length ? page * PAGE + 1 : 0}–${Math.min((page + 1) * PAGE, list.length)} / ${list.length}`; $('prev').disabled = page === 0; $('next').disabled = (page + 1) * PAGE >= list.length; batchState(); }
+function batchState() { $('chosen-count').textContent = `${selected.size} sélectionné(s)`; $('approve-batch').disabled = !selected.size; }
+function guard() { return !dirty || confirm('Des modifications ne sont pas enregistrées. Les abandonner ?'); }
+function show(id) { if (!guard())
+    return; $('flash').className = 'flash'; currentId = id; editing = structuredClone(item(id)); dirty = false; drawQueue(); drawEditor(); if (innerWidth <= 1050)
+    $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function field(id, label, value, type = 'text') { return `<label><span>${esc(label)}</span><input id="${id}" type="${type}" value="${esc(value)}"></label>`; }
+function drawEditor() { if (!editing)
+    return; const r = editing.row, isH = editing.track === 'H'; const fam = Object.fromEntries(groups[editing.partition].map(f => [f, f])); $('detail').innerHTML = `<div class="editor"><div class="editor-top"><div><h2>${esc(editing.id)}</h2><small>${esc(parts[editing.partition])} · ${esc(editing.scenario.scenario || 'Rédaction humaine')}</small></div>${statusPill(editing)}</div>${editing.warnings.length ? `<div class="callout"><ul>${editing.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}<div class="grid"><label><span>Famille</span><select id="e-family" ${isH ? '' : 'disabled'}>${options(fam, r.family)}</select></label><label><span>Registre</span><select id="e-language" ${isH ? '' : 'disabled'}>${options(langs, r.language)}</select></label><label><span>Groupe de scénario</span><input id="e-group" value="${esc(r.group)}" placeholder="ex. retour-emballage-01" ${isH ? '' : 'disabled'}></label><label><span>Rôle</span><select id="e-role">${options(roles, r.role)}</select></label>${field('e-channel', 'Canal', r.channel)}<label><span>Issue attendue</span><select id="e-outcome">${options(outcomes, r.outcome)}</select></label><label class="span2"><span>Question</span><textarea id="e-question" rows="3" maxlength="1000" dir="auto" placeholder="${isH ? 'Rédigez votre question naturelle ici…' : ''}">${esc(r.question)}</textarea></label><label class="span2"><span>Discriminant (si clarification)</span><textarea id="e-discriminator" rows="2" dir="auto">${esc(r.discriminator)}</textarea></label></div>${isH ? `<label class="attest"><input type="checkbox" id="e-human" ${r.origin === 'human_authored' ? 'checked' : ''}><span>J'ai rédigé cette question indépendamment, sans génération ni reformulation par IA.</span></label>` : `<small>Provenance conservée · ${esc(r.origin)}. Les corrections sont consignées dans le journal d'export.</small>`}<div class="section"><h2>Unités de preuve</h2><small>Une unité correspond à une information nécessaire. Les alternatives d'une unité sont équivalentes. Sélectionnez un passage autorisé et, si besoin, une sous-chaîne du texte.</small><div id="units"></div><div class="picker"><label><span>Source, révision et ancre</span><select id="section-picker"></select></label><textarea id="quote" readonly rows="5" dir="auto" aria-label="Texte source pour sélection"></textarea><div class="flex"><button id="add-unit">Nouvelle unité</button><select id="alt-target" aria-label="Unité alternative"></select><button id="add-alt">Ajouter alternative</button></div><small>Sans sélection de texte, la section entière est ajoutée.</small></div><h3>Couples clause–exception</h3><div id="pairs"></div><div class="flex"><select id="pair-left" aria-label="Unité clause"></select><select id="pair-right" aria-label="Unité exception"></select><button id="add-pair">Lier</button></div></div><div class="section"><h2>Faits métier et contrôle</h2><label><span>Faits attendus (un par ligne)</span><textarea id="e-facts" rows="3" placeholder="Valeur, unité, produit, dépôt, conversion…">${esc(r.expected_business_facts.join('\n'))}</textarea></label><div class="grid" style="margin-top:10px">${field('e-snapshot', 'Snapshot ou version', editing.snapshot || editing.scenario.snapshot || '')}<label><span>Erreurs critiques attendues</span><textarea id="e-critical" rows="2">${esc(editing.critical_errors || editing.scenario.critical || '')}</textarea></label><label class="span2"><span>Note, correction ou motif d'exclusion</span><textarea id="e-note" rows="3">${esc(editing.note || '')}</textarea></label></div><label class="attest"><input type="checkbox" id="e-attest"><span>J'ai effectivement relu la question, son oracle et les preuves, et j'assume la décision.</span></label><div class="actions"><button id="save-draft">Enregistrer brouillon</button><button class="primary" id="approve-one">Valider</button><button id="mark-correction">À corriger</button><button id="exclude" class="danger">Exclure</button></div></div></div>`; document.querySelectorAll('#detail input,#detail textarea,#detail select').forEach(el => { if (['section-picker', 'quote', 'alt-target', 'pair-left', 'pair-right', 'e-attest'].includes(el.id))
+    return; el.addEventListener('input', () => { dirty = true; if (['e-family', 'e-role', 'e-channel'].includes(el.id))
+    refreshPicker(); }); }); refreshPicker(); drawUnits(); $('section-picker').onchange = showQuote; $('add-unit').onclick = () => addProof(false); $('add-alt').onclick = () => addProof(true); $('add-pair').onclick = () => { const a = Number($('pair-left').value), b = Number($('pair-right').value); if (!$('pair-left').value || !$('pair-right').value || a === b)
+    return announce('Choisissez deux unités distinctes.', true); if (!r.clause_exception_pairs.some(p => p[0] === a && p[1] === b)) {
+    r.clause_exception_pairs.push([a, b]);
+    dirty = true;
+    drawUnits();
+} }; for (const [id, status] of [['save-draft', 'draft'], ['approve-one', 'approved'], ['mark-correction', 'correction'], ['exclude', 'excluded']])
+    $(id).onclick = () => save(status); }
+function refreshPicker() { const family = $('e-family').value, role = $('e-role').value, channel = $('e-channel').value, original = $('section-picker').value, ref = Date.parse('2026-12-14T00:00:00Z'); const available = sections.filter(s => s.meta.family === family && s.meta.audience.includes(role) && role !== 'client' && s.meta.lifecycle === 'active' && Date.parse(s.meta.valid_from) <= ref && (!s.meta.valid_until || Date.parse(s.meta.valid_until) > ref) && (s.meta.channels.includes('all') || s.meta.channels.includes(channel))); $('section-picker').innerHTML = options(Object.fromEntries(available.map(s => [key(s), `${s.source}@${s.revision} · ${s.section} · ${sourceRole(s)}`])), original, 'Sélectionner une section autorisée'); showQuote(); }
+function showQuote() { const s = sections.find(s => key(s) === $('section-picker').value); $('quote').value = s?.text || ''; }
+function drawUnits() { const u = editing.row.evidence_units; $('units').innerHTML = u.length ? u.map((list, i) => `<div class="unit"><div class="unit-title">U${i + 1} · ${list.length} preuve(s) équivalente(s)<button type="button" class="tiny danger" data-remove-unit="${i}">Retirer unité</button></div>${list.map((span, j) => `<div class="variant"><div class="variant-head"><small>${esc(span.source)}@${esc(span.revision)} #${esc(span.section)} [${span.start}–${span.end}] · ${esc(sourceRole(findSection(span)))}</small><button class="tiny" data-remove-span="${i}:${j}">Retirer</button></div><p dir="auto">${esc(excerpt(span))}</p></div>`).join('')}</div>`).join('') : '<p class="muted">Aucune unité annotée.</p>'; $('units').querySelectorAll('[data-remove-unit]').forEach(b => b.onclick = () => removeUnit(Number(b.dataset.removeUnit))); $('units').querySelectorAll('[data-remove-span]').forEach(b => b.onclick = () => { const [i, j] = b.dataset.removeSpan.split(':').map(Number); u[i].splice(j, 1); if (!u[i].length)
+    removeUnit(i);
+else {
+    dirty = true;
+    drawUnits();
+} }); const names = Object.fromEntries(u.map((_, i) => [String(i), `U${i + 1}`])); for (const id of ['alt-target', 'pair-left', 'pair-right'])
+    $(id).innerHTML = options(names, '', 'Unité…'); $('pairs').innerHTML = editing.row.clause_exception_pairs.map(([a, b], i) => `<span class="pair">U${a + 1} → U${b + 1}<button class="tiny" data-pair="${i}">×</button></span>`).join('') || '<small>Aucun couple annoté.</small>'; $('pairs').querySelectorAll('[data-pair]').forEach(b => b.onclick = () => { editing.row.clause_exception_pairs.splice(Number(b.dataset.pair), 1); dirty = true; drawUnits(); }); }
+function removeUnit(i) { editing.row.evidence_units.splice(i, 1); editing.row.clause_exception_pairs = editing.row.clause_exception_pairs.filter(p => !p.includes(i)).map(p => p.map(n => n > i ? n - 1 : n)); dirty = true; drawUnits(); }
+function addProof(alternative) { const s = sections.find(x => key(x) === $('section-picker').value); if (!s)
+    return announce('Sélectionnez une section.', true); const quote = $('quote'), hasSelection = quote.selectionEnd > quote.selectionStart; const a = hasSelection ? [...s.text.slice(0, quote.selectionStart)].length : 0, b = hasSelection ? [...s.text.slice(0, quote.selectionEnd)].length : [...s.text].length; const span = { source: s.source, revision: s.revision, section: s.section, start: s.start + a, end: s.start + b }; if (alternative) {
+    if (!$('alt-target').value)
+        return announce('Sélectionnez l’unité à compléter.', true);
+    editing.row.evidence_units[Number($('alt-target').value)].push(span);
+}
+else
+    editing.row.evidence_units.push([span]); dirty = true; drawUnits(); }
+function gather() { const row = editing.row; for (const k of ['family', 'language', 'group', 'role', 'channel', 'outcome', 'question', 'discriminator'])
+    row[k] = $('e-' + k).value.trim(); row.discriminator = row.discriminator || null; row.expected_business_facts = $('e-facts').value.split('\n').map(s => s.trim()).filter(Boolean); if (editing.track === 'H')
+    row.origin = $('e-human').checked ? 'human_authored' : ''; return { id: editing.id, row, reviewer: $('reviewer').value.trim(), attested: $('e-attest').checked, human_authored: editing.track === 'H' && $('e-human').checked, note: $('e-note').value, snapshot: $('e-snapshot').value, critical_errors: $('e-critical').value }; }
+async function save(status) { try {
+    const request = { ...gather(), status };
+    await api('/api/review', request);
+    dirty = false;
+    await load(false);
+    announce(status === 'approved' ? 'Annotation validée et enregistrée.' : 'Décision enregistrée.');
+}
+catch (e) {
+    announce(e.message, true);
+} }
+async function load(first = true) { payload = await api('/api/data'); rows = payload.items; sections = payload.sections; groups = payload.families; if (first) {
+    $('family').innerHTML = options(Object.fromEntries(Object.values(groups).flat().map(x => [x, x])), '', 'Toutes familles');
+} stats(); drawQueue(); if (currentId) {
+    editing = structuredClone(item(currentId));
+    drawEditor();
+} }
+for (const id of ['track', 'partition', 'status', 'family', 'language', 'attention', 'search'])
+    $(id).addEventListener('input', () => { page = 0; selected.clear(); drawQueue(); });
+$('prev').onclick = () => { page--; selected.clear(); drawQueue(); };
+$('next').onclick = () => { page++; selected.clear(); drawQueue(); };
+$('queue').addEventListener('click', e => { const el = e.target.closest('[data-open]'); if (el)
+    show(el.dataset.open); });
+$('queue').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.open) {
+    e.preventDefault();
+    show(e.target.dataset.open);
+} });
+$('queue').addEventListener('change', e => { if (e.target.dataset.check) {
+    e.target.checked ? selected.add(e.target.dataset.check) : selected.delete(e.target.dataset.check);
+    batchState();
+} });
+$('choose-page').onclick = () => { for (const r of filtered().slice(page * PAGE, (page + 1) * PAGE))
+    if (batchable(r))
+        selected.add(r.id); drawQueue(); };
+$('approve-batch').onclick = async () => { if (!guard())
+    return; const n = selected.size, warnings = [...selected].filter(id => item(id).warnings.length).length; if (!$('reviewer').value.trim())
+    return announce('Renseignez votre identité réelle.', true); if (!confirm(`Attestez-vous avoir effectivement relu chacune des ${n} questions et ses preuves${warnings ? ', dont ' + warnings + ' avec alertes' : ''} ? Les lignes sélectionnées seront validées en bloc.`))
+    return; try {
+    await api('/api/batch', { ids: [...selected], reviewer: $('reviewer').value.trim(), attested: true });
+    selected.clear();
+    dirty = false;
+    await load(false);
+    announce(`${n} annotations G/S validées.`);
+}
+catch (e) {
+    announce(e.message, true);
+} };
+$('export').onclick = async () => { if (dirty && !confirm('Exporter uniquement les décisions déjà enregistrées ?'))
+    return; try {
+    const result = await api('/api/export', {});
+    announce(`Export enregistré : ${result.directory}\n${JSON.stringify(result.counts)}\n${result.selection_counts_met ? 'Effectifs minimaux de sélection atteints. Revue scientifique et contrôle du runner encore requis.' : 'Export partiel : la campagne reste en attente.'}`);
+}
+catch (e) {
+    announce(e.message, true);
+} };
+window.addEventListener('beforeunload', e => { if (dirty) {
+    e.preventDefault();
+    e.returnValue = '';
+} });
+load().catch(e => announce(e.message, true));
+</script></body></html>

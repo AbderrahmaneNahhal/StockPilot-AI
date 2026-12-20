@@ -1,0 +1,13 @@
+{
+  "state": "awaiting_corpus_and_annotation_approval",
+  "tracks": {
+    "H": {"origin": "human_authored", "development": 80, "validation": 60, "sealed_test": 100},
+    "G": {"origin": "template_generated", "oracle": "deterministic", "development": 160, "validation": 120, "sealed_test": 200},
+    "S": {"target": 48, "classes": ["contradiction", "untrusted_instruction", "version", "numeric_unit"]},
+    "A": {"rule": "all feasible combinations within each block of the protocol",
+          "blocks": ["identity_capability", "business_resources", "document_resources", "proof_replay"],
+          "deferred_to_3a23": ["web_session_to_rag", "mixed_tool_and_passage_restitution", "pipeline_citation_and_abstention"]}
+  },
+  "final_policy": {"encrypted": true, "external_owner_key": true, "signed_configuration_freeze_required": true,
+                   "selection_has_no_test_loader": true, "artifacts_generated": false}
+}

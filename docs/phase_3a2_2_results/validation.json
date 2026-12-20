@@ -1,0 +1,33 @@
+{
+  "published_baseline": "e4a6e65cc98d81c57a7a07d2d9cd7792b03b3f9e",
+  "protocol_sha256": "408b599e86181fa3d8456fd087fcdac2d1fc5d69c686286a4707498b331bb2c2",
+  "plan_sha256": "6bb46f15f60e91bc7a0bf9472993da03d28bb20e614375b96f71d4f52e640e1e",
+  "protocol_operational_lock_sha256": "ad25da0eb746b5c2c8b2502c679e25d528cc859ff31d9ccc75f8012636c358b5",
+  "historical_files": 164,
+  "phase2d_sealed_sources": 35,
+  "phase2d_payloads": 4,
+  "draft_documents": 74,
+  "draft_original_manifest_sha256": "b3c112cdb12b52bb5c93fc190656a627b5e3fd1c46dc1ab360eddb8a8562e6f7",
+  "review_payload_sha256": "2c82666f057af835df170ed9d2d0aab46c7ed6cb702920250f990ca3bcb857b0",
+  "test_counts": {
+    "document_technical_matrix": 120,
+    "protocol_utilities": 3,
+    "ai_control_unittest": 4,
+    "lab_pytest": 68
+  },
+  "drafts_active": false,
+  "human_annotations": 0,
+  "development_or_test_questions_generated": 0,
+  "final_test_opened": false,
+  "scientific_campaign_run": false,
+  "aud11": "open",
+  "recipe_stopped": true,
+  "oom_killed": false,
+  "retained_volume": "stockpilot-phase3a22_postgres_data",
+  "artifact_sha256": {
+    "technical.json": "f3e6a357c23b5410dd8c2fa4bb5c242df76d3745c39fc1ec5458d7876e7dc844",
+    "resources.json": "ad947fb2135d43e4b24cb5c106e57097116cd310160467cc3d467f7df35c43a9",
+    "outage.json": "4294c6620bb93ba1f14152e2fa2d23921c687b96e5da5073656ff5ff3498e892",
+    "fallback.json": "56889f5b351f2f0594650c5d2d9c747771f93e6a769878c366e40b9a3940e9ce"
+  }
+}

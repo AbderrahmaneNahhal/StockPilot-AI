@@ -1,0 +1,15 @@
+{
+  "llm_stopped_by_operator": true,
+  "answer": {
+    "status": "answered",
+    "language": "fr",
+    "route_mode": "rules",
+    "mode": "extractive",
+    "fallback": "unavailable",
+    "citations": 0,
+    "elapsed_ms": 745.4,
+    "text": "Produit : Stylo bleu fictif (ECOLE-STY-1).\n\nStock disponible : 75 Pièce.\n\nConditionnement : 20 Pièce.\n\nStock en conditionnements : 3 CARTON + 15 Pièce."
+  },
+  "business_http": 200,
+  "business_ms": 88.31
+}

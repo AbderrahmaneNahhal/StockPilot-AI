@@ -1,0 +1,83 @@
+name: stockpilot-phase3a23
+
+services:
+  ai:
+    environment:
+      SPO_AI_EXTRACTIVE_RECIPE_ENABLED: "true"
+      SPO_AI_TOOL_ORIGIN: http://business:8000
+      SPO_AI_TOOL_SIGNING_KEY: /run/secrets/tool_private
+      SPO_AI_RETRIEVAL_LEDGER_ID: stockpilot-phase3a23-technical
+    secrets: [ai_db, answer_public, tool_private]
+    volumes: !override
+      - ../../../services/ai/ai_service:/srv/control/ai_service:ro
+      - ../../../packages:/srv/packages:ro
+      - ../../../.cache/phase3a23/ledger:/ledger:ro
+  business:
+    environment:
+      AI_TOOLS_RECIPE_ENABLED: "true"
+      AI_RAG_RECIPE_ENABLED: "true"
+      SPO_GATEWAY_TOOL_PUBLIC_KEY: /run/secrets/tool_public
+      SPO_GATEWAY_TIMEOUT: "5"
+    secrets: [business_db, web_jwt, answer_private, tool_public]
+    volumes:
+      - ../../../packages:/srv/packages:ro
+  ai-migrate:
+    volumes:
+      - ../../../services/ai/ai_service:/srv/control/ai_service:ro
+      - ../../../packages:/srv/packages:ro
+  business-init:
+    volumes:
+      - ../../../packages:/srv/packages:ro
+      - ../../phase_3a2_1:/tools-recipe:ro
+    command: ["python", "/tools-recipe/setup.py"]
+  qualify:
+    volumes: !override
+      - ../../phase_3a1:/recipe:ro
+      - ../../phase_3a2_2:/retrieval-recipe:ro
+      - ../../phase_3a2_3:/rag-recipe:ro
+      - ../../../services/ai/tests:/contract-tests:ro
+      - ../../../services/ai/ai_service:/srv/control/ai_service:ro
+      - ../../../packages:/srv/packages:ro
+      - ../../../.cache/phase3a23/ledger:/ledger
+      - ../../../.cache/phase3a23/evidence:/evidence
+    command: ["python", "/rag-recipe/qualify.py"]
+
+secrets:
+  postgres_admin:
+    file: ../../../.cache/phase3a23/credentials/postgres_admin
+  business_db:
+    file: ../../../.cache/phase3a23/credentials/business_db
+  ai_db:
+    file: ../../../.cache/phase3a23/credentials/ai_db
+  ai_migrator:
+    file: ../../../.cache/phase3a23/credentials/ai_migrator
+  web_jwt:
+    file: ../../../.cache/phase3a23/credentials/web_jwt
+  fixture_user:
+    file: ../../../.cache/phase3a23/credentials/fixture_user
+  denied_user:
+    file: ../../../.cache/phase3a23/credentials/denied_user
+  answer_private:
+    file: ../../../.cache/phase3a23/credentials/answer_private
+  answer_public:
+    file: ../../../.cache/phase3a23/credentials/answer_public
+  tool_private:
+    file: ../../../.cache/phase3a23/credentials/tool_private
+  tool_public:
+    file: ../../../.cache/phase3a23/credentials/tool_public
+  indexer:
+    file: ../../../.cache/phase3a23/credentials/indexer
+
+networks:
+  ai_data:
+    ipam:
+      config: !override [{subnet: "10.245.23.0/28"}]
+  business_data:
+    ipam:
+      config: !override [{subnet: "10.245.23.16/28"}]
+  control:
+    ipam:
+      config: !override [{subnet: "10.245.23.32/28"}]
+  inference:
+    ipam:
+      config: !override [{subnet: "10.245.23.48/28"}]

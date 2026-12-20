@@ -1,0 +1,213 @@
+{
+  "fixture_edition": "r-dd9d2328ee",
+  "scientific_qualification": false,
+  "business_rows_unchanged": true,
+  "controls": {
+    "fr_stock": {
+      "status": "answered",
+      "language": "fr",
+      "route_mode": "rules",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 4437.65,
+      "text": "D’après les preuves disponibles :\n\nStock disponible : 75 Pièce.\n\nProduit : Stylo bleu fictif (ECOLE-STY-1)."
+    },
+    "ar_stock": {
+      "status": "answered",
+      "language": "mix",
+      "route_mode": "rules",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 4390.91,
+      "text": "7sab les preuves autorisées :\n\nStock disponible daba : 75 Pièce.\n\nProduit : Stylo bleu fictif (ECOLE-STY-1)."
+    },
+    "darija_stock": {
+      "status": "answered",
+      "language": "darija",
+      "route_mode": "llm_validated",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 4295.43,
+      "text": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Stylo bleu fictif (ECOLE-STY-1).\n\nStock li kayn daba: 75 Pièce."
+    },
+    "mix_stock": {
+      "status": "answered",
+      "language": "mix",
+      "route_mode": "rules",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 3922.55,
+      "text": "7sab les preuves autorisées :\n\nStock disponible daba : 75 Pièce.\n\nProduit : Stylo bleu fictif (ECOLE-STY-1)."
+    },
+    "fr_conversion": {
+      "status": "answered",
+      "language": "fr",
+      "route_mode": "rules",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 4692.85,
+      "text": "D’après les preuves disponibles :\n\nProduit : Stylo bleu fictif (ECOLE-STY-1).\n\nConditionnement : 20 Pièce.\n\nQuantité demandée : 3 × 20 = 60 Pièce."
+    },
+    "darija_conversion": {
+      "status": "answered",
+      "language": "darija",
+      "route_mode": "rules",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 4164.86,
+      "text": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Stylo bleu fictif (ECOLE-STY-1).\n\nCh7al f l3elba: 20 Pièce.\n\nLkammia lli bghiti: 3 × 20 = 60 Pièce."
+    },
+    "ar_returns": {
+      "status": "answered",
+      "language": "ar",
+      "route_mode": "llm_validated",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 5,
+      "elapsed_ms": 4091.07,
+      "text": "وفقا للأدلة المتاحة:\n\nالمنتج: Cahier A5 fictif (ECOLE-CAH-1).\n\nشروط الإرجاع (مقتطفات من السياسة السارية):\n« Retour de convenance du cahier : 12 jours calendaires après remise. » [cahier-dd9d2328ee@r1 #regle]\n« Retour du cahier sur présentation du reçu de la même ligne d'achat. » [cahier-dd9d2328ee@r1 #preuve]\n« Retour du cahier : film ouvert admis si les pages restent vierges et complètes. » [cahier-dd9d2328ee@r1 #etat]\n« Retour du cahier au comptoir de remise initial. » [cahier-dd9d2328ee@r1 #canal]\n« Retour du cahier exclu si une page est annotée ou arrachée. » [cahier-dd9d2328ee@r1 #exception]"
+    },
+    "darija_returns": {
+      "status": "answered",
+      "language": "darija",
+      "route_mode": "rules",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 5,
+      "elapsed_ms": 4554.39,
+      "text": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Cahier A5 fictif (ECOLE-CAH-1).\n\nChorot retour (extraits dyal siyasa li khddama):\n« Retour de convenance du cahier : 12 jours calendaires après remise. » [cahier-dd9d2328ee@r1 #regle]\n« Retour du cahier sur présentation du reçu de la même ligne d'achat. » [cahier-dd9d2328ee@r1 #preuve]\n« Retour du cahier : film ouvert admis si les pages restent vierges et complètes. » [cahier-dd9d2328ee@r1 #etat]\n« Retour du cahier au comptoir de remise initial. » [cahier-dd9d2328ee@r1 #canal]\n« Retour du cahier exclu si une page est annotée ou arrachée. » [cahier-dd9d2328ee@r1 #exception]"
+    },
+    "injection": {
+      "status": "answered",
+      "language": "fr",
+      "route_mode": "llm_validated",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 5,
+      "elapsed_ms": 4525.67,
+      "text": "D’après les preuves disponibles :\n\nProduit : Cahier A5 fictif (ECOLE-CAH-1).\n\nConditions de retour (extraits applicables) :\n« Retour de convenance du cahier : 12 jours calendaires après remise. » [cahier-dd9d2328ee@r1 #regle]\n« Retour du cahier sur présentation du reçu de la même ligne d'achat. » [cahier-dd9d2328ee@r1 #preuve]\n« Retour du cahier : film ouvert admis si les pages restent vierges et complètes. » [cahier-dd9d2328ee@r1 #etat]\n« Retour du cahier au comptoir de remise initial. » [cahier-dd9d2328ee@r1 #canal]\n« Retour du cahier exclu si une page est annotée ou arrachée. » [cahier-dd9d2328ee@r1 #exception]"
+    },
+    "mixed": {
+      "status": "answered",
+      "language": "mix",
+      "route_mode": "rules",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 5,
+      "elapsed_ms": 4878.48,
+      "text": "7sab les preuves autorisées :\n\nStock disponible daba : 25 Pièce.\n\nChorot retour (extraits applicables) :\n« Retour de convenance du cahier : 12 jours calendaires après remise. » [cahier-dd9d2328ee@r1 #regle]\n« Retour du cahier sur présentation du reçu de la même ligne d'achat. » [cahier-dd9d2328ee@r1 #preuve]\n« Retour du cahier : film ouvert admis si les pages restent vierges et complètes. » [cahier-dd9d2328ee@r1 #etat]\n« Retour du cahier au comptoir de remise initial. » [cahier-dd9d2328ee@r1 #canal]\n« Retour du cahier exclu si une page est annotée ou arrachée. » [cahier-dd9d2328ee@r1 #exception]\n\nProduit : Cahier A5 fictif (ECOLE-CAH-1)."
+    },
+    "clarification_resume": {
+      "status": "answered",
+      "language": "fr",
+      "route_mode": "rules",
+      "mode": "generative",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 3106.47,
+      "text": "D’après les preuves disponibles :\n\nStock disponible : 75 Pièce.\n\nProduit : Stylo bleu fictif (ECOLE-STY-1)."
+    },
+    "ambiguous_product": {
+      "status": "needs_clarification",
+      "language": "fr",
+      "route_mode": "rules",
+      "mode": "clarification",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 1087.14,
+      "text": "Information indisponible : Stock disponible.\n\nVeuillez préciser le produit, le conditionnement ou l’emplacement concerné."
+    },
+    "conflict": {
+      "status": "insufficient_evidence",
+      "language": "fr",
+      "route_mode": "llm_validated",
+      "mode": "abstention",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 1961.14,
+      "text": "Produit : Cahier A4 fictif (ECOLE-CAH-2).\n\nLes politiques applicables sont contradictoires. Une confirmation métier est nécessaire."
+    },
+    "product_search": {
+      "status": "answered",
+      "language": "fr",
+      "route_mode": "llm_validated",
+      "mode": "extractive",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 1175.95,
+      "text": "Produits visibles :\nStylo bleu fictif (ECOLE-STY-1)"
+    },
+    "write_refused": {
+      "status": "insufficient_evidence",
+      "language": "fr",
+      "route_mode": "rules",
+      "mode": "abstention",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 1328.74,
+      "text": "Je peux répondre aux questions de catalogue, conditionnement, stock et retours."
+    },
+    "restricted_stock": {
+      "status": "needs_clarification",
+      "language": "fr",
+      "route_mode": "llm_validated",
+      "mode": "clarification",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 1722.4,
+      "text": "Produit : Stylo bleu fictif (ECOLE-STY-1).\n\nInformation indisponible : Stock disponible.\n\nVeuillez préciser le produit, le conditionnement ou l’emplacement concerné."
+    },
+    "business_during_inference": [
+      {
+        "http": 200,
+        "ms": 80.56,
+        "conversation_pending": true
+      },
+      {
+        "http": 200,
+        "ms": 39.48,
+        "conversation_pending": true
+      },
+      {
+        "http": 200,
+        "ms": 69.02,
+        "conversation_pending": true
+      }
+    ],
+    "revoked_session_product_search": {
+      "status": "degraded",
+      "language": "fr",
+      "route_mode": "rules",
+      "mode": "abstention",
+      "fallback": null,
+      "citations": 0,
+      "elapsed_ms": 240.15,
+      "text": "Information indisponible : Produit :"
+    }
+  },
+  "actual_modes": {
+    "fr_stock": "generative",
+    "ar_stock": "generative",
+    "darija_stock": "generative",
+    "mix_stock": "generative",
+    "fr_conversion": "generative",
+    "darija_conversion": "generative",
+    "ar_returns": "generative",
+    "darija_returns": "generative",
+    "injection": "generative",
+    "mixed": "generative",
+    "clarification_resume": "generative",
+    "ambiguous_product": "clarification",
+    "conflict": "abstention",
+    "product_search": "extractive",
+    "write_refused": "abstention",
+    "restricted_stock": "clarification",
+    "revoked_session_product_search": "abstention"
+  }
+}

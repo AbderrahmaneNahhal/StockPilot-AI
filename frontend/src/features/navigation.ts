@@ -188,6 +188,7 @@ export const navigation = [
 
 export type NavigationItem = (typeof navigation)[number];
 export const implementedNavigation = new Set([
+  ...(import.meta.env.VITE_RAG_RECIPE === "true" ? ["assistant"] : []),
   "stocks",
   "stock-locations",
   "movements",

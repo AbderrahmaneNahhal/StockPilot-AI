@@ -3,7 +3,7 @@
 from urllib.request import ProxyHandler, Request, build_opener
 
 from packages.answer_service.http import NoRedirect
-from packages.contracts.tools_v1 import TOOL_PATH, OfferResult, Resolution, Resolve
+from packages.contracts.tools_v1 import TOOL_PATH, ContextOptions, Discover, OfferResult, Resolution, Resolve
 from packages.interservice.delegation import ForbiddenDelegation
 from packages.interservice.tools import sign_call, verify_grant
 
@@ -30,7 +30,7 @@ class BusinessToolClient:
                 raw = response.read(16385)
             if len(raw) > 16384:
                 raise ValueError("Réponse outil hors limite.")
-            model = Resolution if isinstance(data, Resolve) else OfferResult
+            model = Resolution if isinstance(data, Resolve) else ContextOptions if isinstance(data, Discover) else OfferResult
             return model.model_validate_json(raw)
 
         return call

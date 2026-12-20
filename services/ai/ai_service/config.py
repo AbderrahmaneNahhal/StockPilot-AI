@@ -18,3 +18,10 @@ class Settings(BaseSettings):
     reranker_url: AnyHttpUrl | None = None
     tool_origin: AnyHttpUrl | None = None
     tool_signing_key: Path | None = None
+    retrieval_ledger: Path | None = None
+    retrieval_ledger_id: str | None = None
+    extractive_recipe_enabled: bool = False
+    conversation_recipe_enabled: bool = False
+    agent_recipe_enabled: bool = False
+    llm_generation_enabled: bool = False
+    llm_timeout_seconds: float = Field(default=8, gt=0, le=12)

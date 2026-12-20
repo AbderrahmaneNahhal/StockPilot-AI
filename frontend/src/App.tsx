@@ -14,6 +14,7 @@ import { Contacts } from "./pages/Contacts";
 import { ImportExport } from "./pages/ImportExport";
 import { Stocks } from "./pages/Stocks";
 import { Documents } from "./pages/Documents";
+import { RecipeAssistant } from "./pages/RecipeAssistant";
 import { Loading } from "./components/feedback";
 import { visibleNavigation } from "./features/navigation";
 import { SessionProvider, useSession } from "./features/auth/SessionContext";
@@ -91,6 +92,7 @@ export function Workspace() {
     content = <Contacts key={current.id} kind={current.id} />;
   else if (current.id === "transfers") content = <ImportExport />;
   else if (current.id === "documents") content = <Documents admissionOpen={documents === "ready"} />;
+  else if (current.id === "assistant" && import.meta.env.VITE_RAG_RECIPE === "true") content = <RecipeAssistant />;
   else if (
     [
       "stocks",

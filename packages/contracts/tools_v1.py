@@ -38,13 +38,32 @@ class Offer(ToolRequest):
     location_id: UUID | None = None
 
 
-ToolCall = Annotated[Resolve | Offer, Field(discriminator="operation")]
+class Discover(ToolRequest):
+    operation: Literal["product.context.read"] = "product.context.read"
+    product_id: UUID
+    packaging: bool = False
+    stock: bool = False
+    pack_unit: Literal["CARTON", "BOX", "PACK", "REAM", "OTHER"] | None = None
+
+    @model_validator(mode="after")
+    def check_topics(self):
+        if not (self.packaging or self.stock):
+            raise ValueError("No context requested")
+        return self
+
+
+ToolCall = Annotated[Resolve | Offer | Discover, Field(discriminator="operation")]
 
 
 class VisibleOption(Contract):
     id: UUID
     label: str = Field(min_length=1, max_length=200)
     reference: str | None = Field(default=None, max_length=80)
+
+
+class ContextOptions(Contract):
+    packagings: tuple[VisibleOption, ...] = Field(default=(), max_length=16)
+    locations: tuple[VisibleOption, ...] = Field(default=(), max_length=16)
 
 
 class Resolution(Contract):

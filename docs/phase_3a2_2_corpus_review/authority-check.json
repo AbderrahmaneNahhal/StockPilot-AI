@@ -1,0 +1,9 @@
+{
+  "draft1_documents_validated": 74,
+  "draft2_individual_documents_validated": 83,
+  "draft2_package_gate": "mandatory_authority_per_informational_group",
+  "groups_blocking_package": 36,
+  "transient_positive_control_passed": true,
+  "application_files_changed_for_review": 0,
+  "ingestion_run": false
+}

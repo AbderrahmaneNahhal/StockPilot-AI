@@ -1,0 +1,91 @@
+name: stockpilot-phase3b
+services:
+  ai:
+    image: stockpilot-phase3b-control:local
+    mem_limit: 384m
+    environment:
+      SPO_AI_AGENT_RECIPE_ENABLED: "true"
+      SPO_AI_RETRIEVAL_LEDGER_ID: stockpilot-phase3b-technical
+      SPO_AI_LLM_GENERATION_ENABLED: "${SPO_3B_ENABLE_LLM:-false}"
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    volumes: !override
+      - ../../../services/ai/ai_service:/srv/control/ai_service:ro
+      - ../../../packages:/srv/packages:ro
+      - ../../../.cache/phase3b/ledger:/ledger:ro
+  ai-migrate:
+    image: stockpilot-phase3b-control:local
+    environment:
+      SPO_AI_AGENT_SCHEMA: "1"
+  business:
+    environment:
+      AI_AGENT_RECIPE_ENABLED: "true"
+      CORS_ORIGINS: '["http://127.0.0.1:8034"]'
+  business-init:
+    volumes:
+      - ../../phase_3b:/agent-recipe:ro
+    command: ["python", "/agent-recipe/setup_business.py"]
+  qualify:
+    image: stockpilot-phase3b-control:local
+    mem_limit: 384m
+    volumes: !override
+      - ../../phase_3a1:/recipe:ro
+      - ../../phase_3a2_2:/retrieval-recipe:ro
+      - ../../phase_3a3:/conversation-recipe:ro
+      - ../../phase_3b:/agent-recipe:ro
+      - ../../../services/ai/ai_service:/srv/control/ai_service:ro
+      - ../../../packages:/srv/packages:ro
+      - ../../../.cache/phase3b/ledger:/ledger
+      - ../../../.cache/phase3b/evidence:/evidence
+    command: ["python", "/agent-recipe/qualify.py"]
+  frontend:
+    ports: !override ["127.0.0.1:8034:8080"]
+    volumes: !override
+      - ../../../.cache/phase3b/frontend-dist:/usr/share/nginx/html:ro
+      - ../phase_3a3/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+  llm-qualify:
+    profiles: ["phase3a3-only"]
+secrets:
+  postgres_admin:
+    file: ../../../.cache/phase3b/credentials/postgres_admin
+  business_db:
+    file: ../../../.cache/phase3b/credentials/business_db
+  ai_db:
+    file: ../../../.cache/phase3b/credentials/ai_db
+  ai_migrator:
+    file: ../../../.cache/phase3b/credentials/ai_migrator
+  web_jwt:
+    file: ../../../.cache/phase3b/credentials/web_jwt
+  fixture_user:
+    file: ../../../.cache/phase3b/credentials/fixture_user
+  denied_user:
+    file: ../../../.cache/phase3b/credentials/denied_user
+  answer_private:
+    file: ../../../.cache/phase3b/credentials/answer_private
+  answer_public:
+    file: ../../../.cache/phase3b/credentials/answer_public
+  tool_private:
+    file: ../../../.cache/phase3b/credentials/tool_private
+  tool_public:
+    file: ../../../.cache/phase3b/credentials/tool_public
+  indexer:
+    file: ../../../.cache/phase3b/credentials/indexer
+networks:
+  ai_data:
+    ipam:
+      config: !override [{subnet: "10.245.34.0/28"}]
+  business_data:
+    ipam:
+      config: !override [{subnet: "10.245.34.16/28"}]
+  control:
+    ipam:
+      config: !override [{subnet: "10.245.34.32/28"}]
+  inference:
+    ipam:
+      config: !override [{subnet: "10.245.34.48/28"}]
+  llm_inference:
+    ipam:
+      config: !override [{subnet: "10.245.34.64/28"}]
+  demo_access:
+    ipam:
+      config: !override [{subnet: "10.245.34.80/28"}]

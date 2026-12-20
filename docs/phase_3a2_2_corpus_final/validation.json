@@ -1,0 +1,34 @@
+{
+  "baseline": "e4a6e65cc98d81c57a7a07d2d9cd7792b03b3f9e",
+  "manifest_schema": 2,
+  "manifest_sha256": "c2e78e1627165a51c2231a7b0108b47930cf469f12c1de5209dd75625405eea3",
+  "approval_payload_sha256": "153e1adf579d9c8abf463e0c390e3a5070617441be25fd47401abc6fa75ead78",
+  "approval": "draft",
+  "validated_documents": 83,
+  "editorial_edits": 15,
+  "changed_texts": 11,
+  "unchanged_texts": 72,
+  "policy_references": 36,
+  "intentional_conflicts_unchanged": 2,
+  "offline_real_validator": {
+    "draft1_documents": 74,
+    "draft1_payload_sha256": "2c82666f057af835df170ed9d2d0aab46c7ed6cb702920250f990ca3bcb857b0",
+    "draft2_documents": 83
+  },
+  "tests": {
+    "authority": 14,
+    "control_unit": 4,
+    "laboratory": 68,
+    "technical_acl_matrix": 120
+  },
+  "integrity": {
+    "historical_hashes": 164,
+    "phase2d_sealed_sources": 35,
+    "draft1_files": 77,
+    "index_empty": true
+  },
+  "draft2_activated": false,
+  "recipe_stopped": true,
+  "recipe_volume": "stockpilot-phase3a22_postgres_data",
+  "aud11": "open"
+}

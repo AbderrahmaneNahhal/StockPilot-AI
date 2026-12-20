@@ -12,7 +12,7 @@ from app.modules.catalog.models import Product, ProductPackaging
 from app.modules.stocks.models import StockBalance, StockLocation
 from app.modules.stocks.queries import available_quantity, scope
 from app.modules.stocks.service import exact_quantities
-from packages.contracts.tools_v1 import AvailableStock, FactEvidence, OfferResult, Packaging, Resolution, Resolve, VisibleOption
+from packages.contracts.tools_v1 import AvailableStock, ContextOptions, Discover, FactEvidence, OfferResult, Packaging, Resolution, Resolve, VisibleOption
 
 
 def resolve_product(session, data):
@@ -68,7 +68,21 @@ def read_offer(session, actor, capabilities, data):
                        stock_status="available" if stock else "unavailable")
 
 
+def discover_context(session, actor, capabilities, data):
+    if not session.scalar(select(Product.id).where(Product.id == data.product_id, Product.is_active)):
+        return ContextOptions()
+    from app.modules.ai_gateway.conversation_routes import locations, options, packagings
+    return ContextOptions(
+        packagings=options(packagings(session, data.product_id, data.pack_unit))
+        if data.packaging and "catalog.packaging.read" in capabilities else (),
+        locations=options(locations(session, actor))
+        if data.stock and "stock.available.read" in capabilities else (),
+    )
+
+
 def run_read(session, actor, capabilities, data):
     if isinstance(data, Resolve):
         return resolve_product(session, data)
+    if isinstance(data, Discover):
+        return discover_context(session, actor, capabilities, data)
     return read_offer(session, actor, capabilities, data)

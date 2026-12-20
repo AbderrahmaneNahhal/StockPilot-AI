@@ -43,6 +43,9 @@ class Settings(BaseSettings):
     catalog_encoder_url: Literal["", "http://catalog-encoder:9079"] = ""
     ai_answer_mode: Literal["disabled", "in_process", "http"] = "disabled"
     ai_tools_recipe_enabled: bool = False
+    ai_rag_recipe_enabled: bool = False
+    ai_conversation_recipe_enabled: bool = False
+    ai_agent_recipe_enabled: bool = False
     postgres_host: str | None = None
     postgres_port: int = Field(default=5432, ge=1, le=65535)
     postgres_db: str | None = None

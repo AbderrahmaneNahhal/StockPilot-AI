@@ -1,0 +1,30 @@
+{
+  "components": 9,
+  "groups_by_partition": {
+    "development": [
+      "crayons",
+      "chemises",
+      "cahiers"
+    ],
+    "validation": [
+      "classeurs",
+      "stylos",
+      "agrafes"
+    ],
+    "test": [
+      "blocs-notes",
+      "ramettes",
+      "marqueurs"
+    ]
+  },
+  "documents": 74,
+  "by_language": {
+    "fr": 29,
+    "ar": 18,
+    "darija-latn": 9,
+    "mix": 18
+  },
+  "approval": "draft",
+  "template_authorship": "AI-assisted template design; automatic rendering",
+  "questions_generated": 0
+}

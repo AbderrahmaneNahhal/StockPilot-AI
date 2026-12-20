@@ -71,7 +71,9 @@ def tool_router(mode):
             raise HTTPException(503, "tool_unavailable") from None
 
     if mode == "http":
-        @router.post(TOOL_PATH, response_model=Resolution | OfferResult, include_in_schema=False)
+        from packages.contracts.tools_v1 import ContextOptions
+
+        @router.post(TOOL_PATH, response_model=Resolution | OfferResult | ContextOptions, include_in_schema=False)
         async def tool(request: Request, response: Response, session: Database):
             if request.url.query or request.scope.get("raw_path") != TOOL_PATH.encode():
                 raise HTTPException(403, "tool_forbidden")

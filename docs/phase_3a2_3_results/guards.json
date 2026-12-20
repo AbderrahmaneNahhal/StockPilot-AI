@@ -1,0 +1,9 @@
+{
+  "missing_exception_refused": true,
+  "unlinked_exception_refused": true,
+  "client_scope_refused": true,
+  "legacy_v2_preserved": true,
+  "revoked_session_refused_on_structured_route": true,
+  "revoked_session_citations_refused": true,
+  "scientific_qualification": false
+}

@@ -1,0 +1,110 @@
+name: stockpilot-phase3a22
+
+services:
+  ai:
+    image: stockpilot-phase3a22-control:local
+    networks: [ai_data, control, inference]
+    environment:
+      SPO_AI_E5_URL: http://encoder:9079
+      SPO_AI_RETRIEVAL_LEDGER: /ledger
+      SPO_AI_RETRIEVAL_LEDGER_ID: stockpilot-phase3a22-technical
+    volumes:
+      - ../../../.cache/phase3a22/ledger:/ledger:ro
+  business:
+    image: stockpilot-phase3a22-business:local
+  business-local:
+    image: stockpilot-phase3a22-business:local
+  business-init:
+    image: stockpilot-phase3a22-business:local
+  provision:
+    image: stockpilot-phase3a22-control:local
+  ai-migrate:
+    image: stockpilot-phase3a22-control:local
+    environment:
+      SPO_AI_RETRIEVAL_SCHEMA: "1"
+  encoder:
+    image: stockpilot-documents-demo-catalog-encoder:latest
+    pull_policy: never
+    networks: [inference]
+    volumes:
+      - ../../scripts:/lab/scripts:ro
+      - ../../configs/phase_2b:/lab/configs/phase_2b:ro
+      - ../../models/phase_2b/e5:/lab/models/phase_2b/e5:ro
+      - ../../phase_3a2_2:/documents-inference:ro
+      - ../phase_3a2_2/protocol-lock.json:/documents-config/protocol-lock.json:ro
+    environment:
+      PYTHONPATH: /lab/scripts
+    cpus: 1
+    mem_limit: 1536m
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ["/tmp:size=48m,mode=1777"]
+    command: ["python", "/documents-inference/encoder.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9079/health',timeout=2)"]
+      interval: 3s
+      retries: 25
+  extension-init:
+    image: stockpilot-phase3a22-control:local
+    pull_policy: never
+    profiles: [setup]
+    networks: [ai_data]
+    secrets: [postgres_admin, indexer]
+    volumes:
+      - ../../phase_3a1:/recipe:ro
+      - ../../phase_3a2_2:/retrieval-recipe:ro
+    command: ["python", "/retrieval-recipe/bootstrap.py", "provision"]
+  qualify:
+    image: stockpilot-phase3a22-control:local
+    networks: [ai_data, business_data, control, inference]
+    volumes: !override
+      - ../../phase_3a1:/recipe:ro
+      - ../../phase_3a2_2:/retrieval-recipe:ro
+      - ../../../services/ai/tests:/contract-tests:ro
+      - ../../../.cache/phase3a22/evidence:/evidence
+      - ../../../.cache/phase3a22/ledger:/ledger
+    secrets: [indexer]
+    command: ["python", "/retrieval-recipe/qualify.py"]
+
+secrets:
+  postgres_admin:
+    file: ../../../.cache/phase3a22/credentials/postgres_admin
+  business_db:
+    file: ../../../.cache/phase3a22/credentials/business_db
+  ai_db:
+    file: ../../../.cache/phase3a22/credentials/ai_db
+  ai_migrator:
+    file: ../../../.cache/phase3a22/credentials/ai_migrator
+  web_jwt:
+    file: ../../../.cache/phase3a22/credentials/web_jwt
+  fixture_user:
+    file: ../../../.cache/phase3a22/credentials/fixture_user
+  denied_user:
+    file: ../../../.cache/phase3a22/credentials/denied_user
+  answer_private:
+    file: ../../../.cache/phase3a22/credentials/answer_private
+  answer_public:
+    file: ../../../.cache/phase3a22/credentials/answer_public
+  tool_private:
+    file: ../../../.cache/phase3a22/credentials/tool_private
+  tool_public:
+    file: ../../../.cache/phase3a22/credentials/tool_public
+  indexer:
+    file: ../../../.cache/phase3a22/credentials/indexer
+
+networks:
+  ai_data:
+    ipam:
+      config: [{subnet: "${SPO_3A22_AI_SUBNET:-10.245.22.0/28}"}]
+  business_data:
+    ipam:
+      config: [{subnet: "${SPO_3A22_BUSINESS_SUBNET:-10.245.22.16/28}"}]
+  control:
+    ipam:
+      config: [{subnet: "${SPO_3A22_CONTROL_SUBNET:-10.245.22.32/28}"}]
+  inference:
+    internal: true
+    ipam:
+      config: [{subnet: "${SPO_3A22_INFERENCE_SUBNET:-10.245.22.48/28}"}]

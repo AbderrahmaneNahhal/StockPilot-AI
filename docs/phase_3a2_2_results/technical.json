@@ -1,0 +1,88 @@
+{
+  "projection_fragments_long_fixture": {
+    "structural": 17,
+    "sliding": 19,
+    "contextual": 17,
+    "parent-child": 57
+  },
+  "technical_matrix": {
+    "target_eligible": 15,
+    "target_excluded": 75,
+    "profile_refused": 30
+  },
+  "two_invalid_admissions_refused": true,
+  "publication_idempotent": true,
+  "failed_publication_atomic": true,
+  "hybrid_cases": [
+    {
+      "strategy": "structural",
+      "k": 10,
+      "reservation": "none",
+      "branches": {
+        "lexical": 2,
+        "dense": 4
+      },
+      "champions": {
+        "lexical": "exact",
+        "dense": "exact"
+      },
+      "tokens": 114
+    },
+    {
+      "strategy": "sliding",
+      "k": 30,
+      "reservation": "limited",
+      "branches": {
+        "lexical": 2,
+        "dense": 4
+      },
+      "champions": {
+        "lexical": "exact",
+        "dense": "exact"
+      },
+      "tokens": 114
+    },
+    {
+      "strategy": "parent-child",
+      "k": 60,
+      "reservation": "adaptive",
+      "branches": {
+        "lexical": 2,
+        "dense": 4
+      },
+      "champions": {
+        "lexical": "exact",
+        "dense": "exact"
+      },
+      "tokens": 114
+    },
+    {
+      "strategy": "contextual",
+      "k": 60,
+      "reservation": "none",
+      "branches": {
+        "lexical": 2,
+        "dense": 4
+      },
+      "champions": {
+        "lexical": "exact",
+        "dense": "exact"
+      },
+      "tokens": 130
+    }
+  ],
+  "rights": {
+    "source_revoked_between_retrieval_and_return": true,
+    "session_revoked_between_retrieval_and_return": true,
+    "revocation_survives_pointer_rollback": true
+  },
+  "database_connection_refusals": 4,
+  "fixture_data_unchanged": true,
+  "identity": {
+    "repo": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimensions": 384,
+    "tokenizer_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+  },
+  "fallback_collection": "technical-bb8834dd3c"
+}

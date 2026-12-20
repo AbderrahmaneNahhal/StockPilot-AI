@@ -25,12 +25,12 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class AnswerTransport:
-    def __init__(self, origin: str, timeout: float, concurrency: int):
+    def __init__(self, origin: str, timeout: float, concurrency: int, *, max_timeout: float = 5):
         url = urlsplit(origin)
         if (url.scheme not in {"http", "https"} or not url.hostname or url.username is not None or
                 url.path not in ("", "/") or url.query or url.fragment):
             raise ValueError("Origine du service IA invalide.")
-        if not 0 < timeout <= 5 or not 1 <= concurrency <= 8:
+        if not 0 < timeout <= max_timeout <= 15 or not 1 <= concurrency <= 8:
             raise ValueError("Budget du client IA hors limites.")
         self.origin = origin.rstrip("/")
         self.url = self.origin + ANSWER_PATH
@@ -49,7 +49,7 @@ class AnswerTransport:
             raise ValueError("Réponse IA trop volumineuse.")
         return response_type.model_validate_json(payload)
 
-    def exchange(self, outbound, response_type=None):
+    def exchange(self, outbound, response_type=None, *, agent_errors=False):
         if not self.slots.acquire(blocking=False):
             return None, "overloaded"
         try:
@@ -66,6 +66,8 @@ class AnswerTransport:
             return None, "timeout"
         except HTTPError as error:
             with error:
+                if agent_errors and error.code in (401, 403, 409):
+                    return None, str(error.code)
                 return None, "overloaded" if error.code == 429 else "service_unavailable"
         except URLError as error:
             return None, "timeout" if isinstance(error.reason, TimeoutError) else "service_unavailable"

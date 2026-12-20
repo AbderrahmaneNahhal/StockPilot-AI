@@ -1,0 +1,229 @@
+{
+  "direct": {
+    "http": 200,
+    "elapsed_ms": 2628.56,
+    "answer": {
+      "request_id": "32694fcb-3454-4522-afb9-55d262888c3d",
+      "fixture": true,
+      "intent": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "reference": "ECOLE-STY-1",
+        "label": "",
+        "pack_unit": null,
+        "requested_count": null,
+        "location_name": "Camion"
+      },
+      "route_mode": "rules",
+      "mode_used": "generative",
+      "status": "answered",
+      "text": "D’après les preuves disponibles :\n\nStock disponible : 75 Pièce.\n\nProduit : Stylo BIC bleu fictif (ECOLE-STY-1).",
+      "result": {
+        "request_id": "32694fcb-3454-4522-afb9-55d262888c3d",
+        "contract_version": "v2",
+        "fixture": true,
+        "status": "answered",
+        "parts": [
+          {
+            "topic": "stock",
+            "status": "available",
+            "evidence": {
+              "facts": [
+                {
+                  "evidence_id": "fc6d9976-a9b1-4ca2-a95d-8c931d6aa1e9",
+                  "snapshot_id": "dea2a615-c83b-4161-b66d-3dc0fb621758",
+                  "source": "business",
+                  "revision": "0",
+                  "observed_at": "2026-12-20T13:18:27.320432Z",
+                  "amount": "75.000000",
+                  "unit": "Pièce"
+                }
+              ],
+              "passages": []
+            },
+            "text": "Stock disponible : 75.000000 Pièce.",
+            "retrieval_mode": null,
+            "reason": null
+          }
+        ],
+        "clarification": null,
+        "progress": null,
+        "product": {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        "conversion": null
+      },
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "35d0af12-b7ea-4b48-a01b-cbbb878461f6",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 3
+    }
+  },
+  "multi_tools": {
+    "http": 200,
+    "elapsed_ms": 2119.97,
+    "answer": {
+      "request_id": "31261d22-38c6-474b-b51d-7bebd3dba712",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "stock",
+          "packaging"
+        ],
+        "reference": "ECOLE-STY-1",
+        "label": "",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "generative",
+      "status": "answered",
+      "text": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Stylo BIC bleu fictif (ECOLE-STY-1).\n\nStock li kayn daba: 75 Pièce.\n\nCh7al f l3elba: 20 Pièce.\n\nStock b conditionnements: 3 CARTON + 15 Pièce.\n\nLkammia lli bghiti: 3 × 20 = 60 Pièce.",
+      "result": {
+        "request_id": "31261d22-38c6-474b-b51d-7bebd3dba712",
+        "contract_version": "v2",
+        "fixture": true,
+        "status": "answered",
+        "parts": [
+          {
+            "topic": "stock",
+            "status": "available",
+            "evidence": {
+              "facts": [
+                {
+                  "evidence_id": "101f60bc-6ad7-452b-aaef-7472e1a576bc",
+                  "snapshot_id": "3d721f6e-63c6-4ab4-bed7-95a0770e4642",
+                  "source": "business",
+                  "revision": "0",
+                  "observed_at": "2026-12-20T13:18:29.453790Z",
+                  "amount": "75.000000",
+                  "unit": "Pièce"
+                }
+              ],
+              "passages": []
+            },
+            "text": "Stock disponible : 75.000000 Pièce.",
+            "retrieval_mode": null,
+            "reason": null
+          },
+          {
+            "topic": "packaging",
+            "status": "available",
+            "evidence": {
+              "facts": [
+                {
+                  "evidence_id": "461021c7-3f65-46ef-8eeb-e866b2a1da27",
+                  "snapshot_id": "3d721f6e-63c6-4ab4-bed7-95a0770e4642",
+                  "source": "business",
+                  "revision": "1",
+                  "observed_at": "2026-12-20T13:18:29.453790Z",
+                  "amount": "20.000000",
+                  "unit": "Pièce"
+                }
+              ],
+              "passages": []
+            },
+            "text": "Conditionnement : 20.000000 Pièce.",
+            "retrieval_mode": null,
+            "reason": null
+          }
+        ],
+        "clarification": null,
+        "progress": null,
+        "product": {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        "conversion": {
+          "packaging_id": "00000000-0000-0000-0000-0000000000cc",
+          "location_id": "00000000-0000-0000-0000-00000000012f",
+          "snapshot_id": "3d721f6e-63c6-4ab4-bed7-95a0770e4642",
+          "pack_unit": "CARTON",
+          "whole_packs": 3,
+          "remainder": "15.000000"
+        }
+      },
+      "choices": [],
+      "discriminator": null,
+      "calculation": {
+        "count": 3,
+        "amount": "60.000000",
+        "unit": "Pièce",
+        "snapshot_id": "3d721f6e-63c6-4ab4-bed7-95a0770e4642"
+      },
+      "fallback_reason": null,
+      "conversation_id": "9dae31ad-b55d-427f-a875-03a477a289cc",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 3
+    }
+  },
+  "interrupt": {
+    "http": 200,
+    "elapsed_ms": 282.35,
+    "answer": {
+      "request_id": "ce55ecfe-5d55-4d14-abb0-3a15ef510bee",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": null,
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "clarification",
+      "status": "needs_clarification",
+      "text": "3afak 7edded lproduit, lconditionnement wla lmagasin.",
+      "result": null,
+      "choices": [
+        {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000069",
+          "label": "Stylo BIC noir fictif",
+          "reference": "ECOLE-STY-2"
+        }
+      ],
+      "discriminator": "product",
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "63297f98-8b2c-4cfa-8d38-ac507487b4d3",
+      "interrupted": true,
+      "stage": "clarification",
+      "steps": 7,
+      "tool_calls": 1
+    }
+  },
+  "foreign_thread": {
+    "http": 403,
+    "elapsed_ms": 44.71
+  },
+  "read_only": {
+    "commercial_state_unchanged": true
+  }
+}

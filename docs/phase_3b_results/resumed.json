@@ -1,0 +1,707 @@
+{
+  "resume_after_restart": {
+    "http": 200,
+    "elapsed_ms": 2928.89,
+    "answer": {
+      "request_id": "609ccd54-36a5-44f7-83bc-a11f8cace7c6",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": "ECOLE-STY-1",
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "generative",
+      "status": "answered",
+      "text": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Stylo BIC bleu fictif (ECOLE-STY-1).\n\nCh7al f l3elba: 20 Pièce.\n\nStock li kayn daba: 75 Pièce.\n\nStock b conditionnements: 3 CARTON + 15 Pièce.\n\nLkammia lli bghiti: 3 × 20 = 60 Pièce.",
+      "result": {
+        "request_id": "609ccd54-36a5-44f7-83bc-a11f8cace7c6",
+        "contract_version": "v2",
+        "fixture": true,
+        "status": "answered",
+        "parts": [
+          {
+            "topic": "packaging",
+            "status": "available",
+            "evidence": {
+              "facts": [
+                {
+                  "evidence_id": "0a0e53a4-a868-4867-96b3-b71d88c12960",
+                  "snapshot_id": "15dac8cd-96b2-4b93-bccb-61826d413925",
+                  "source": "business",
+                  "revision": "1",
+                  "observed_at": "2026-12-20T13:19:02.908420Z",
+                  "amount": "20.000000",
+                  "unit": "Pièce"
+                }
+              ],
+              "passages": []
+            },
+            "text": "Conditionnement : 20.000000 Pièce.",
+            "retrieval_mode": null,
+            "reason": null
+          },
+          {
+            "topic": "stock",
+            "status": "available",
+            "evidence": {
+              "facts": [
+                {
+                  "evidence_id": "a69fda6a-a10a-4d3b-bacf-fadaa52b454d",
+                  "snapshot_id": "15dac8cd-96b2-4b93-bccb-61826d413925",
+                  "source": "business",
+                  "revision": "0",
+                  "observed_at": "2026-12-20T13:19:02.908420Z",
+                  "amount": "75.000000",
+                  "unit": "Pièce"
+                }
+              ],
+              "passages": []
+            },
+            "text": "Stock disponible : 75.000000 Pièce.",
+            "retrieval_mode": null,
+            "reason": null
+          }
+        ],
+        "clarification": null,
+        "progress": null,
+        "product": {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        "conversion": {
+          "packaging_id": "00000000-0000-0000-0000-0000000000cc",
+          "location_id": "00000000-0000-0000-0000-00000000012f",
+          "snapshot_id": "15dac8cd-96b2-4b93-bccb-61826d413925",
+          "pack_unit": "CARTON",
+          "whole_packs": 3,
+          "remainder": "15.000000"
+        }
+      },
+      "choices": [],
+      "discriminator": null,
+      "calculation": {
+        "count": 3,
+        "amount": "60.000000",
+        "unit": "Pièce",
+        "snapshot_id": "15dac8cd-96b2-4b93-bccb-61826d413925"
+      },
+      "fallback_reason": null,
+      "conversation_id": "63297f98-8b2c-4cfa-8d38-ac507487b4d3",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 3
+    }
+  },
+  "contextual_returns": {
+    "http": 200,
+    "elapsed_ms": 2224.82,
+    "answer": {
+      "request_id": "cdc4ebe0-9d53-4cdb-bfc6-770f53b86dba",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "returns"
+        ],
+        "reference": "ECOLE-STY-1",
+        "label": "",
+        "pack_unit": null,
+        "requested_count": null,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "generative",
+      "status": "answered",
+      "text": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Stylo BIC bleu fictif (ECOLE-STY-1).\n\nChorot retour (extraits dyal siyasa li khddama):\n« Retour de convenance du stylo bleu : 8 jours calendaires après remise. » [stylo-bleu-653301230b@r1 #regle]\n« Retour du stylo bleu sur présentation du reçu de la même ligne d'achat. » [stylo-bleu-653301230b@r1 #preuve]\n« Retour du stylo bleu : carton extérieur ouvert admis si les lots restent scellés. » [stylo-bleu-653301230b@r1 #etat]\n« Retour du stylo bleu au comptoir de remise initial. » [stylo-bleu-653301230b@r1 #canal]\n« Retour du stylo bleu exclu si un sachet vendu en lot est ouvert. » [stylo-bleu-653301230b@r1 #exception]",
+      "result": {
+        "request_id": "cdc4ebe0-9d53-4cdb-bfc6-770f53b86dba",
+        "contract_version": "v2",
+        "fixture": true,
+        "status": "answered",
+        "parts": [
+          {
+            "topic": "returns",
+            "status": "available",
+            "evidence": {
+              "facts": [],
+              "passages": [
+                {
+                  "evidence_id": "6c252f11-81cf-55e1-82cd-758450941493",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "regle:18-88",
+                  "excerpt": "Retour de convenance du stylo bleu : 8 jours calendaires après remise.",
+                  "fragment_id": "9698034fcc588c47e134f0268ff4421bd683b425dde16362d90538cc91a470e6",
+                  "edition": "r-653301230b",
+                  "section": "regle",
+                  "start": 18,
+                  "end": 88
+                },
+                {
+                  "evidence_id": "ca784eb6-d367-5640-9eea-472440ac4a6b",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "preuve:116-187",
+                  "excerpt": "Retour du stylo bleu sur présentation du reçu de la même ligne d'achat.",
+                  "fragment_id": "237056279644adf60cb393f3949b601e371e0e1d3f8cafcad07172e12757f669",
+                  "edition": "r-653301230b",
+                  "section": "preuve",
+                  "start": 116,
+                  "end": 187
+                },
+                {
+                  "evidence_id": "0dfa1510-ce9e-58a0-9e37-a5c2518aa826",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "etat:205-286",
+                  "excerpt": "Retour du stylo bleu : carton extérieur ouvert admis si les lots restent scellés.",
+                  "fragment_id": "684bb1271f953df462d79d85090e8da23293bfdafc32af49727d0ff6207f874a",
+                  "edition": "r-653301230b",
+                  "section": "etat",
+                  "start": 205,
+                  "end": 286
+                },
+                {
+                  "evidence_id": "e9b01c63-2ae0-5544-aefe-097b19e70c97",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "canal:306-357",
+                  "excerpt": "Retour du stylo bleu au comptoir de remise initial.",
+                  "fragment_id": "088fe559b9a2471330db6f3f076825d2a4309afbc268e2600e39ee364d3aa386",
+                  "edition": "r-653301230b",
+                  "section": "canal",
+                  "start": 306,
+                  "end": 357
+                },
+                {
+                  "evidence_id": "902d65ff-8f0b-505c-8c33-82eaf51a6de7",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "exception:387-451",
+                  "excerpt": "Retour du stylo bleu exclu si un sachet vendu en lot est ouvert.",
+                  "fragment_id": "39591a0e71e0e1f258166e4696e5c10a7940d9dc4dbc383589a707bdbdd77dcc",
+                  "edition": "r-653301230b",
+                  "section": "exception",
+                  "start": 387,
+                  "end": 451
+                }
+              ]
+            },
+            "text": "Retour de convenance du stylo bleu : 8 jours calendaires après remise.\nRetour du stylo bleu sur présentation du reçu de la même ligne d'achat.\nRetour du stylo bleu : carton extérieur ouvert admis si les lots restent scellés.\nRetour du stylo bleu au comptoir de remise initial.\nRetour du stylo bleu exclu si un sachet vendu en lot est ouvert.",
+            "retrieval_mode": "hybrid",
+            "reason": null
+          }
+        ],
+        "clarification": null,
+        "progress": null,
+        "product": {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        "conversion": null
+      },
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "63297f98-8b2c-4cfa-8d38-ac507487b4d3",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 1
+    }
+  },
+  "conflicting_policy": {
+    "http": 200,
+    "elapsed_ms": 320.05,
+    "answer": {
+      "request_id": "5e3fd10a-042d-48a9-a32d-999c3e04b6ba",
+      "fixture": true,
+      "intent": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "returns"
+        ],
+        "reference": "ECOLE-STY-2",
+        "label": "",
+        "pack_unit": null,
+        "requested_count": null,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "abstention",
+      "status": "insufficient_evidence",
+      "text": "Produit : Stylo BIC noir fictif (ECOLE-STY-2).\n\nLes politiques applicables sont contradictoires. Une confirmation métier est nécessaire.",
+      "result": {
+        "request_id": "5e3fd10a-042d-48a9-a32d-999c3e04b6ba",
+        "contract_version": "v2",
+        "fixture": true,
+        "status": "insufficient_evidence",
+        "parts": [
+          {
+            "topic": "returns",
+            "status": "unavailable",
+            "evidence": {
+              "facts": [],
+              "passages": []
+            },
+            "text": null,
+            "retrieval_mode": null,
+            "reason": "conflicting_policies"
+          }
+        ],
+        "clarification": null,
+        "progress": null,
+        "product": {
+          "id": "00000000-0000-0000-0000-000000000069",
+          "label": "Stylo BIC noir fictif",
+          "reference": "ECOLE-STY-2"
+        },
+        "conversion": null
+      },
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "63836fff-3540-4a58-bde8-d92c12cf347d",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 1
+    }
+  },
+  "insufficient_evidence": {
+    "http": 200,
+    "elapsed_ms": 247.15,
+    "answer": {
+      "request_id": "3e75bee5-54e3-4579-8577-a8a0a440d28c",
+      "fixture": true,
+      "intent": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "reference": "INCONNU-999",
+        "label": "",
+        "pack_unit": null,
+        "requested_count": null,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "abstention",
+      "status": "insufficient_evidence",
+      "text": "Information indisponible : Produit :",
+      "result": null,
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "267dc378-a46a-4aee-a62a-bafd8be8b85f",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 1
+    }
+  },
+  "revocation_interrupt": {
+    "http": 200,
+    "elapsed_ms": 266.93,
+    "answer": {
+      "request_id": "362bede7-3531-46ea-8f7c-b49f73c65c76",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": null,
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "clarification",
+      "status": "needs_clarification",
+      "text": "3afak 7edded lproduit, lconditionnement wla lmagasin.",
+      "result": null,
+      "choices": [
+        {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000069",
+          "label": "Stylo BIC noir fictif",
+          "reference": "ECOLE-STY-2"
+        }
+      ],
+      "discriminator": "product",
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "10ed88ff-440b-4619-91c3-6cd86ccceed7",
+      "interrupted": true,
+      "stage": "clarification",
+      "steps": 7,
+      "tool_calls": 1
+    }
+  },
+  "revoked_resume": {
+    "http": 403,
+    "elapsed_ms": 9.34
+  },
+  "stale_choice_interrupt": {
+    "http": 200,
+    "elapsed_ms": 243.38,
+    "answer": {
+      "request_id": "53a099be-7bba-4b89-b569-2590a4a46960",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": null,
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "clarification",
+      "status": "needs_clarification",
+      "text": "3afak 7edded lproduit, lconditionnement wla lmagasin.",
+      "result": null,
+      "choices": [
+        {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000069",
+          "label": "Stylo BIC noir fictif",
+          "reference": "ECOLE-STY-2"
+        }
+      ],
+      "discriminator": "product",
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "e2252fd6-b89d-4801-9870-2c30733d0c4b",
+      "interrupted": true,
+      "stage": "clarification",
+      "steps": 7,
+      "tool_calls": 1
+    }
+  },
+  "stale_choice_resume": {
+    "http": 200,
+    "elapsed_ms": 258.23,
+    "answer": {
+      "request_id": "a5189a4d-0175-4450-be00-9cbdee70af75",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": "ECOLE-STY-1",
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "abstention",
+      "status": "insufficient_evidence",
+      "text": "Had lma3louma ma kaynach: Lproduit:",
+      "result": null,
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "e2252fd6-b89d-4801-9870-2c30733d0c4b",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 1
+    }
+  },
+  "budget_interrupt": {
+    "http": 200,
+    "elapsed_ms": 285.4,
+    "answer": {
+      "request_id": "83cb73d4-a115-4938-9bd7-a7ad024ac3f4",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": null,
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "clarification",
+      "status": "needs_clarification",
+      "text": "3afak 7edded lproduit, lconditionnement wla lmagasin.",
+      "result": null,
+      "choices": [
+        {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000069",
+          "label": "Stylo BIC noir fictif",
+          "reference": "ECOLE-STY-2"
+        }
+      ],
+      "discriminator": "product",
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "3f14e929-edfc-41fc-849b-15115c3dddf0",
+      "interrupted": true,
+      "stage": "clarification",
+      "steps": 7,
+      "tool_calls": 1
+    }
+  },
+  "budget_resume_1": {
+    "http": 200,
+    "elapsed_ms": 240.17,
+    "answer": {
+      "request_id": "90bb0284-3074-461c-b798-38dbafa9cf76",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": null,
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "clarification",
+      "status": "needs_clarification",
+      "text": "3afak 7edded lproduit, lconditionnement wla lmagasin.",
+      "result": null,
+      "choices": [
+        {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000069",
+          "label": "Stylo BIC noir fictif",
+          "reference": "ECOLE-STY-2"
+        }
+      ],
+      "discriminator": "product",
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "3f14e929-edfc-41fc-849b-15115c3dddf0",
+      "interrupted": true,
+      "stage": "clarification",
+      "steps": 7,
+      "tool_calls": 1
+    }
+  },
+  "budget_resume_2": {
+    "http": 200,
+    "elapsed_ms": 238.8,
+    "answer": {
+      "request_id": "fa13b7fb-79d8-4b5d-896f-3187dfe50994",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": null,
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "clarification",
+      "status": "needs_clarification",
+      "text": "3afak 7edded lproduit, lconditionnement wla lmagasin.",
+      "result": null,
+      "choices": [
+        {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000069",
+          "label": "Stylo BIC noir fictif",
+          "reference": "ECOLE-STY-2"
+        }
+      ],
+      "discriminator": "product",
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "3f14e929-edfc-41fc-849b-15115c3dddf0",
+      "interrupted": true,
+      "stage": "clarification",
+      "steps": 7,
+      "tool_calls": 1
+    }
+  },
+  "budget_resume_3": {
+    "http": 200,
+    "elapsed_ms": 244.41,
+    "answer": {
+      "request_id": "07f5bcc4-8b74-4bf1-9886-e0b76f4e5689",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "packaging",
+          "stock"
+        ],
+        "reference": null,
+        "label": "stylo",
+        "pack_unit": "CARTON",
+        "requested_count": 3,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "abstention",
+      "status": "insufficient_evidence",
+      "text": "3afak 7edded lproduit, lconditionnement wla lmagasin.",
+      "result": null,
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "3f14e929-edfc-41fc-849b-15115c3dddf0",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 1
+    }
+  },
+  "first_request": {
+    "http": 200,
+    "elapsed_ms": 1851.73,
+    "answer": {
+      "request_id": "c8e93963-44b8-4bd3-8fb8-daf479aeab03",
+      "fixture": true,
+      "intent": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "reference": "ECOLE-STY-1",
+        "label": "",
+        "pack_unit": null,
+        "requested_count": null,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "generative",
+      "status": "answered",
+      "text": "D’après les preuves disponibles :\n\nStock disponible : 75 Pièce.\n\nProduit : Stylo BIC bleu fictif (ECOLE-STY-1).",
+      "result": {
+        "request_id": "c8e93963-44b8-4bd3-8fb8-daf479aeab03",
+        "contract_version": "v2",
+        "fixture": true,
+        "status": "answered",
+        "parts": [
+          {
+            "topic": "stock",
+            "status": "available",
+            "evidence": {
+              "facts": [
+                {
+                  "evidence_id": "0b33d145-ad53-4703-9697-d2e5505dec19",
+                  "snapshot_id": "4d9459a5-5a51-4b70-aca4-b54ffd316048",
+                  "source": "business",
+                  "revision": "0",
+                  "observed_at": "2026-12-20T13:19:10.091523Z",
+                  "amount": "75.000000",
+                  "unit": "Pièce"
+                }
+              ],
+              "passages": []
+            },
+            "text": "Stock disponible : 75.000000 Pièce.",
+            "retrieval_mode": null,
+            "reason": null
+          }
+        ],
+        "clarification": null,
+        "progress": null,
+        "product": {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        "conversion": null
+      },
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": null,
+      "conversation_id": "a5dac254-f3a8-4550-8b36-26fb196e4c9f",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 3
+    }
+  },
+  "replay": {
+    "http": 409,
+    "elapsed_ms": 45.67
+  },
+  "read_only": {
+    "commercial_state_unchanged": true
+  },
+  "persistence": {
+    "checkpoints": 346,
+    "conversation_count": 25,
+    "token_pattern_hits": 0
+  }
+}

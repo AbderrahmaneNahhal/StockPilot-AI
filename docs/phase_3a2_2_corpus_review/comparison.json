@@ -1,0 +1,5573 @@
+{
+  "tokenizer": {
+    "implementation": "Tokenizers",
+    "version": "0.22.2",
+    "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "prefix": "passage: "
+  },
+  "drafts": {
+    "1": {
+      "documents": 74,
+      "words": {
+        "min": 21,
+        "median": 48.0,
+        "max": 58,
+        "total": 3317,
+        "by_band": {
+          "1-120": 74,
+          "121-300": 0,
+          "301-480": 0,
+          "481-720": 0,
+          "721+": 0
+        }
+      },
+      "languages": {
+        "fr": 29,
+        "ar": 18,
+        "darija-latn": 9,
+        "mix": 18
+      },
+      "rows": [
+        {
+          "id": "cahiers-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 58,
+          "e5_tokens": 89
+        },
+        {
+          "id": "cahiers-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "development",
+          "words": 49,
+          "e5_tokens": 87
+        },
+        {
+          "id": "cahiers-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "development",
+          "words": 51,
+          "e5_tokens": 101
+        },
+        {
+          "id": "cahiers-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "development",
+          "words": 43,
+          "e5_tokens": 82
+        },
+        {
+          "id": "cahiers-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "development",
+          "words": 32,
+          "e5_tokens": 78
+        },
+        {
+          "id": "cahiers-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "development",
+          "words": 48,
+          "e5_tokens": 80
+        },
+        {
+          "id": "cahiers-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "development",
+          "words": 21,
+          "e5_tokens": 44
+        },
+        {
+          "id": "cahiers-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 58,
+          "e5_tokens": 89
+        },
+        {
+          "id": "cahiers-retours-concurrent-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 58,
+          "e5_tokens": 89
+        },
+        {
+          "id": "ramettes-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 58,
+          "e5_tokens": 87
+        },
+        {
+          "id": "ramettes-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "test",
+          "words": 50,
+          "e5_tokens": 86
+        },
+        {
+          "id": "ramettes-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "test",
+          "words": 50,
+          "e5_tokens": 96
+        },
+        {
+          "id": "ramettes-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "test",
+          "words": 42,
+          "e5_tokens": 75
+        },
+        {
+          "id": "ramettes-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "test",
+          "words": 32,
+          "e5_tokens": 77
+        },
+        {
+          "id": "ramettes-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "test",
+          "words": 48,
+          "e5_tokens": 79
+        },
+        {
+          "id": "ramettes-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "test",
+          "words": 22,
+          "e5_tokens": 45
+        },
+        {
+          "id": "ramettes-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 58,
+          "e5_tokens": 87
+        },
+        {
+          "id": "blocs-notes-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 56,
+          "e5_tokens": 88
+        },
+        {
+          "id": "blocs-notes-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "test",
+          "words": 49,
+          "e5_tokens": 84
+        },
+        {
+          "id": "blocs-notes-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "test",
+          "words": 48,
+          "e5_tokens": 95
+        },
+        {
+          "id": "blocs-notes-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "test",
+          "words": 38,
+          "e5_tokens": 73
+        },
+        {
+          "id": "blocs-notes-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "test",
+          "words": 32,
+          "e5_tokens": 83
+        },
+        {
+          "id": "blocs-notes-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "test",
+          "words": 48,
+          "e5_tokens": 82
+        },
+        {
+          "id": "blocs-notes-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "test",
+          "words": 22,
+          "e5_tokens": 46
+        },
+        {
+          "id": "blocs-notes-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 56,
+          "e5_tokens": 88
+        },
+        {
+          "id": "stylos-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 58,
+          "e5_tokens": 88
+        },
+        {
+          "id": "stylos-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "validation",
+          "words": 50,
+          "e5_tokens": 90
+        },
+        {
+          "id": "stylos-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "validation",
+          "words": 51,
+          "e5_tokens": 101
+        },
+        {
+          "id": "stylos-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "validation",
+          "words": 43,
+          "e5_tokens": 81
+        },
+        {
+          "id": "stylos-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "validation",
+          "words": 32,
+          "e5_tokens": 79
+        },
+        {
+          "id": "stylos-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "validation",
+          "words": 48,
+          "e5_tokens": 79
+        },
+        {
+          "id": "stylos-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "validation",
+          "words": 22,
+          "e5_tokens": 47
+        },
+        {
+          "id": "stylos-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 58,
+          "e5_tokens": 88
+        },
+        {
+          "id": "crayons-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 58,
+          "e5_tokens": 88
+        },
+        {
+          "id": "crayons-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "development",
+          "words": 50,
+          "e5_tokens": 88
+        },
+        {
+          "id": "crayons-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "development",
+          "words": 50,
+          "e5_tokens": 96
+        },
+        {
+          "id": "crayons-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "development",
+          "words": 42,
+          "e5_tokens": 76
+        },
+        {
+          "id": "crayons-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "development",
+          "words": 32,
+          "e5_tokens": 80
+        },
+        {
+          "id": "crayons-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "development",
+          "words": 48,
+          "e5_tokens": 80
+        },
+        {
+          "id": "crayons-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "development",
+          "words": 22,
+          "e5_tokens": 47
+        },
+        {
+          "id": "crayons-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 58,
+          "e5_tokens": 88
+        },
+        {
+          "id": "marqueurs-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 56,
+          "e5_tokens": 85
+        },
+        {
+          "id": "marqueurs-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "test",
+          "words": 49,
+          "e5_tokens": 84
+        },
+        {
+          "id": "marqueurs-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "test",
+          "words": 46,
+          "e5_tokens": 89
+        },
+        {
+          "id": "marqueurs-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "test",
+          "words": 38,
+          "e5_tokens": 70
+        },
+        {
+          "id": "marqueurs-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "test",
+          "words": 32,
+          "e5_tokens": 81
+        },
+        {
+          "id": "marqueurs-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "test",
+          "words": 48,
+          "e5_tokens": 80
+        },
+        {
+          "id": "marqueurs-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "test",
+          "words": 22,
+          "e5_tokens": 46
+        },
+        {
+          "id": "marqueurs-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 56,
+          "e5_tokens": 85
+        },
+        {
+          "id": "marqueurs-retours-concurrent-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 56,
+          "e5_tokens": 85
+        },
+        {
+          "id": "classeurs-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 58,
+          "e5_tokens": 88
+        },
+        {
+          "id": "classeurs-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "validation",
+          "words": 49,
+          "e5_tokens": 88
+        },
+        {
+          "id": "classeurs-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "validation",
+          "words": 51,
+          "e5_tokens": 100
+        },
+        {
+          "id": "classeurs-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "validation",
+          "words": 43,
+          "e5_tokens": 81
+        },
+        {
+          "id": "classeurs-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "validation",
+          "words": 32,
+          "e5_tokens": 79
+        },
+        {
+          "id": "classeurs-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "validation",
+          "words": 48,
+          "e5_tokens": 79
+        },
+        {
+          "id": "classeurs-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "validation",
+          "words": 21,
+          "e5_tokens": 45
+        },
+        {
+          "id": "classeurs-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 58,
+          "e5_tokens": 88
+        },
+        {
+          "id": "chemises-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 58,
+          "e5_tokens": 88
+        },
+        {
+          "id": "chemises-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "development",
+          "words": 50,
+          "e5_tokens": 87
+        },
+        {
+          "id": "chemises-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "development",
+          "words": 50,
+          "e5_tokens": 97
+        },
+        {
+          "id": "chemises-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "development",
+          "words": 42,
+          "e5_tokens": 76
+        },
+        {
+          "id": "chemises-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "development",
+          "words": 32,
+          "e5_tokens": 79
+        },
+        {
+          "id": "chemises-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "development",
+          "words": 48,
+          "e5_tokens": 79
+        },
+        {
+          "id": "chemises-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "development",
+          "words": 22,
+          "e5_tokens": 46
+        },
+        {
+          "id": "chemises-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 58,
+          "e5_tokens": 88
+        },
+        {
+          "id": "agrafes-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 56,
+          "e5_tokens": 86
+        },
+        {
+          "id": "agrafes-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "validation",
+          "words": 48,
+          "e5_tokens": 84
+        },
+        {
+          "id": "agrafes-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "validation",
+          "words": 46,
+          "e5_tokens": 89
+        },
+        {
+          "id": "agrafes-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "validation",
+          "words": 38,
+          "e5_tokens": 71
+        },
+        {
+          "id": "agrafes-catalogue-fr@r1",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "validation",
+          "words": 32,
+          "e5_tokens": 79
+        },
+        {
+          "id": "agrafes-faq-mix@r1",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "validation",
+          "words": 48,
+          "e5_tokens": 79
+        },
+        {
+          "id": "agrafes-atelier-ar@r1",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "validation",
+          "words": 21,
+          "e5_tokens": 46
+        },
+        {
+          "id": "agrafes-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 56,
+          "e5_tokens": 86
+        }
+      ],
+      "e5_tokens": {
+        "min": 44,
+        "median": 84.0,
+        "max": 101,
+        "total": 5919,
+        "by_band": {
+          "1-120": 74,
+          "121-300": 0,
+          "301-480": 0,
+          "481-720": 0,
+          "721+": 0
+        }
+      },
+      "long_by_language": {},
+      "long_by_partition": {},
+      "r2_clause_exception_gaps": {
+        "rows": [
+          {
+            "id": "cahiers-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "cahiers-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "cahiers-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "cahiers-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "ramettes-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "ramettes-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "ramettes-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "ramettes-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "blocs-notes-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "blocs-notes-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "blocs-notes-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "blocs-notes-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "stylos-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "stylos-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "stylos-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "stylos-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "crayons-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "crayons-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "crayons-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "crayons-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "marqueurs-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "marqueurs-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "marqueurs-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "marqueurs-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "classeurs-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "classeurs-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "classeurs-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "classeurs-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "chemises-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "chemises-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "chemises-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "chemises-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "agrafes-retours-fr@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "agrafes-retours-ar@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "agrafes-retours-darija-latn@r2",
+            "intervening_e5_tokens": 10
+          },
+          {
+            "id": "agrafes-retours-mix@r2",
+            "intervening_e5_tokens": 10
+          }
+        ],
+        "over_240_tokens": 0
+      },
+      "partition_assignment": {
+        "crayons": "development",
+        "chemises": "development",
+        "cahiers": "development",
+        "classeurs": "validation",
+        "stylos": "validation",
+        "agrafes": "validation",
+        "blocs-notes": "test",
+        "ramettes": "test",
+        "marqueurs": "test"
+      },
+      "manifest_sha256": "b3c112cdb12b52bb5c93fc190656a627b5e3fd1c46dc1ab360eddb8a8562e6f7",
+      "relationships": {
+        "translation_pairs_within_partition": 54,
+        "revision_pairs_within_partition": 9,
+        "exact_documents_cross_partition": 0
+      },
+      "same_language_cross_partition_r2_policies": {
+        "compared_pairs": 108,
+        "ge_95": 24,
+        "ge_85": 65,
+        "top_12": [
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.9869753979739508,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.9859154929577465,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-mix@r2",
+            "right": "classeurs-retours-mix@r2",
+            "score": 0.982725527831094,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "crayons-retours-fr@r2",
+            "score": 0.9827089337175793,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9824046920821115,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.981294964028777,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "stylos-retours-fr@r2",
+            "score": 0.9796511627906976,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-darija-latn@r2",
+            "right": "classeurs-retours-darija-latn@r2",
+            "score": 0.979381443298969,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.9793621013133208,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-darija-latn@r2",
+            "right": "chemises-retours-darija-latn@r2",
+            "score": 0.9791271347248577,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.9790209790209791,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-darija-latn@r2",
+            "right": "stylos-retours-darija-latn@r2",
+            "score": 0.9776247848537005,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          }
+        ],
+        "flags": [
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.9869753979739508,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.9859154929577465,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-mix@r2",
+            "right": "classeurs-retours-mix@r2",
+            "score": 0.982725527831094,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "crayons-retours-fr@r2",
+            "score": 0.9827089337175793,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9824046920821115,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.981294964028777,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "stylos-retours-fr@r2",
+            "score": 0.9796511627906976,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-darija-latn@r2",
+            "right": "classeurs-retours-darija-latn@r2",
+            "score": 0.979381443298969,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.9793621013133208,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-darija-latn@r2",
+            "right": "chemises-retours-darija-latn@r2",
+            "score": 0.9791271347248577,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.9790209790209791,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-darija-latn@r2",
+            "right": "stylos-retours-darija-latn@r2",
+            "score": 0.9776247848537005,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "stylos-retours-ar@r2",
+            "score": 0.9772329246935202,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-mix@r2",
+            "right": "crayons-retours-mix@r2",
+            "score": 0.9757085020242915,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "crayons-retours-ar@r2",
+            "score": 0.9755244755244755,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-mix@r2",
+            "right": "agrafes-retours-mix@r2",
+            "score": 0.9742489270386266,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-mix@r2",
+            "right": "chemises-retours-mix@r2",
+            "score": 0.9737373737373738,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9736842105263158,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-mix@r2",
+            "right": "stylos-retours-mix@r2",
+            "score": 0.972972972972973,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.969258589511754,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.9657657657657658,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-darija-latn@r2",
+            "right": "crayons-retours-darija-latn@r2",
+            "score": 0.9618320610687023,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-mix@r2",
+            "right": "agrafes-retours-mix@r2",
+            "score": 0.9615384615384616,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.9542961608775137,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.8904593639575972,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.8900709219858156,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-retours-ar@r2",
+            "right": "marqueurs-retours-ar@r2",
+            "score": 0.8888888888888888,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.8868940754039497,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "blocs-notes-retours-ar@r2",
+            "score": 0.8865248226950354,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "stylos-retours-ar@r2",
+            "score": 0.8857644991212654,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-ar@r2",
+            "right": "marqueurs-retours-ar@r2",
+            "score": 0.8853615520282186,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.8853410740203193,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "marqueurs-retours-ar@r2",
+            "score": 0.8825622775800712,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "stylos-retours-fr@r2",
+            "score": 0.8808139534883721,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.880466472303207,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.8798842257597684,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-retours-ar@r2",
+            "right": "crayons-retours-ar@r2",
+            "score": 0.8784722222222222,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8771929824561403,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-darija-latn@r2",
+            "right": "marqueurs-retours-darija-latn@r2",
+            "score": 0.8771266540642723,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "chemises-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.8754448398576512,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.875219683655536,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "crayons-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.875,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.875,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.8745519713261649,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "blocs-notes-retours-fr@r2",
+            "score": 0.872093023255814,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "crayons-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.8718861209964412,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.8717201166180758,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "crayons-retours-ar@r2",
+            "score": 0.8717047451669596,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.8717047451669596,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "stylos-retours-ar@r2",
+            "score": 0.8706293706293706,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "classeurs-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.8691099476439791,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-darija-latn@r2",
+            "right": "chemises-retours-darija-latn@r2",
+            "score": 0.868421052631579,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "ramettes-retours-ar@r2",
+            "score": 0.8677248677248677,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.8677248677248677,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "chemises-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.8662900188323918,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.8656195462478184,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8617176128093159,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.858806404657933,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.8583815028901735,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.8579710144927536,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "stylos-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.8576388888888888,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "chemises-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8575581395348837,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "crayons-retours-fr@r2",
+            "score": 0.8567293777134588,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.8563134978229318,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-darija-latn@r2",
+            "right": "crayons-retours-darija-latn@r2",
+            "score": 0.85451197053407,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          }
+        ]
+      },
+      "same_language_cross_partition_all_documents": {
+        "compared_pairs": 523,
+        "ge_95": 92,
+        "ge_85": 229,
+        "top_12": [
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.9884393063583815,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.9884393063583815,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.9884393063583815,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.9869753979739508,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.9869753979739508,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.9859154929577465,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.9855491329479769,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-concurrent-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.9853372434017595,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-concurrent-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9853372434017595,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.9853372434017595,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9853372434017595,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r1",
+            "right": "crayons-retours-fr@r2",
+            "score": 0.9841726618705036,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          }
+        ],
+        "flags": [
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.9884393063583815,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.9884393063583815,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.9884393063583815,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.9869753979739508,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.9869753979739508,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.9859154929577465,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.9855491329479769,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-concurrent-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.9853372434017595,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-concurrent-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9853372434017595,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.9853372434017595,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9853372434017595,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r1",
+            "right": "crayons-retours-fr@r2",
+            "score": 0.9841726618705036,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "stylos-faq-mix@r1",
+            "right": "crayons-faq-mix@r1",
+            "score": 0.9833641404805915,
+            "language": "mix",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r1",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.9827586206896551,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-mix@r2",
+            "right": "classeurs-retours-mix@r2",
+            "score": 0.982725527831094,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "crayons-retours-fr@r1",
+            "score": 0.9827089337175793,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "crayons-retours-fr@r2",
+            "score": 0.9827089337175793,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.9824046920821115,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9824046920821115,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-faq-mix@r1",
+            "right": "classeurs-faq-mix@r1",
+            "score": 0.9816849816849816,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-faq-mix@r1",
+            "right": "classeurs-faq-mix@r1",
+            "score": 0.9816176470588235,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-faq-mix@r1",
+            "right": "marqueurs-faq-mix@r1",
+            "score": 0.9816176470588235,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r1",
+            "right": "crayons-retours-fr@r1",
+            "score": 0.981294964028777,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "chemises-retours-fr@r1",
+            "score": 0.981294964028777,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.981294964028777,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "stylos-retours-fr@r1",
+            "score": 0.9811320754716981,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "stylos-retours-fr@r2",
+            "score": 0.9811320754716981,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "stylos-retours-fr@r1",
+            "score": 0.9811320754716981,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "stylos-retours-fr@r2",
+            "score": 0.9811320754716981,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r1",
+            "right": "chemises-retours-fr@r1",
+            "score": 0.9798850574712644,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "classeurs-faq-mix@r1",
+            "right": "chemises-faq-mix@r1",
+            "score": 0.9798165137614679,
+            "language": "mix",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-faq-mix@r1",
+            "right": "ramettes-faq-mix@r1",
+            "score": 0.9797421731123389,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "ramettes-faq-mix@r1",
+            "right": "agrafes-faq-mix@r1",
+            "score": 0.9797421731123389,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "stylos-retours-fr@r1",
+            "score": 0.9796511627906976,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "stylos-retours-fr@r2",
+            "score": 0.9796511627906976,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-atelier-ar@r1",
+            "right": "crayons-atelier-ar@r1",
+            "score": 0.9794238683127572,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-darija-latn@r2",
+            "right": "classeurs-retours-darija-latn@r2",
+            "score": 0.979381443298969,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.9793621013133208,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-darija-latn@r2",
+            "right": "chemises-retours-darija-latn@r2",
+            "score": 0.9791271347248577,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.9790209790209791,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-atelier-ar@r1",
+            "right": "classeurs-atelier-ar@r1",
+            "score": 0.9787234042553191,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-faq-mix@r1",
+            "right": "agrafes-faq-mix@r1",
+            "score": 0.9779411764705882,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-faq-mix@r1",
+            "right": "chemises-faq-mix@r1",
+            "score": 0.9779411764705882,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-faq-mix@r1",
+            "right": "agrafes-faq-mix@r1",
+            "score": 0.977859778597786,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-faq-mix@r1",
+            "right": "agrafes-faq-mix@r1",
+            "score": 0.977859778597786,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-faq-mix@r1",
+            "right": "stylos-faq-mix@r1",
+            "score": 0.977859778597786,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-darija-latn@r2",
+            "right": "stylos-retours-darija-latn@r2",
+            "score": 0.9776247848537005,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "stylos-retours-ar@r2",
+            "score": 0.9772329246935202,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-faq-mix@r1",
+            "right": "stylos-faq-mix@r1",
+            "score": 0.9761467889908257,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-faq-mix@r1",
+            "right": "classeurs-faq-mix@r1",
+            "score": 0.9761467889908257,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "chemises-faq-mix@r1",
+            "right": "agrafes-faq-mix@r1",
+            "score": 0.9760589318600368,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-faq-mix@r1",
+            "right": "crayons-faq-mix@r1",
+            "score": 0.9760589318600368,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-faq-mix@r1",
+            "right": "stylos-faq-mix@r1",
+            "score": 0.9759704251386322,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-mix@r2",
+            "right": "crayons-retours-mix@r2",
+            "score": 0.9757085020242915,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "crayons-retours-ar@r2",
+            "score": 0.9755244755244755,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-faq-mix@r1",
+            "right": "crayons-faq-mix@r1",
+            "score": 0.9743589743589743,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "crayons-faq-mix@r1",
+            "right": "classeurs-faq-mix@r1",
+            "score": 0.9742647058823529,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-mix@r2",
+            "right": "agrafes-retours-mix@r2",
+            "score": 0.9742489270386266,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-mix@r2",
+            "right": "chemises-retours-mix@r2",
+            "score": 0.9737373737373738,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.9736842105263158,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9736842105263158,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.9736842105263158,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.9736842105263158,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-mix@r2",
+            "right": "stylos-retours-mix@r2",
+            "score": 0.972972972972973,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-faq-mix@r1",
+            "right": "chemises-faq-mix@r1",
+            "score": 0.9725776965265083,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-faq-mix@r1",
+            "right": "chemises-faq-mix@r1",
+            "score": 0.9724770642201835,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-faq-mix@r1",
+            "right": "classeurs-faq-mix@r1",
+            "score": 0.9708029197080292,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-faq-mix@r1",
+            "right": "blocs-notes-faq-mix@r1",
+            "score": 0.9706959706959707,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "crayons-faq-mix@r1",
+            "right": "marqueurs-faq-mix@r1",
+            "score": 0.9705882352941176,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "stylos-faq-mix@r1",
+            "right": "chemises-faq-mix@r1",
+            "score": 0.9704797047970479,
+            "language": "mix",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-atelier-ar@r1",
+            "right": "agrafes-atelier-ar@r1",
+            "score": 0.9702127659574468,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.969258589511754,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-faq-mix@r1",
+            "right": "marqueurs-faq-mix@r1",
+            "score": 0.9686924493554327,
+            "language": "mix",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "stylos-atelier-ar@r1",
+            "right": "marqueurs-atelier-ar@r1",
+            "score": 0.9672131147540983,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-faq-mix@r1",
+            "right": "agrafes-faq-mix@r1",
+            "score": 0.967032967032967,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-atelier-ar@r1",
+            "right": "blocs-notes-atelier-ar@r1",
+            "score": 0.9669421487603306,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.9657657657657658,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-atelier-ar@r1",
+            "right": "marqueurs-atelier-ar@r1",
+            "score": 0.963265306122449,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "ramettes-atelier-ar@r1",
+            "right": "chemises-atelier-ar@r1",
+            "score": 0.9626556016597511,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-darija-latn@r2",
+            "right": "crayons-retours-darija-latn@r2",
+            "score": 0.9618320610687023,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-mix@r2",
+            "right": "agrafes-retours-mix@r2",
+            "score": 0.9615384615384616,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-catalogue-fr@r1",
+            "right": "crayons-catalogue-fr@r1",
+            "score": 0.9614243323442137,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "crayons-catalogue-fr@r1",
+            "right": "agrafes-catalogue-fr@r1",
+            "score": 0.9585798816568047,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "classeurs-atelier-ar@r1",
+            "right": "chemises-atelier-ar@r1",
+            "score": 0.9583333333333334,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-atelier-ar@r1",
+            "right": "stylos-atelier-ar@r1",
+            "score": 0.9583333333333334,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-atelier-ar@r1",
+            "right": "stylos-atelier-ar@r1",
+            "score": 0.957983193277311,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-atelier-ar@r1",
+            "right": "ramettes-atelier-ar@r1",
+            "score": 0.9576271186440678,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "ramettes-atelier-ar@r1",
+            "right": "crayons-atelier-ar@r1",
+            "score": 0.9543568464730291,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.9542961608775137,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-atelier-ar@r1",
+            "right": "classeurs-atelier-ar@r1",
+            "score": 0.9535864978902954,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-catalogue-fr@r1",
+            "right": "classeurs-catalogue-fr@r1",
+            "score": 0.9501466275659824,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-atelier-ar@r1",
+            "right": "marqueurs-atelier-ar@r1",
+            "score": 0.95,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-atelier-ar@r1",
+            "right": "classeurs-atelier-ar@r1",
+            "score": 0.9465020576131687,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-atelier-ar@r1",
+            "right": "agrafes-atelier-ar@r1",
+            "score": 0.946058091286307,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-atelier-ar@r1",
+            "right": "classeurs-atelier-ar@r1",
+            "score": 0.946058091286307,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-atelier-ar@r1",
+            "right": "agrafes-atelier-ar@r1",
+            "score": 0.9451476793248945,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-catalogue-fr@r1",
+            "right": "classeurs-catalogue-fr@r1",
+            "score": 0.9436201780415431,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-catalogue-fr@r1",
+            "right": "agrafes-catalogue-fr@r1",
+            "score": 0.9432835820895522,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "chemises-atelier-ar@r1",
+            "right": "agrafes-atelier-ar@r1",
+            "score": 0.9416666666666667,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-atelier-ar@r1",
+            "right": "agrafes-atelier-ar@r1",
+            "score": 0.9416666666666667,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-atelier-ar@r1",
+            "right": "classeurs-atelier-ar@r1",
+            "score": 0.9416666666666667,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-atelier-ar@r1",
+            "right": "chemises-atelier-ar@r1",
+            "score": 0.9392712550607287,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-atelier-ar@r1",
+            "right": "agrafes-atelier-ar@r1",
+            "score": 0.9382716049382716,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-catalogue-fr@r1",
+            "right": "marqueurs-catalogue-fr@r1",
+            "score": 0.9376854599406528,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "marqueurs-catalogue-fr@r1",
+            "right": "classeurs-catalogue-fr@r1",
+            "score": 0.935672514619883,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-atelier-ar@r1",
+            "right": "stylos-atelier-ar@r1",
+            "score": 0.9349593495934959,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-catalogue-fr@r1",
+            "right": "chemises-catalogue-fr@r1",
+            "score": 0.9349112426035503,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-catalogue-fr@r1",
+            "right": "ramettes-catalogue-fr@r1",
+            "score": 0.9345238095238095,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "stylos-catalogue-fr@r1",
+            "right": "chemises-catalogue-fr@r1",
+            "score": 0.9345238095238095,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-catalogue-fr@r1",
+            "right": "stylos-catalogue-fr@r1",
+            "score": 0.9341317365269461,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "classeurs-catalogue-fr@r1",
+            "right": "chemises-catalogue-fr@r1",
+            "score": 0.9321533923303835,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "chemises-catalogue-fr@r1",
+            "right": "agrafes-catalogue-fr@r1",
+            "score": 0.9317507418397626,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-atelier-ar@r1",
+            "right": "crayons-atelier-ar@r1",
+            "score": 0.9311740890688259,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "stylos-atelier-ar@r1",
+            "right": "chemises-atelier-ar@r1",
+            "score": 0.9300411522633745,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-catalogue-fr@r1",
+            "right": "agrafes-catalogue-fr@r1",
+            "score": 0.9262536873156342,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-catalogue-fr@r1",
+            "right": "classeurs-catalogue-fr@r1",
+            "score": 0.9244186046511628,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-catalogue-fr@r1",
+            "right": "classeurs-catalogue-fr@r1",
+            "score": 0.9235294117647059,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-catalogue-fr@r1",
+            "right": "agrafes-catalogue-fr@r1",
+            "score": 0.9235294117647059,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-catalogue-fr@r1",
+            "right": "stylos-catalogue-fr@r1",
+            "score": 0.9230769230769231,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-atelier-ar@r1",
+            "right": "chemises-atelier-ar@r1",
+            "score": 0.9224489795918367,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-catalogue-fr@r1",
+            "right": "chemises-catalogue-fr@r1",
+            "score": 0.9208211143695014,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-catalogue-fr@r1",
+            "right": "stylos-catalogue-fr@r1",
+            "score": 0.9208211143695014,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-catalogue-fr@r1",
+            "right": "blocs-notes-catalogue-fr@r1",
+            "score": 0.9203539823008849,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "marqueurs-catalogue-fr@r1",
+            "right": "chemises-catalogue-fr@r1",
+            "score": 0.9203539823008849,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-catalogue-fr@r1",
+            "right": "crayons-catalogue-fr@r1",
+            "score": 0.9203539823008849,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-catalogue-fr@r1",
+            "right": "crayons-catalogue-fr@r1",
+            "score": 0.9181286549707602,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "crayons-catalogue-fr@r1",
+            "right": "marqueurs-catalogue-fr@r1",
+            "score": 0.9176470588235294,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "stylos-catalogue-fr@r1",
+            "right": "marqueurs-catalogue-fr@r1",
+            "score": 0.9144542772861357,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-catalogue-fr@r1",
+            "right": "agrafes-catalogue-fr@r1",
+            "score": 0.9122807017543859,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.8904593639575972,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.8900709219858156,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-retours-ar@r2",
+            "right": "marqueurs-retours-ar@r2",
+            "score": 0.8888888888888888,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.8868940754039497,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "blocs-notes-retours-ar@r2",
+            "score": 0.8865248226950354,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "stylos-retours-ar@r2",
+            "score": 0.8857644991212654,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-ar@r2",
+            "right": "marqueurs-retours-ar@r2",
+            "score": 0.8853615520282186,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-concurrent-fr@r1",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.8853410740203193,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-concurrent-fr@r1",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.8853410740203193,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r1",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.8853410740203193,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.8853410740203193,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "marqueurs-retours-ar@r2",
+            "score": 0.8825622775800712,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r1",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.8824383164005806,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.8824383164005806,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "stylos-retours-fr@r1",
+            "score": 0.8808139534883721,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "stylos-retours-fr@r2",
+            "score": 0.8808139534883721,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "stylos-retours-fr@r1",
+            "score": 0.8808139534883721,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "stylos-retours-fr@r2",
+            "score": 0.8808139534883721,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.880466472303207,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.8798842257597684,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "classeurs-retours-fr@r2",
+            "score": 0.8798842257597684,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "marqueurs-retours-concurrent-fr@r1",
+            "score": 0.8791848617176128,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.8791848617176128,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "marqueurs-retours-concurrent-fr@r1",
+            "score": 0.8791848617176128,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "marqueurs-retours-fr@r1",
+            "score": 0.8791848617176128,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.8791848617176128,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.8788321167883212,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8788321167883212,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-retours-ar@r2",
+            "right": "crayons-retours-ar@r2",
+            "score": 0.8784722222222222,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "marqueurs-retours-concurrent-fr@r1",
+            "score": 0.8775510204081632,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r1",
+            "score": 0.8775510204081632,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.8771929824561403,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8771929824561403,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-darija-latn@r2",
+            "right": "marqueurs-retours-darija-latn@r2",
+            "score": 0.8771266540642723,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.8769898697539797,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "classeurs-retours-fr@r1",
+            "score": 0.8769898697539797,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "blocs-notes-retours-fr@r2",
+            "score": 0.8766328011611031,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "marqueurs-retours-fr@r1",
+            "score": 0.87627365356623,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.8759124087591241,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8759124087591241,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "chemises-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.8754448398576512,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.875219683655536,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "crayons-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.875,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.875,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.8745519713261649,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "cahiers-retours-concurrent-fr@r1",
+            "right": "blocs-notes-retours-fr@r1",
+            "score": 0.8737300435413643,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "blocs-notes-retours-fr@r1",
+            "score": 0.8737300435413643,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r1",
+            "right": "blocs-notes-retours-fr@r2",
+            "score": 0.8737300435413643,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "blocs-notes-retours-fr@r1",
+            "score": 0.872093023255814,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "cahiers-retours-fr@r2",
+            "right": "blocs-notes-retours-fr@r2",
+            "score": 0.872093023255814,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "crayons-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.8718861209964412,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "stylos-retours-fr@r1",
+            "right": "marqueurs-retours-concurrent-fr@r1",
+            "score": 0.8717201166180758,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "stylos-retours-fr@r1",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.8717201166180758,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "stylos-retours-fr@r2",
+            "right": "marqueurs-retours-concurrent-fr@r1",
+            "score": 0.8717201166180758,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "stylos-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.8717201166180758,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "crayons-retours-ar@r2",
+            "score": 0.8717047451669596,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.8717047451669596,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-ar@r2",
+            "right": "stylos-retours-ar@r2",
+            "score": 0.8706293706293706,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "classeurs-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.8691099476439791,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "stylos-retours-fr@r1",
+            "right": "marqueurs-retours-fr@r1",
+            "score": 0.8688046647230321,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "stylos-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r1",
+            "score": 0.8688046647230321,
+            "language": "fr",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-darija-latn@r2",
+            "right": "chemises-retours-darija-latn@r2",
+            "score": 0.868421052631579,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "ramettes-retours-ar@r2",
+            "score": 0.8677248677248677,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.8677248677248677,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "chemises-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.8662900188323918,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-ar@r2",
+            "right": "classeurs-retours-ar@r2",
+            "score": 0.8656195462478184,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.8617176128093159,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8617176128093159,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.8617176128093159,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8617176128093159,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-concurrent-fr@r1",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.8608695652173913,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.8604651162790697,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "ramettes-retours-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8604651162790697,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r2",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.858806404657933,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.858806404657933,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "chemises-retours-fr@r1",
+            "score": 0.8583815028901735,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.8583815028901735,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.8583815028901735,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-concurrent-fr@r1",
+            "right": "chemises-retours-fr@r1",
+            "score": 0.8579710144927536,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r1",
+            "right": "chemises-retours-fr@r1",
+            "score": 0.8579710144927536,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r1",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.8579710144927536,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "chemises-retours-fr@r2",
+            "score": 0.8579710144927536,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "stylos-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.8576388888888888,
+            "language": "ar",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "chemises-retours-fr@r1",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.8575581395348837,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "chemises-retours-fr@r1",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8575581395348837,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "chemises-retours-fr@r2",
+            "right": "agrafes-retours-fr@r1",
+            "score": 0.8575581395348837,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "chemises-retours-fr@r2",
+            "right": "agrafes-retours-fr@r2",
+            "score": 0.8575581395348837,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "crayons-retours-fr@r2",
+            "score": 0.8567293777134588,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "crayons-retours-fr@r2",
+            "score": 0.8567293777134588,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r1",
+            "right": "marqueurs-retours-concurrent-fr@r1",
+            "score": 0.8563134978229318,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r1",
+            "right": "marqueurs-retours-fr@r1",
+            "score": 0.8563134978229318,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r2",
+            "right": "marqueurs-retours-concurrent-fr@r1",
+            "score": 0.8563134978229318,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.8563134978229318,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "chemises-retours-fr@r1",
+            "score": 0.8554913294797688,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "marqueurs-retours-fr@r2",
+            "right": "chemises-retours-fr@r1",
+            "score": 0.855072463768116,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-darija-latn@r2",
+            "right": "crayons-retours-darija-latn@r2",
+            "score": 0.85451197053407,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r1",
+            "right": "crayons-retours-fr@r1",
+            "score": 0.85383502170767,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-fr@r2",
+            "right": "crayons-retours-fr@r1",
+            "score": 0.85383502170767,
+            "language": "fr",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r1",
+            "right": "marqueurs-retours-fr@r2",
+            "score": 0.8534107402031931,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "crayons-retours-fr@r2",
+            "right": "marqueurs-retours-fr@r1",
+            "score": 0.8534107402031931,
+            "language": "fr",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          }
+        ]
+      },
+      "faq_authoritative": 9,
+      "shared_cross_partition_prose": [
+        {
+          "language": "ar",
+          "text": "العبوة المفتوحة مستثناة من الإرجاع الاختياري. العيب المبلغ عنه يخضع لملف الفحص الخيالي.",
+          "documents": [
+            "cahiers-retours-ar@r2",
+            "classeurs-retours-ar@r2",
+            "stylos-retours-ar@r2"
+          ],
+          "partitions": [
+            "development",
+            "validation"
+          ]
+        },
+        {
+          "language": "ar",
+          "text": "المجموعة الناقصة مستثناة من الإرجاع الاختياري. تقدم القطع المتبقية عند التبليغ عن عيب.",
+          "documents": [
+            "chemises-retours-ar@r2",
+            "crayons-retours-ar@r2",
+            "ramettes-retours-ar@r2"
+          ],
+          "partitions": [
+            "development",
+            "test"
+          ]
+        },
+        {
+          "language": "ar",
+          "text": "المنتج المخصص مستثنى من الإرجاع الاختياري. يفحص العيب المبلغ عنه بشكل منفصل.",
+          "documents": [
+            "agrafes-retours-ar@r2",
+            "blocs-notes-retours-ar@r2",
+            "marqueurs-retours-ar@r2"
+          ],
+          "partitions": [
+            "test",
+            "validation"
+          ]
+        },
+        {
+          "language": "darija-latn",
+          "text": "ila t7ell l'emballage ma kaynch retour dyal tawaf9. l3ib kaydouz l dossier dyal contrôle fictif.",
+          "documents": [
+            "cahiers-retours-darija-latn@r2",
+            "classeurs-retours-darija-latn@r2",
+            "stylos-retours-darija-latn@r2"
+          ],
+          "partitions": [
+            "development",
+            "validation"
+          ]
+        },
+        {
+          "language": "darija-latn",
+          "text": "lot na9es ma kayt9belch f retour 3adi. jib li b9a ila kayn 3ib.",
+          "documents": [
+            "chemises-retours-darija-latn@r2",
+            "crayons-retours-darija-latn@r2",
+            "ramettes-retours-darija-latn@r2"
+          ],
+          "partitions": [
+            "development",
+            "test"
+          ]
+        },
+        {
+          "language": "darija-latn",
+          "text": "produit personnalisé ma kayrje3ch f retour 3adi. l3ib kaytchaf bou7dou.",
+          "documents": [
+            "agrafes-retours-darija-latn@r2",
+            "blocs-notes-retours-darija-latn@r2",
+            "marqueurs-retours-darija-latn@r2"
+          ],
+          "partitions": [
+            "test",
+            "validation"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "un article personnalisé est exclu du retour de convenance. un défaut signalé est examiné séparément.",
+          "documents": [
+            "agrafes-retours-fr@r1",
+            "agrafes-retours-fr@r2",
+            "blocs-notes-retours-fr@r1",
+            "blocs-notes-retours-fr@r2",
+            "marqueurs-retours-concurrent-fr@r1",
+            "marqueurs-retours-fr@r1",
+            "marqueurs-retours-fr@r2"
+          ],
+          "partitions": [
+            "test",
+            "validation"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "un emballage ouvert exclut le retour de convenance. un défaut signalé suit le dossier de contrôle fictif.",
+          "documents": [
+            "cahiers-retours-concurrent-fr@r1",
+            "cahiers-retours-fr@r1",
+            "cahiers-retours-fr@r2",
+            "classeurs-retours-fr@r1",
+            "classeurs-retours-fr@r2",
+            "stylos-retours-fr@r1",
+            "stylos-retours-fr@r2"
+          ],
+          "partitions": [
+            "development",
+            "validation"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "un lot incomplet est exclu du retour de convenance. présenter les éléments restants pour un défaut signalé.",
+          "documents": [
+            "chemises-retours-fr@r1",
+            "chemises-retours-fr@r2",
+            "crayons-retours-fr@r1",
+            "crayons-retours-fr@r2",
+            "ramettes-retours-fr@r1",
+            "ramettes-retours-fr@r2"
+          ],
+          "partitions": [
+            "development",
+            "test"
+          ]
+        },
+        {
+          "language": "mix",
+          "text": "emballage ouvert, ma kaynch retour de convenance. العيب المبلغ عنه يخضع للفحص الخيالي.",
+          "documents": [
+            "cahiers-retours-mix@r2",
+            "classeurs-retours-mix@r2",
+            "stylos-retours-mix@r2"
+          ],
+          "partitions": [
+            "development",
+            "validation"
+          ]
+        },
+        {
+          "language": "mix",
+          "text": "lot incomplet hors retour 3adi. القطع المتبقية مطلوبة عند التبليغ عن عيب.",
+          "documents": [
+            "chemises-retours-mix@r2",
+            "crayons-retours-mix@r2",
+            "ramettes-retours-mix@r2"
+          ],
+          "partitions": [
+            "development",
+            "test"
+          ]
+        },
+        {
+          "language": "mix",
+          "text": "produit personnalisé hors retour 3adi. العيب كيتفحص بوحدو.",
+          "documents": [
+            "agrafes-retours-mix@r2",
+            "blocs-notes-retours-mix@r2",
+            "marqueurs-retours-mix@r2"
+          ],
+          "partitions": [
+            "test",
+            "validation"
+          ]
+        },
+        {
+          "language": "mix",
+          "text": "question · fin nqelleb 3la la durée de retour ?",
+          "documents": [
+            "agrafes-faq-mix@r1",
+            "blocs-notes-faq-mix@r1",
+            "cahiers-faq-mix@r1",
+            "chemises-faq-mix@r1",
+            "classeurs-faq-mix@r1",
+            "crayons-faq-mix@r1",
+            "marqueurs-faq-mix@r1",
+            "ramettes-faq-mix@r1",
+            "stylos-faq-mix@r1"
+          ],
+          "partitions": [
+            "development",
+            "test",
+            "validation"
+          ]
+        }
+      ]
+    },
+    "2": {
+      "documents": 83,
+      "words": {
+        "min": 41,
+        "median": 111,
+        "max": 590,
+        "total": 14237,
+        "by_band": {
+          "1-120": 53,
+          "121-300": 17,
+          "301-480": 4,
+          "481-720": 9,
+          "721+": 0
+        }
+      },
+      "languages": {
+        "fr": 38,
+        "ar": 18,
+        "darija-latn": 9,
+        "mix": 18
+      },
+      "rows": [
+        {
+          "id": "cahiers-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 506,
+          "e5_tokens": 772
+        },
+        {
+          "id": "cahiers-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "development",
+          "words": 79,
+          "e5_tokens": 147
+        },
+        {
+          "id": "cahiers-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "development",
+          "words": 250,
+          "e5_tokens": 573
+        },
+        {
+          "id": "cahiers-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "development",
+          "words": 93,
+          "e5_tokens": 167
+        },
+        {
+          "id": "cahiers-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 110,
+          "e5_tokens": 176
+        },
+        {
+          "id": "cahiers-retours-concurrent-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 110,
+          "e5_tokens": 176
+        },
+        {
+          "id": "cahiers-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "development",
+          "words": 114,
+          "e5_tokens": 229
+        },
+        {
+          "id": "cahiers-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "development",
+          "words": 41,
+          "e5_tokens": 71
+        },
+        {
+          "id": "cahiers-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "development",
+          "words": 63,
+          "e5_tokens": 112
+        },
+        {
+          "id": "cahiers-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "development",
+          "words": 227,
+          "e5_tokens": 346
+        },
+        {
+          "id": "ramettes-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 590,
+          "e5_tokens": 913
+        },
+        {
+          "id": "ramettes-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "test",
+          "words": 290,
+          "e5_tokens": 490
+        },
+        {
+          "id": "ramettes-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "test",
+          "words": 111,
+          "e5_tokens": 236
+        },
+        {
+          "id": "ramettes-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "test",
+          "words": 93,
+          "e5_tokens": 164
+        },
+        {
+          "id": "ramettes-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 113,
+          "e5_tokens": 182
+        },
+        {
+          "id": "ramettes-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "test",
+          "words": 114,
+          "e5_tokens": 238
+        },
+        {
+          "id": "ramettes-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "test",
+          "words": 41,
+          "e5_tokens": 75
+        },
+        {
+          "id": "ramettes-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "test",
+          "words": 63,
+          "e5_tokens": 114
+        },
+        {
+          "id": "ramettes-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "test",
+          "words": 229,
+          "e5_tokens": 359
+        },
+        {
+          "id": "blocs-notes-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 501,
+          "e5_tokens": 731
+        },
+        {
+          "id": "blocs-notes-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "test",
+          "words": 80,
+          "e5_tokens": 148
+        },
+        {
+          "id": "blocs-notes-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "test",
+          "words": 111,
+          "e5_tokens": 245
+        },
+        {
+          "id": "blocs-notes-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "test",
+          "words": 319,
+          "e5_tokens": 482
+        },
+        {
+          "id": "blocs-notes-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 112,
+          "e5_tokens": 170
+        },
+        {
+          "id": "blocs-notes-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "test",
+          "words": 100,
+          "e5_tokens": 208
+        },
+        {
+          "id": "blocs-notes-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "test",
+          "words": 47,
+          "e5_tokens": 76
+        },
+        {
+          "id": "blocs-notes-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "test",
+          "words": 63,
+          "e5_tokens": 117
+        },
+        {
+          "id": "blocs-notes-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "test",
+          "words": 223,
+          "e5_tokens": 334
+        },
+        {
+          "id": "stylos-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 586,
+          "e5_tokens": 882
+        },
+        {
+          "id": "stylos-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "validation",
+          "words": 89,
+          "e5_tokens": 148
+        },
+        {
+          "id": "stylos-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "validation",
+          "words": 251,
+          "e5_tokens": 537
+        },
+        {
+          "id": "stylos-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "validation",
+          "words": 97,
+          "e5_tokens": 177
+        },
+        {
+          "id": "stylos-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 121,
+          "e5_tokens": 187
+        },
+        {
+          "id": "stylos-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "validation",
+          "words": 126,
+          "e5_tokens": 242
+        },
+        {
+          "id": "stylos-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "validation",
+          "words": 48,
+          "e5_tokens": 87
+        },
+        {
+          "id": "stylos-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "validation",
+          "words": 65,
+          "e5_tokens": 118
+        },
+        {
+          "id": "stylos-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "validation",
+          "words": 218,
+          "e5_tokens": 344
+        },
+        {
+          "id": "crayons-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 499,
+          "e5_tokens": 778
+        },
+        {
+          "id": "crayons-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "development",
+          "words": 307,
+          "e5_tokens": 542
+        },
+        {
+          "id": "crayons-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "development",
+          "words": 108,
+          "e5_tokens": 232
+        },
+        {
+          "id": "crayons-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "development",
+          "words": 93,
+          "e5_tokens": 170
+        },
+        {
+          "id": "crayons-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 113,
+          "e5_tokens": 186
+        },
+        {
+          "id": "crayons-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "development",
+          "words": 102,
+          "e5_tokens": 212
+        },
+        {
+          "id": "crayons-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "development",
+          "words": 42,
+          "e5_tokens": 71
+        },
+        {
+          "id": "crayons-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "development",
+          "words": 63,
+          "e5_tokens": 117
+        },
+        {
+          "id": "crayons-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "development",
+          "words": 221,
+          "e5_tokens": 359
+        },
+        {
+          "id": "marqueurs-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 497,
+          "e5_tokens": 752
+        },
+        {
+          "id": "marqueurs-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "test",
+          "words": 83,
+          "e5_tokens": 152
+        },
+        {
+          "id": "marqueurs-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "test",
+          "words": 239,
+          "e5_tokens": 528
+        },
+        {
+          "id": "marqueurs-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "test",
+          "words": 82,
+          "e5_tokens": 155
+        },
+        {
+          "id": "marqueurs-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 115,
+          "e5_tokens": 182
+        },
+        {
+          "id": "marqueurs-retours-concurrent-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "test",
+          "words": 115,
+          "e5_tokens": 182
+        },
+        {
+          "id": "marqueurs-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "test",
+          "words": 111,
+          "e5_tokens": 220
+        },
+        {
+          "id": "marqueurs-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "test",
+          "words": 43,
+          "e5_tokens": 69
+        },
+        {
+          "id": "marqueurs-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "test",
+          "words": 64,
+          "e5_tokens": 117
+        },
+        {
+          "id": "marqueurs-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "test",
+          "words": 216,
+          "e5_tokens": 342
+        },
+        {
+          "id": "classeurs-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 488,
+          "e5_tokens": 790
+        },
+        {
+          "id": "classeurs-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "validation",
+          "words": 287,
+          "e5_tokens": 500
+        },
+        {
+          "id": "classeurs-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "validation",
+          "words": 115,
+          "e5_tokens": 260
+        },
+        {
+          "id": "classeurs-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "validation",
+          "words": 93,
+          "e5_tokens": 166
+        },
+        {
+          "id": "classeurs-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 116,
+          "e5_tokens": 188
+        },
+        {
+          "id": "classeurs-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "validation",
+          "words": 124,
+          "e5_tokens": 231
+        },
+        {
+          "id": "classeurs-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "validation",
+          "words": 45,
+          "e5_tokens": 72
+        },
+        {
+          "id": "classeurs-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "validation",
+          "words": 64,
+          "e5_tokens": 110
+        },
+        {
+          "id": "classeurs-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "validation",
+          "words": 214,
+          "e5_tokens": 350
+        },
+        {
+          "id": "chemises-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 565,
+          "e5_tokens": 880
+        },
+        {
+          "id": "chemises-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "development",
+          "words": 78,
+          "e5_tokens": 146
+        },
+        {
+          "id": "chemises-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "development",
+          "words": 112,
+          "e5_tokens": 235
+        },
+        {
+          "id": "chemises-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "development",
+          "words": 331,
+          "e5_tokens": 509
+        },
+        {
+          "id": "chemises-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "development",
+          "words": 112,
+          "e5_tokens": 186
+        },
+        {
+          "id": "chemises-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "development",
+          "words": 109,
+          "e5_tokens": 226
+        },
+        {
+          "id": "chemises-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "development",
+          "words": 42,
+          "e5_tokens": 72
+        },
+        {
+          "id": "chemises-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "development",
+          "words": 63,
+          "e5_tokens": 108
+        },
+        {
+          "id": "chemises-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "development",
+          "words": 215,
+          "e5_tokens": 349
+        },
+        {
+          "id": "agrafes-retours-fr@r2",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 499,
+          "e5_tokens": 753
+        },
+        {
+          "id": "agrafes-retours-ar@r2",
+          "kind": "returns",
+          "language": "ar",
+          "partition": "validation",
+          "words": 81,
+          "e5_tokens": 148
+        },
+        {
+          "id": "agrafes-retours-darija-latn@r2",
+          "kind": "returns",
+          "language": "darija-latn",
+          "partition": "validation",
+          "words": 108,
+          "e5_tokens": 234
+        },
+        {
+          "id": "agrafes-retours-mix@r2",
+          "kind": "returns",
+          "language": "mix",
+          "partition": "validation",
+          "words": 325,
+          "e5_tokens": 529
+        },
+        {
+          "id": "agrafes-retours-fr@r1",
+          "kind": "returns",
+          "language": "fr",
+          "partition": "validation",
+          "words": 109,
+          "e5_tokens": 177
+        },
+        {
+          "id": "agrafes-catalogue-fr@r2",
+          "kind": "catalog",
+          "language": "fr",
+          "partition": "validation",
+          "words": 98,
+          "e5_tokens": 203
+        },
+        {
+          "id": "agrafes-faq-mix@r2",
+          "kind": "faq",
+          "language": "mix",
+          "partition": "validation",
+          "words": 47,
+          "e5_tokens": 78
+        },
+        {
+          "id": "agrafes-notice-ar@r2",
+          "kind": "notice",
+          "language": "ar",
+          "partition": "validation",
+          "words": 65,
+          "e5_tokens": 120
+        },
+        {
+          "id": "agrafes-procedure-fr@r1",
+          "kind": "notice",
+          "language": "fr",
+          "partition": "validation",
+          "words": 225,
+          "e5_tokens": 344
+        }
+      ],
+      "e5_tokens": {
+        "min": 69,
+        "median": 203,
+        "max": 913,
+        "total": 24103,
+        "by_band": {
+          "1-120": 18,
+          "121-300": 38,
+          "301-480": 9,
+          "481-720": 9,
+          "721+": 9
+        }
+      },
+      "long_by_language": {
+        "fr": 9,
+        "darija-latn": 3,
+        "ar": 3,
+        "mix": 3
+      },
+      "long_by_partition": {
+        "development": 6,
+        "test": 6,
+        "validation": 6
+      },
+      "r2_clause_exception_gaps": {
+        "rows": [
+          {
+            "id": "cahiers-retours-fr@r2",
+            "intervening_e5_tokens": 688
+          },
+          {
+            "id": "cahiers-retours-ar@r2",
+            "intervening_e5_tokens": 73
+          },
+          {
+            "id": "cahiers-retours-darija-latn@r2",
+            "intervening_e5_tokens": 439
+          },
+          {
+            "id": "cahiers-retours-mix@r2",
+            "intervening_e5_tokens": 85
+          },
+          {
+            "id": "ramettes-retours-fr@r2",
+            "intervening_e5_tokens": 862
+          },
+          {
+            "id": "ramettes-retours-ar@r2",
+            "intervening_e5_tokens": 450
+          },
+          {
+            "id": "ramettes-retours-darija-latn@r2",
+            "intervening_e5_tokens": 155
+          },
+          {
+            "id": "ramettes-retours-mix@r2",
+            "intervening_e5_tokens": 112
+          },
+          {
+            "id": "blocs-notes-retours-fr@r2",
+            "intervening_e5_tokens": 656
+          },
+          {
+            "id": "blocs-notes-retours-ar@r2",
+            "intervening_e5_tokens": 76
+          },
+          {
+            "id": "blocs-notes-retours-darija-latn@r2",
+            "intervening_e5_tokens": 119
+          },
+          {
+            "id": "blocs-notes-retours-mix@r2",
+            "intervening_e5_tokens": 411
+          },
+          {
+            "id": "stylos-retours-fr@r2",
+            "intervening_e5_tokens": 823
+          },
+          {
+            "id": "stylos-retours-ar@r2",
+            "intervening_e5_tokens": 102
+          },
+          {
+            "id": "stylos-retours-darija-latn@r2",
+            "intervening_e5_tokens": 449
+          },
+          {
+            "id": "stylos-retours-mix@r2",
+            "intervening_e5_tokens": 120
+          },
+          {
+            "id": "crayons-retours-fr@r2",
+            "intervening_e5_tokens": 692
+          },
+          {
+            "id": "crayons-retours-ar@r2",
+            "intervening_e5_tokens": 466
+          },
+          {
+            "id": "crayons-retours-darija-latn@r2",
+            "intervening_e5_tokens": 110
+          },
+          {
+            "id": "crayons-retours-mix@r2",
+            "intervening_e5_tokens": 93
+          },
+          {
+            "id": "marqueurs-retours-fr@r2",
+            "intervening_e5_tokens": 696
+          },
+          {
+            "id": "marqueurs-retours-ar@r2",
+            "intervening_e5_tokens": 107
+          },
+          {
+            "id": "marqueurs-retours-darija-latn@r2",
+            "intervening_e5_tokens": 447
+          },
+          {
+            "id": "marqueurs-retours-mix@r2",
+            "intervening_e5_tokens": 103
+          },
+          {
+            "id": "classeurs-retours-fr@r2",
+            "intervening_e5_tokens": 702
+          },
+          {
+            "id": "classeurs-retours-ar@r2",
+            "intervening_e5_tokens": 427
+          },
+          {
+            "id": "classeurs-retours-darija-latn@r2",
+            "intervening_e5_tokens": 125
+          },
+          {
+            "id": "classeurs-retours-mix@r2",
+            "intervening_e5_tokens": 86
+          },
+          {
+            "id": "chemises-retours-fr@r2",
+            "intervening_e5_tokens": 788
+          },
+          {
+            "id": "chemises-retours-ar@r2",
+            "intervening_e5_tokens": 71
+          },
+          {
+            "id": "chemises-retours-darija-latn@r2",
+            "intervening_e5_tokens": 107
+          },
+          {
+            "id": "chemises-retours-mix@r2",
+            "intervening_e5_tokens": 428
+          },
+          {
+            "id": "agrafes-retours-fr@r2",
+            "intervening_e5_tokens": 670
+          },
+          {
+            "id": "agrafes-retours-ar@r2",
+            "intervening_e5_tokens": 76
+          },
+          {
+            "id": "agrafes-retours-darija-latn@r2",
+            "intervening_e5_tokens": 113
+          },
+          {
+            "id": "agrafes-retours-mix@r2",
+            "intervening_e5_tokens": 447
+          }
+        ],
+        "over_240_tokens": 18
+      },
+      "partition_assignment": {
+        "crayons": "development",
+        "chemises": "development",
+        "cahiers": "development",
+        "classeurs": "validation",
+        "stylos": "validation",
+        "agrafes": "validation",
+        "blocs-notes": "test",
+        "ramettes": "test",
+        "marqueurs": "test"
+      },
+      "manifest_sha256": "8d783f64b39220ddad0cfc7bbad842c1419cc3bc1248a1e7024ed4d35630f8aa",
+      "relationships": {
+        "translation_pairs_within_partition": 54,
+        "revision_pairs_within_partition": 9,
+        "exact_documents_cross_partition": 0
+      },
+      "same_language_cross_partition_r2_policies": {
+        "compared_pairs": 108,
+        "ge_95": 0,
+        "ge_85": 0,
+        "top_12": [
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "blocs-notes-retours-ar@r2",
+            "score": 0.6829810901001112,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "test"
+            ]
+          },
+          {
+            "left": "ramettes-retours-mix@r2",
+            "right": "stylos-retours-mix@r2",
+            "score": 0.6689834926151172,
+            "language": "mix",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-darija-latn@r2",
+            "right": "chemises-retours-darija-latn@r2",
+            "score": 0.6370370370370371,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.6311111111111111,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "chemises-retours-darija-latn@r2",
+            "right": "agrafes-retours-darija-latn@r2",
+            "score": 0.6308835672997523,
+            "language": "darija-latn",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-darija-latn@r2",
+            "right": "crayons-retours-darija-latn@r2",
+            "score": 0.6085526315789473,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "stylos-retours-mix@r2",
+            "right": "marqueurs-retours-mix@r2",
+            "score": 0.6081208687440982,
+            "language": "mix",
+            "partitions": [
+              "validation",
+              "test"
+            ]
+          },
+          {
+            "left": "chemises-retours-ar@r2",
+            "right": "agrafes-retours-ar@r2",
+            "score": 0.6024096385542169,
+            "language": "ar",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-ar@r2",
+            "right": "chemises-retours-ar@r2",
+            "score": 0.6008771929824561,
+            "language": "ar",
+            "partitions": [
+              "test",
+              "development"
+            ]
+          },
+          {
+            "left": "blocs-notes-retours-darija-latn@r2",
+            "right": "classeurs-retours-darija-latn@r2",
+            "score": 0.5967110415035238,
+            "language": "darija-latn",
+            "partitions": [
+              "test",
+              "validation"
+            ]
+          },
+          {
+            "left": "classeurs-retours-darija-latn@r2",
+            "right": "chemises-retours-darija-latn@r2",
+            "score": 0.595879556259905,
+            "language": "darija-latn",
+            "partitions": [
+              "validation",
+              "development"
+            ]
+          },
+          {
+            "left": "cahiers-retours-mix@r2",
+            "right": "classeurs-retours-mix@r2",
+            "score": 0.5939505041246563,
+            "language": "mix",
+            "partitions": [
+              "development",
+              "validation"
+            ]
+          }
+        ],
+        "flags": []
+      },
+      "same_language_cross_partition_all_documents": {
+        "compared_pairs": 724,
+        "ge_95": 0,
+        "ge_85": 0,
+        "top_12": [],
+        "flags": []
+      },
+      "faq_authoritative": 0,
+      "shared_cross_partition_prose": [
+        {
+          "language": "fr",
+          "text": "joindre les observations factuelles et les pièces récupérées. vérifier la famille, le canal et la date d’effet dans la politique compétente avant d’indiquer une décision. en cas de contradiction entre deux règles également applicables, consigner le discriminant à demander.",
+          "documents": [
+            "agrafes-procedure-fr@r1",
+            "blocs-notes-procedure-fr@r1",
+            "cahiers-procedure-fr@r1",
+            "chemises-procedure-fr@r1",
+            "classeurs-procedure-fr@r1",
+            "crayons-procedure-fr@r1",
+            "marqueurs-procedure-fr@r1",
+            "ramettes-procedure-fr@r1",
+            "stylos-procedure-fr@r1"
+          ],
+          "partitions": [
+            "development",
+            "test",
+            "validation"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "l’identification, l’unité de vente et le facteur en unité de base se confirment auprès du business service. ce tableau décrit les emballages et ne publie aucun stock.",
+          "documents": [
+            "agrafes-catalogue-fr@r2",
+            "blocs-notes-catalogue-fr@r2",
+            "cahiers-catalogue-fr@r2",
+            "chemises-catalogue-fr@r2",
+            "classeurs-catalogue-fr@r2",
+            "crayons-catalogue-fr@r2",
+            "marqueurs-catalogue-fr@r2",
+            "ramettes-catalogue-fr@r2",
+            "stylos-catalogue-fr@r2"
+          ],
+          "partitions": [
+            "development",
+            "test",
+            "validation"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "pour un retour de convenance, le délai est de 10 jours calendaires à compter de la remise.",
+          "documents": [
+            "crayons-retours-fr@r2",
+            "marqueurs-retours-fr@r1"
+          ],
+          "partitions": [
+            "development",
+            "test"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "pour un retour de convenance, le délai est de 12 jours calendaires à compter de la remise.",
+          "documents": [
+            "blocs-notes-retours-fr@r2",
+            "stylos-retours-fr@r1"
+          ],
+          "partitions": [
+            "test",
+            "validation"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "pour un retour de convenance, le délai est de 16 jours calendaires à compter de la remise.",
+          "documents": [
+            "blocs-notes-retours-fr@r1",
+            "cahiers-retours-concurrent-fr@r1",
+            "chemises-retours-fr@r2"
+          ],
+          "partitions": [
+            "development",
+            "test"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "pour un retour de convenance, le délai est de 20 jours calendaires à compter de la remise.",
+          "documents": [
+            "chemises-retours-fr@r1",
+            "classeurs-retours-fr@r2"
+          ],
+          "partitions": [
+            "development",
+            "validation"
+          ]
+        },
+        {
+          "language": "fr",
+          "text": "pour un retour de convenance, le délai est de 8 jours calendaires à compter de la remise.",
+          "documents": [
+            "marqueurs-retours-concurrent-fr@r1",
+            "stylos-retours-fr@r2"
+          ],
+          "partitions": [
+            "test",
+            "validation"
+          ]
+        },
+        {
+          "language": "mix",
+          "text": "pour la décision de retour, consulter la politique applicable.",
+          "documents": [
+            "agrafes-faq-mix@r2",
+            "blocs-notes-faq-mix@r2",
+            "cahiers-faq-mix@r2",
+            "chemises-faq-mix@r2",
+            "classeurs-faq-mix@r2",
+            "crayons-faq-mix@r2",
+            "marqueurs-faq-mix@r2",
+            "ramettes-faq-mix@r2",
+            "stylos-faq-mix@r2"
+          ],
+          "partitions": [
+            "development",
+            "test",
+            "validation"
+          ]
+        }
+      ],
+      "authority_and_alignment": {
+        "r2_days_by_register": {
+          "cahiers": {
+            "fr": 14,
+            "ar": 14,
+            "darija-latn": 14,
+            "mix": 14
+          },
+          "ramettes": {
+            "fr": 21,
+            "ar": 21,
+            "darija-latn": 21,
+            "mix": 21
+          },
+          "blocs-notes": {
+            "fr": 12,
+            "ar": 12,
+            "darija-latn": 12,
+            "mix": 12
+          },
+          "stylos": {
+            "fr": 8,
+            "ar": 8,
+            "darija-latn": 8,
+            "mix": 8
+          },
+          "crayons": {
+            "fr": 10,
+            "ar": 10,
+            "darija-latn": 10,
+            "mix": 10
+          },
+          "marqueurs": {
+            "fr": 6,
+            "ar": 6,
+            "darija-latn": 6,
+            "mix": 6
+          },
+          "classeurs": {
+            "fr": 20,
+            "ar": 20,
+            "darija-latn": 20,
+            "mix": 20
+          },
+          "chemises": {
+            "fr": 16,
+            "ar": 16,
+            "darija-latn": 16,
+            "mix": 16
+          },
+          "agrafes": {
+            "fr": 7,
+            "ar": 7,
+            "darija-latn": 7,
+            "mix": 7
+          }
+        },
+        "informative_documents_non_authoritative": 36,
+        "translation_groups_refused_by_current_exactly_one_rule": [
+          {
+            "group": "cahiers-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "cahiers-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "cahiers-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "cahiers-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          },
+          {
+            "group": "ramettes-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "ramettes-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "ramettes-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "ramettes-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          },
+          {
+            "group": "blocs-notes-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "blocs-notes-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "blocs-notes-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "blocs-notes-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          },
+          {
+            "group": "stylos-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "stylos-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "stylos-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "stylos-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          },
+          {
+            "group": "crayons-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "crayons-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "crayons-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "crayons-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          },
+          {
+            "group": "marqueurs-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "marqueurs-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "marqueurs-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "marqueurs-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          },
+          {
+            "group": "classeurs-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "classeurs-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "classeurs-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "classeurs-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          },
+          {
+            "group": "chemises-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "chemises-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "chemises-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "chemises-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          },
+          {
+            "group": "agrafes-catalogue",
+            "revision": "r2",
+            "kind": "catalog"
+          },
+          {
+            "group": "agrafes-faq",
+            "revision": "r2",
+            "kind": "faq"
+          },
+          {
+            "group": "agrafes-notice",
+            "revision": "r2",
+            "kind": "notice"
+          },
+          {
+            "group": "agrafes-procedure",
+            "revision": "r1",
+            "kind": "notice"
+          }
+        ]
+      }
+    }
+  }
+}

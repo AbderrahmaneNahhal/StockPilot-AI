@@ -29,6 +29,12 @@ class Profile:
 
 ANSWER = Profile("stockpilot-business", "stockpilot-ai", "answer_request", "answers:request")
 TOOL_READ = Profile("stockpilot-ai", "stockpilot-business-read", "tool_read", "tools:read")
+EXTRACTIVE = Profile("stockpilot-business", "stockpilot-ai-extractive", "extractive_request", "answers:extractive")
+CITATION_CHECK = Profile("stockpilot-business", "stockpilot-ai-citations", "citation_check", "documents:recheck")
+CONVERSATION_ROUTE = Profile("stockpilot-business", "stockpilot-ai-intent", "conversation_route", "conversation:route")
+CONVERSATION_GENERATE = Profile("stockpilot-business", "stockpilot-ai-generation", "conversation_generate", "conversation:generate")
+CONVERSATION_CHECK = Profile("stockpilot-business", "stockpilot-ai-conversation-check", "conversation_check", "conversation:check")
+AGENT = Profile("stockpilot-business", "stockpilot-ai-agent", "agent_request", "agent:read")
 
 
 class InvalidToken(Exception):

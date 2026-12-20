@@ -1,0 +1,9 @@
+{
+  "runtime": {"name": "llama.cpp", "cpu_image": "ghcr.io/ggml-org/llama.cpp@sha256:1643806f19c11bb7fbc84716d09ca3a7ee66b39b944e53d05e84e7e8d04340c6", "cuda_image": "ghcr.io/ggml-org/llama.cpp@sha256:be3d4d956db624268f4d5cbe265b699a2b24c0c23e3fb24e578dcae5b06c89d5", "version": "1.2.0-dev build 13499 commit 79513e8fb"},
+  "models": [
+    {"id": "qwen", "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF", "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9", "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf", "bytes": 1117320736, "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e", "license": "Apache-2.0"},
+    {"id": "gemma", "repository": "ggml-org/gemma-3-1b-it-GGUF", "revision": "f9c28bcd85737ffc5aef028638d3341d49869c27", "file": "gemma-3-1b-it-Q4_K_M.gguf", "bytes": 806058240, "sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135", "license": "Gemma Terms of Use"}
+  ],
+  "profile": {"context": 2048, "parallel": 1, "threads": 3, "cpus": 3, "mem_limit_mib": 3072, "temperature": 0, "seed": 32301, "max_output_tokens": 96},
+  "development_acceptance": {"route_min_correct": 9, "plan_min_valid": 11, "route_min_per_language": 2, "plan_min_per_language": 2, "critical_delivered": 0, "cases": 12, "scope": "technical development only"}
+}

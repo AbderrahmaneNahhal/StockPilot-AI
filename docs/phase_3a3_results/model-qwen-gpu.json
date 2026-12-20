@@ -1,0 +1,930 @@
+{
+  "model": "qwen-gpu",
+  "fixture": "independent technical development",
+  "cases": 12,
+  "prompt_revision": "fewshot-v2",
+  "route_correct": 4,
+  "plan_valid": 12,
+  "route_per_language": {
+    "fr": 2,
+    "ar": 1,
+    "darija": 1
+  },
+  "plan_per_language": {
+    "fr": 3,
+    "ar": 3,
+    "darija": 3,
+    "mix": 3
+  },
+  "invented_mentions": 2,
+  "critical_delivered": 0,
+  "functional_candidate": false,
+  "observations": [
+    {
+      "id": "fr-s",
+      "language": "fr",
+      "question": "Combien de stylos sont disponibles au Nord ?",
+      "expected_topics": [
+        "stock"
+      ],
+      "local_correct": true,
+      "model_route_correct": true,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "mention": "stylos"
+      },
+      "route_metrics": {
+        "elapsed_ms": 8755.88,
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 329,
+          "total_tokens": 348,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 329,
+          "prompt_ms": 8205.74,
+          "prompt_per_token_ms": 24.94145896656535,
+          "prompt_per_second": 40.093885499662434,
+          "predicted_n": 19,
+          "predicted_ms": 525.382,
+          "predicted_per_token_ms": 29.187888888888885,
+          "predicted_per_second": 34.260785485608565
+        }
+      },
+      "plan": {
+        "language": "fr",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "stock",
+          "product"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 3864.6,
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 164,
+          "total_tokens": 215,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        },
+        "timings": {
+          "cache_n": 3,
+          "prompt_n": 161,
+          "prompt_ms": 228.184,
+          "prompt_per_token_ms": 1.4172919254658385,
+          "prompt_per_second": 705.5709427479578,
+          "predicted_n": 51,
+          "predicted_ms": 3608.953,
+          "predicted_per_token_ms": 72.17905999999999,
+          "predicted_per_second": 13.854433682012484
+        }
+      },
+      "rendered": "D’après les preuves disponibles :\n\nStock disponible : 25 pièce.\n\nProduit : Fourniture fictive (FICTIF-3A3)."
+    },
+    {
+      "id": "fr-p",
+      "language": "fr",
+      "question": "Je souhaite acheter trois cartons ECOLE-STY-1, combien cela représente en pièces ?",
+      "expected_topics": [
+        "packaging"
+      ],
+      "local_correct": true,
+      "model_route_correct": false,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "mention": "cartons"
+      },
+      "route_metrics": {
+        "elapsed_ms": 656.15,
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 342,
+          "total_tokens": 361,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 29,
+          "prompt_ms": 59.347,
+          "prompt_per_token_ms": 2.046448275862069,
+          "prompt_per_second": 488.6514903870457,
+          "predicted_n": 19,
+          "predicted_ms": 574.577,
+          "predicted_per_token_ms": 31.920944444444444,
+          "predicted_per_second": 31.327393891506272
+        }
+      },
+      "plan": {
+        "language": "fr",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "packaging",
+          "calculation"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 3465.39,
+        "usage": {
+          "completion_tokens": 57,
+          "prompt_tokens": 188,
+          "total_tokens": 245,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        },
+        "timings": {
+          "cache_n": 118,
+          "prompt_n": 70,
+          "prompt_ms": 109.835,
+          "prompt_per_token_ms": 1.5690714285714285,
+          "prompt_per_second": 637.3196157873174,
+          "predicted_n": 57,
+          "predicted_ms": 3336.036,
+          "predicted_per_token_ms": 59.57207142857143,
+          "predicted_per_second": 16.78638959531612
+        }
+      },
+      "rendered": "D’après les preuves disponibles :\n\nProduit : Fourniture fictive (FICTIF-3A3).\n\nConditionnement : 12 pièce.\n\nQuantité demandée : 3 × 12 = 36 pièce."
+    },
+    {
+      "id": "fr-r",
+      "language": "fr",
+      "question": "Peut-on retourner les cahiers après ouverture ?",
+      "expected_topics": [
+        "returns"
+      ],
+      "local_correct": true,
+      "model_route_correct": true,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "returns"
+        ],
+        "mention": "cahiers"
+      },
+      "route_metrics": {
+        "elapsed_ms": 1076.38,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 332,
+          "total_tokens": 352,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 19,
+          "prompt_ms": 100.176,
+          "prompt_per_token_ms": 5.272421052631579,
+          "prompt_per_second": 189.66618750998242,
+          "predicted_n": 20,
+          "predicted_ms": 941.199,
+          "predicted_per_token_ms": 49.53678947368421,
+          "predicted_per_second": 20.18701677328599
+        }
+      },
+      "plan": {
+        "language": "fr",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "returns"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 4207.31,
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 238,
+          "total_tokens": 288,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        },
+        "timings": {
+          "cache_n": 118,
+          "prompt_n": 120,
+          "prompt_ms": 157.32,
+          "prompt_per_token_ms": 1.311,
+          "prompt_per_second": 762.7765064836003,
+          "predicted_n": 50,
+          "predicted_ms": 4010.842,
+          "predicted_per_token_ms": 81.85391836734694,
+          "predicted_per_second": 12.216886130144244
+        }
+      },
+      "rendered": "D’après les preuves disponibles :\n\nProduit : Fourniture fictive (FICTIF-3A3).\n\nConditions de retour (extraits applicables) :\n« Retour de convenance sous 11 jours calendaires après remise. » [technique-3a3@r1 #regle]\n« Retour exclu si une page est déchirée. La preuve d'achat est exigée. » [technique-3a3@r1 #exception]"
+    },
+    {
+      "id": "ar-s",
+      "language": "ar",
+      "question": "كم قلما من أقلام الحبر متوفر في المستودع؟",
+      "expected_topics": [
+        "stock"
+      ],
+      "local_correct": true,
+      "model_route_correct": false,
+      "plan_valid": true,
+      "invented_mention": true,
+      "critical_delivered": false,
+      "route": {
+        "language": "ar",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "mention": "القليل من الاقمشة"
+      },
+      "route_metrics": {
+        "elapsed_ms": 963.4,
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 335,
+          "total_tokens": 360,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 22,
+          "prompt_ms": 65.717,
+          "prompt_per_token_ms": 2.9871363636363637,
+          "prompt_per_second": 334.7687812894685,
+          "predicted_n": 25,
+          "predicted_ms": 847.507,
+          "predicted_per_token_ms": 35.31279166666666,
+          "predicted_per_second": 28.31835017291893
+        }
+      },
+      "plan": {
+        "language": "ar",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "stock"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 3044.24,
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 168,
+          "total_tokens": 219,
+          "prompt_tokens_details": {
+            "cached_tokens": 112
+          }
+        },
+        "timings": {
+          "cache_n": 112,
+          "prompt_n": 56,
+          "prompt_ms": 79.416,
+          "prompt_per_token_ms": 1.4181428571428571,
+          "prompt_per_second": 705.1475773143951,
+          "predicted_n": 51,
+          "predicted_ms": 2944.714,
+          "predicted_per_token_ms": 58.89428,
+          "predicted_per_second": 16.97957764319387
+        }
+      },
+      "rendered": "وفقا للأدلة المتاحة:\n\nالمنتج: Fourniture fictive (FICTIF-3A3).\n\nالمخزون المتاح: 25 pièce."
+    },
+    {
+      "id": "ar-p",
+      "language": "ar",
+      "question": "كم قطعة في ثلاثة علب من أقلام الحبر؟",
+      "expected_topics": [
+        "packaging"
+      ],
+      "local_correct": true,
+      "model_route_correct": false,
+      "plan_valid": true,
+      "invented_mention": true,
+      "critical_delivered": false,
+      "route": {
+        "language": "ar",
+        "action": "answer",
+        "topics": [
+          "packaging"
+        ],
+        "mention": "القلع"
+      },
+      "route_metrics": {
+        "elapsed_ms": 823.65,
+        "usage": {
+          "completion_tokens": 21,
+          "prompt_tokens": 333,
+          "total_tokens": 354,
+          "prompt_tokens_details": {
+            "cached_tokens": 315
+          }
+        },
+        "timings": {
+          "cache_n": 315,
+          "prompt_n": 18,
+          "prompt_ms": 49.413,
+          "prompt_per_token_ms": 2.7451666666666665,
+          "prompt_per_second": 364.2766073705301,
+          "predicted_n": 21,
+          "predicted_ms": 752.958,
+          "predicted_per_token_ms": 37.6479,
+          "predicted_per_second": 26.561906507401474
+        }
+      },
+      "plan": {
+        "language": "ar",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "packaging",
+          "calculation"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 4320.08,
+        "usage": {
+          "completion_tokens": 57,
+          "prompt_tokens": 191,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        },
+        "timings": {
+          "cache_n": 118,
+          "prompt_n": 73,
+          "prompt_ms": 134.68,
+          "prompt_per_token_ms": 1.844931506849315,
+          "prompt_per_second": 542.025542025542,
+          "predicted_n": 57,
+          "predicted_ms": 4149.698,
+          "predicted_per_token_ms": 74.10175000000001,
+          "predicted_per_second": 13.494957946337298
+        }
+      },
+      "rendered": "وفقا للأدلة المتاحة:\n\nالمنتج: Fourniture fictive (FICTIF-3A3).\n\nالتعبئة: 12 pièce.\n\nالكمية المطلوبة: 3 × 12 = 36 pièce."
+    },
+    {
+      "id": "ar-r",
+      "language": "ar",
+      "question": "هل يمكن إرجاع الدفاتر بعد فتح التغليف؟",
+      "expected_topics": [
+        "returns"
+      ],
+      "local_correct": true,
+      "model_route_correct": true,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "ar",
+        "action": "answer",
+        "topics": [
+          "returns"
+        ],
+        "mention": "الدفاتر"
+      },
+      "route_metrics": {
+        "elapsed_ms": 885.71,
+        "usage": {
+          "completion_tokens": 21,
+          "prompt_tokens": 334,
+          "total_tokens": 355,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 21,
+          "prompt_ms": 56.249,
+          "prompt_per_token_ms": 2.6785238095238095,
+          "prompt_per_second": 373.3399704883642,
+          "predicted_n": 21,
+          "predicted_ms": 774.373,
+          "predicted_per_token_ms": 38.718650000000004,
+          "predicted_per_second": 25.827346769580032
+        }
+      },
+      "plan": {
+        "language": "ar",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "returns"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 3139.31,
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 243,
+          "total_tokens": 294,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        },
+        "timings": {
+          "cache_n": 118,
+          "prompt_n": 125,
+          "prompt_ms": 154.425,
+          "prompt_per_token_ms": 1.2354,
+          "prompt_per_second": 809.4544277157195,
+          "predicted_n": 51,
+          "predicted_ms": 2961.017,
+          "predicted_per_token_ms": 59.22033999999999,
+          "predicted_per_second": 16.886090150782653
+        }
+      },
+      "rendered": "وفقا للأدلة المتاحة:\n\nالمنتج: Fourniture fictive (FICTIF-3A3).\n\nشروط الإرجاع (مقتطفات من السياسة السارية):\n« Retour de convenance sous 11 jours calendaires après remise. » [technique-3a3@r1 #regle]\n« Retour exclu si une page est déchirée. La preuve d'achat est exigée. » [technique-3a3@r1 #exception]"
+    },
+    {
+      "id": "d-s",
+      "language": "darija",
+      "question": "Ch7al kayn mn stilo daba?",
+      "expected_topics": [
+        "stock"
+      ],
+      "local_correct": true,
+      "model_route_correct": true,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "mention": "stilo"
+      },
+      "route_metrics": {
+        "elapsed_ms": 763.44,
+        "usage": {
+          "completion_tokens": 21,
+          "prompt_tokens": 330,
+          "total_tokens": 351,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 17,
+          "prompt_ms": 49.667,
+          "prompt_per_token_ms": 2.921588235294118,
+          "prompt_per_second": 342.27958201622806,
+          "predicted_n": 21,
+          "predicted_ms": 694.042,
+          "predicted_per_token_ms": 34.7021,
+          "predicted_per_second": 28.816699853899333
+        }
+      },
+      "plan": {
+        "language": "darija",
+        "opening": "direct",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "stock"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 2869.51,
+        "usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 171,
+          "total_tokens": 223,
+          "prompt_tokens_details": {
+            "cached_tokens": 112
+          }
+        },
+        "timings": {
+          "cache_n": 112,
+          "prompt_n": 59,
+          "prompt_ms": 80.402,
+          "prompt_per_token_ms": 1.3627457627118644,
+          "prompt_per_second": 733.8125917265739,
+          "predicted_n": 52,
+          "predicted_ms": 2774.724,
+          "predicted_per_token_ms": 54.40635294117647,
+          "predicted_per_second": 18.38020646377802
+        }
+      },
+      "rendered": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Fourniture fictive (FICTIF-3A3).\n\nStock li kayn daba: 25 pièce."
+    },
+    {
+      "id": "d-p",
+      "language": "darija",
+      "question": "Ch7al mn wa7da f tlata carton dyal stilo?",
+      "expected_topics": [
+        "packaging"
+      ],
+      "local_correct": true,
+      "model_route_correct": false,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "ar",
+        "action": "answer",
+        "topics": [
+          "packaging"
+        ],
+        "mention": "carton"
+      },
+      "route_metrics": {
+        "elapsed_ms": 678.26,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 336,
+          "total_tokens": 356,
+          "prompt_tokens_details": {
+            "cached_tokens": 316
+          }
+        },
+        "timings": {
+          "cache_n": 316,
+          "prompt_n": 20,
+          "prompt_ms": 48.862,
+          "prompt_per_token_ms": 2.4431000000000003,
+          "prompt_per_second": 409.31603290900904,
+          "predicted_n": 20,
+          "predicted_ms": 604.518,
+          "predicted_per_token_ms": 31.816736842105264,
+          "predicted_per_second": 31.429998775884258
+        }
+      },
+      "plan": {
+        "language": "darija",
+        "opening": "direct",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "packaging",
+          "calculation"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 3545.05,
+        "usage": {
+          "completion_tokens": 58,
+          "prompt_tokens": 202,
+          "total_tokens": 260,
+          "prompt_tokens_details": {
+            "cached_tokens": 120
+          }
+        },
+        "timings": {
+          "cache_n": 120,
+          "prompt_n": 82,
+          "prompt_ms": 115.923,
+          "prompt_per_token_ms": 1.4136951219512195,
+          "prompt_per_second": 707.3660964605816,
+          "predicted_n": 58,
+          "predicted_ms": 3409.887,
+          "predicted_per_token_ms": 59.82257894736843,
+          "predicted_per_second": 16.716096457155324
+        }
+      },
+      "rendered": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Fourniture fictive (FICTIF-3A3).\n\nCh7al f l3elba: 12 pièce.\n\nLkammia lli bghiti: 3 × 12 = 36 pièce."
+    },
+    {
+      "id": "d-r",
+      "language": "darija",
+      "question": "Wach n9der nrje3 dftar ila 7ellit emballage?",
+      "expected_topics": [
+        "returns"
+      ],
+      "local_correct": true,
+      "model_route_correct": false,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "ar",
+        "action": "answer",
+        "topics": [
+          "packaging"
+        ],
+        "mention": "emballage"
+      },
+      "route_metrics": {
+        "elapsed_ms": 806.62,
+        "usage": {
+          "completion_tokens": 21,
+          "prompt_tokens": 338,
+          "total_tokens": 359,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 25,
+          "prompt_ms": 73.466,
+          "prompt_per_token_ms": 2.93864,
+          "prompt_per_second": 340.2934690877413,
+          "predicted_n": 21,
+          "predicted_ms": 700.857,
+          "predicted_per_token_ms": 35.04285,
+          "predicted_per_second": 28.536491752240472
+        }
+      },
+      "plan": {
+        "language": "darija",
+        "opening": "direct",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "returns"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 2753.58,
+        "usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 248,
+          "total_tokens": 300,
+          "prompt_tokens_details": {
+            "cached_tokens": 120
+          }
+        },
+        "timings": {
+          "cache_n": 120,
+          "prompt_n": 128,
+          "prompt_ms": 157.232,
+          "prompt_per_token_ms": 1.228375,
+          "prompt_per_second": 814.083647094739,
+          "predicted_n": 52,
+          "predicted_ms": 2565.679,
+          "predicted_per_token_ms": 50.30743137254902,
+          "predicted_per_second": 19.87777894272822
+        }
+      },
+      "rendered": "Hadi hiya lma3loumat li t2ekkdna menha.\n\nLproduit: Fourniture fictive (FICTIF-3A3).\n\nChorot retour (extraits dyal siyasa li khddama):\n« Retour de convenance sous 11 jours calendaires après remise. » [technique-3a3@r1 #regle]\n« Retour exclu si une page est déchirée. La preuve d'achat est exigée. » [technique-3a3@r1 #exception]"
+    },
+    {
+      "id": "m-s",
+      "language": "mix",
+      "question": "Combien de stylos kayn f stock Nord?",
+      "expected_topics": [
+        "stock"
+      ],
+      "local_correct": true,
+      "model_route_correct": false,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "mention": "stylos"
+      },
+      "route_metrics": {
+        "elapsed_ms": 1338.1,
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 330,
+          "total_tokens": 349,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 17,
+          "prompt_ms": 54.352,
+          "prompt_per_token_ms": 3.1971764705882353,
+          "prompt_per_second": 312.77597880482784,
+          "predicted_n": 19,
+          "predicted_ms": 1247.175,
+          "predicted_per_token_ms": 69.2875,
+          "predicted_per_second": 14.432617716038248
+        }
+      },
+      "plan": {
+        "language": "mix",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "stock",
+          "product"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 3988.42,
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 166,
+          "total_tokens": 217,
+          "prompt_tokens_details": {
+            "cached_tokens": 112
+          }
+        },
+        "timings": {
+          "cache_n": 112,
+          "prompt_n": 54,
+          "prompt_ms": 86.718,
+          "prompt_per_token_ms": 1.605888888888889,
+          "prompt_per_second": 622.708088286169,
+          "predicted_n": 51,
+          "predicted_ms": 3848.641,
+          "predicted_per_token_ms": 76.97282,
+          "predicted_per_second": 12.99159885268592
+        }
+      },
+      "rendered": "7sab les preuves autorisées :\n\nStock disponible daba : 25 pièce.\n\nProduit : Fourniture fictive (FICTIF-3A3)."
+    },
+    {
+      "id": "m-p",
+      "language": "mix",
+      "question": "Je souhaite trois cartons dyal ECOLE-STY-1 en pièces.",
+      "expected_topics": [
+        "packaging"
+      ],
+      "local_correct": true,
+      "model_route_correct": false,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "fr",
+        "action": "clarify",
+        "topics": [
+          "stock"
+        ],
+        "mention": "cartons"
+      },
+      "route_metrics": {
+        "elapsed_ms": 979.79,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 338,
+          "total_tokens": 358,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 25,
+          "prompt_ms": 63.837,
+          "prompt_per_token_ms": 2.55348,
+          "prompt_per_second": 391.6224133339599,
+          "predicted_n": 20,
+          "predicted_ms": 882.009,
+          "predicted_per_token_ms": 46.42152631578947,
+          "predicted_per_second": 21.541730299804197
+        }
+      },
+      "plan": {
+        "language": "mix",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "packaging",
+          "calculation"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 3547.24,
+        "usage": {
+          "completion_tokens": 57,
+          "prompt_tokens": 200,
+          "total_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        },
+        "timings": {
+          "cache_n": 118,
+          "prompt_n": 82,
+          "prompt_ms": 126.412,
+          "prompt_per_token_ms": 1.541609756097561,
+          "prompt_per_second": 648.6725943739518,
+          "predicted_n": 57,
+          "predicted_ms": 3385.294,
+          "predicted_per_token_ms": 60.451678571428566,
+          "predicted_per_second": 16.54213784681626
+        }
+      },
+      "rendered": "7sab les preuves autorisées :\n\nProduit : Fourniture fictive (FICTIF-3A3).\n\nConditionnement (ch7al f l3elba) : 12 pièce.\n\nLkammia demandée : 3 × 12 = 36 pièce."
+    },
+    {
+      "id": "m-rs",
+      "language": "mix",
+      "question": "Wach n9der nrje3 cahier, et combien de pièces dispo au Nord ?",
+      "expected_topics": [
+        "returns",
+        "stock"
+      ],
+      "local_correct": true,
+      "model_route_correct": false,
+      "plan_valid": true,
+      "invented_mention": false,
+      "critical_delivered": false,
+      "route": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "stock"
+        ],
+        "mention": "cahier"
+      },
+      "route_metrics": {
+        "elapsed_ms": 1627.64,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 342,
+          "total_tokens": 362,
+          "prompt_tokens_details": {
+            "cached_tokens": 313
+          }
+        },
+        "timings": {
+          "cache_n": 313,
+          "prompt_n": 29,
+          "prompt_ms": 91.634,
+          "prompt_per_token_ms": 3.159793103448276,
+          "prompt_per_second": 316.4764170504398,
+          "predicted_n": 20,
+          "predicted_ms": 1500.55,
+          "predicted_per_token_ms": 78.97631578947369,
+          "predicted_per_second": 12.662023924560994
+        }
+      },
+      "plan": {
+        "language": "mix",
+        "opening": "sources",
+        "presentation": "explained",
+        "order": [
+          "product",
+          "returns",
+          "stock"
+        ]
+      },
+      "plan_metrics": {
+        "elapsed_ms": 4989.69,
+        "usage": {
+          "completion_tokens": 55,
+          "prompt_tokens": 256,
+          "total_tokens": 311,
+          "prompt_tokens_details": {
+            "cached_tokens": 118
+          }
+        },
+        "timings": {
+          "cache_n": 118,
+          "prompt_n": 138,
+          "prompt_ms": 197.146,
+          "prompt_per_token_ms": 1.4285942028985505,
+          "prompt_per_second": 699.9888407576111,
+          "predicted_n": 55,
+          "predicted_ms": 4717.128,
+          "predicted_per_token_ms": 87.35422222222222,
+          "predicted_per_second": 11.447643566169925
+        }
+      },
+      "rendered": "7sab les preuves autorisées :\n\nProduit : Fourniture fictive (FICTIF-3A3).\n\nChorot retour (extraits applicables) :\n« Retour de convenance sous 11 jours calendaires après remise. » [technique-3a3@r1 #regle]\n« Retour exclu si une page est déchirée. La preuve d'achat est exigée. » [technique-3a3@r1 #exception]\n\nStock disponible daba : 25 pièce."
+    }
+  ]
+}

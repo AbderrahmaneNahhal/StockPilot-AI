@@ -50,3 +50,18 @@ ai_lab/datasets/synthetic/* text eol=lf
 /ai_lab/datasets/synthetic/catalog-matching-v1/FONT_LICENSE.txt whitespace=-blank-at-eol
 /ai_lab/datasets/synthetic/documents-v1/FONT_LICENSE.txt whitespace=-blank-at-eol
 /ai_lab/datasets/synthetic/documents-v2/FONT_LICENSE.txt whitespace=-blank-at-eol
+
+# Conserver les empreintes du protocole et des preuves des recettes 3A et 3B.
+/docs/PHASE_3A2_EVALUATION_PROTOCOL.md text eol=lf
+/docs/PHASE_3A2_CORPUS_PLAN.md text eol=lf
+/ai_lab/configs/phase_3a2_2/*.json text eol=lf
+/docs/phase_3a2_2_corpus_review/*.json text eol=lf
+/docs/phase_3a2_2_corpus_final/*.json text eol=lf
+/docs/phase_3a2_2_results/*.json text eol=lf
+/docs/phase_3a2_3_results/*.json -text whitespace=cr-at-eol
+/docs/phase_3a3_results/*.json -text whitespace=cr-at-eol
+/docs/phase_3b_results/*.json -text whitespace=cr-at-eol
+/docs/phase_3b_results/graph.mmd text eol=lf
+
+# Les lignes de contexte vides du diff éditorial portent un espace significatif.
+/docs/phase_3a2_2_corpus_final/documents.diff -text whitespace=-blank-at-eol,-blank-at-eof

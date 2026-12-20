@@ -1,0 +1,83 @@
+{
+  "limits_networks": [
+    "/stockpilot-phase3a3-llm-1 3000000000 3221225472 stockpilot-phase3a3_llm_inference ",
+    "/stockpilot-phase3a3-ai-1 1000000000 268435456 stockpilot-phase3a3_ai_data stockpilot-phase3a3_control stockpilot-phase3a3_inference stockpilot-phase3a3_llm_inference ",
+    "/stockpilot-phase3a3-business-1 1000000000 402653184 stockpilot-phase3a3_business_data stockpilot-phase3a3_control ",
+    "/stockpilot-phase3a3-encoder-1 1000000000 1610612736 stockpilot-phase3a3_inference ",
+    "/stockpilot-phase3a3-postgres-1 2000000000 805306368 stockpilot-phase3a3_ai_data stockpilot-phase3a3_business_data ",
+    "/stockpilot-phase3a3-frontend-1 500000000 100663296 stockpilot-phase3a3_control stockpilot-phase3a3_demo_access "
+  ],
+  "gpu": [
+    "Quadro P2000, 1302 MiB, 4096 MiB, 6.1, 573.71"
+  ],
+  "observed_at": "2026-12-19T20:20:16.6452919+00:00",
+  "scope": "instantaneous integrated fixture sample",
+  "stats": [
+    {
+      "BlockIO": "3.71MB / 0B",
+      "CPUPerc": "0.11%",
+      "Container": "stockpilot-phase3a3-llm-1",
+      "ID": "b5bb7cf1be7b",
+      "MemPerc": "42.29%",
+      "MemUsage": "1.269GiB / 3GiB",
+      "Name": "stockpilot-phase3a3-llm-1",
+      "NetIO": "84.5kB / 46.5kB",
+      "PIDs": "21"
+    },
+    {
+      "BlockIO": "618kB / 0B",
+      "CPUPerc": "3.88%",
+      "Container": "stockpilot-phase3a3-ai-1",
+      "ID": "83318f6850b4",
+      "MemPerc": "21.89%",
+      "MemUsage": "56.03MiB / 256MiB",
+      "Name": "stockpilot-phase3a3-ai-1",
+      "NetIO": "718kB / 557kB",
+      "PIDs": "9"
+    },
+    {
+      "BlockIO": "987kB / 0B",
+      "CPUPerc": "10.52%",
+      "Container": "stockpilot-phase3a3-business-1",
+      "ID": "f3dd60c66705",
+      "MemPerc": "28.73%",
+      "MemUsage": "110.3MiB / 384MiB",
+      "Name": "stockpilot-phase3a3-business-1",
+      "NetIO": "698kB / 783kB",
+      "PIDs": "7"
+    },
+    {
+      "BlockIO": "230MB / 4.1kB",
+      "CPUPerc": "7.53%",
+      "Container": "stockpilot-phase3a3-encoder-1",
+      "ID": "b0ed87521fab",
+      "MemPerc": "43.15%",
+      "MemUsage": "662.9MiB / 1.5GiB",
+      "Name": "stockpilot-phase3a3-encoder-1",
+      "NetIO": "184kB / 922kB",
+      "PIDs": "13"
+    },
+    {
+      "BlockIO": "52.6MB / 110MB",
+      "CPUPerc": "0.41%",
+      "Container": "stockpilot-phase3a3-postgres-1",
+      "ID": "ecbef8f6b0c9",
+      "MemPerc": "12.64%",
+      "MemUsage": "97.09MiB / 768MiB",
+      "Name": "stockpilot-phase3a3-postgres-1",
+      "NetIO": "1.79MB / 1.07MB",
+      "PIDs": "8"
+    },
+    {
+      "BlockIO": "963kB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "stockpilot-phase3a3-frontend-1",
+      "ID": "777b4a919bae",
+      "MemPerc": "11.52%",
+      "MemUsage": "11.06MiB / 96MiB",
+      "Name": "stockpilot-phase3a3-frontend-1",
+      "NetIO": "12.8kB / 457kB",
+      "PIDs": "13"
+    }
+  ]
+}

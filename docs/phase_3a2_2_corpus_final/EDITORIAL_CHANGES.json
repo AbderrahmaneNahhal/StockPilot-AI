@@ -1,0 +1,92 @@
+[
+  {
+    "file": "cahiers-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 14 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 14 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  },
+  {
+    "file": "cahiers-retours-darija-latn@r2.md",
+    "before": "Jib ticket wla numéro dyal retrait li mrebout b nafs sster dyal chra.",
+    "after": "Jib ticket wla numéro dyal retrait li fih nafs la ligne dyal l’achat.",
+    "reason": "Expression usuelle pour la même ligne d’achat sur le justificatif."
+  },
+  {
+    "file": "cahiers-retours-mix@r2.md",
+    "before": "Ticket ou numéro de retrait, khas yban nafs sster dyal chra.",
+    "after": "Ticket ou numéro de retrait, khas tban la même ligne d’achat.",
+    "reason": "Même précision de preuve dans le registre mixte."
+  },
+  {
+    "file": "ramettes-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 21 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 21 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  },
+  {
+    "file": "blocs-notes-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 12 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 12 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  },
+  {
+    "file": "blocs-notes-retours-darija-latn@r2.md",
+    "before": "Ila lbloc mkhssous b chi tssmiya, ma kayrje3ch wakha plastique ba9i msdoud.",
+    "after": "Ila zado smiya wla ktaba 3la 7sab talab dyalk, lbloc ma kayrje3ch, wakha plastique ba9i msdoud.",
+    "reason": "Formulation concrète de la personnalisation, avec la même exception sous film intact."
+  },
+  {
+    "file": "stylos-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 8 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 8 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  },
+  {
+    "file": "stylos-retours-mix@r2.md",
+    "before": "À distance : tsewwel canal commande qbel ma tdeposer.",
+    "after": "Vente à distance : khassek takhod l’accord dyal canal de commande qbel ma tdeposer.",
+    "reason": "L’accord du canal de commande doit précéder le dépôt, comme dans les trois autres registres."
+  },
+  {
+    "file": "crayons-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 10 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 10 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  },
+  {
+    "file": "marqueurs-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 6 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 6 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  },
+  {
+    "file": "marqueurs-retours-darija-latn@r2.md",
+    "before": "Coffret dyal borne w coffre dyal web",
+    "after": "Coffret li tchra f la borne wla 3la site",
+    "reason": "Distinction entre les deux canaux, avec le même objet de vente."
+  },
+  {
+    "file": "classeurs-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 20 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 20 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  },
+  {
+    "file": "classeurs-retours-darija-latn@r2.md",
+    "before": "Reçu fih format w sa3a dyal classeur, wla copie dyal nafs sster.",
+    "after": "Reçu fih format w capacité dyal classeur, wla copie dyal la même ligne.",
+    "reason": "Terme usuel pour la capacité et précision sur la ligne du duplicata."
+  },
+  {
+    "file": "chemises-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 16 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 16 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  },
+  {
+    "file": "agrafes-retours-darija-latn@r2.md",
+    "before": "Men nhar li tsellmti fih lproduit, 3ndek 7 youm bach tlb retour 3adi. Kat7seb 7ta nhar l3otla.",
+    "after": "Talab dyal retour, khassk t9eddmo f 7 nhar mn nhar li tsellemt fih lproduit. Kat7seb ga3 lyam, 7ta l3otla.",
+    "reason": "Tournure naturelle pour le même délai en jours calendaires."
+  }
+]

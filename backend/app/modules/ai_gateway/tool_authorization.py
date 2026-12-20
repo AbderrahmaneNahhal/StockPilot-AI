@@ -4,7 +4,7 @@ from fastapi import HTTPException
 from sqlalchemy import text
 
 from app.modules.auth.permissions import PERMISSIONS, active_session_user
-from packages.contracts.tools_v1 import Resolve
+from packages.contracts.tools_v1 import Discover, Resolve
 from packages.interservice.delegation import fingerprint
 
 PERMISSION = {
@@ -42,6 +42,10 @@ def authorize(session, subject, session_id, epoch, capabilities, data):
         raise HTTPException(403, "authorization_changed")
     allowed = set(capabilities).intersection(permitted(actor))
     required = {"catalog.resolve.read"} if isinstance(data, Resolve) else {"catalog.packaging.read", "stock.available.read"}
+    if isinstance(data, Discover):
+        required = {cap for enabled, cap in ((data.packaging, "catalog.packaging.read"), (data.stock, "stock.available.read")) if enabled}
+        if not required.issubset(allowed):
+            raise HTTPException(403, "tool_forbidden")
     if not allowed.intersection(required) or "catalog.read" not in PERMISSIONS[actor.role]:
         raise HTTPException(403, "tool_forbidden")
     return actor, allowed

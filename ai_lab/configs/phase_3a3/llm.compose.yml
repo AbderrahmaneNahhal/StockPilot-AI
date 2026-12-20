@@ -1,0 +1,42 @@
+name: stockpilot-phase3a3
+
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:1643806f19c11bb7fbc84716d09ca3a7ee66b39b944e53d05e84e7e8d04340c6
+    pull_policy: never
+    networks: [llm_inference]
+    volumes:
+      - ../../../.cache/phase3a3/models:/models:ro
+    command: ["--model", "/models/${SPO_3A3_MODEL_FILE:-qwen2.5-1.5b-instruct-q4_k_m.gguf}", "--alias", "stockpilot-local", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "2048", "--parallel", "1", "--threads", "3", "--threads-batch", "3", "--n-gpu-layers", "0", "--metrics", "--no-webui"]
+    cpus: 3
+    mem_limit: 3072m
+    pids_limit: 96
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    user: "10001:10001"
+  llm-qualify:
+    image: stockpilot-phase3a22-control:local
+    pull_policy: never
+    profiles: [verify]
+    networks: [llm_inference]
+    volumes:
+      - ../../../services/ai/ai_service:/srv/control/ai_service:ro
+      - ../../../packages:/srv/packages:ro
+      - ../../phase_3a3:/llm-recipe:ro
+      - ../../../.cache/phase3a3/evidence:/evidence
+    cpus: 1
+    mem_limit: 256m
+    pids_limit: 32
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=16m"]
+    command: ["python", "/llm-recipe/compare_models.py"]
+
+networks:
+  llm_inference:
+    internal: true
+    ipam:
+      config: [{subnet: "10.245.33.64/28"}]

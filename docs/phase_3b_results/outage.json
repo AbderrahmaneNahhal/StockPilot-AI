@@ -1,0 +1,222 @@
+{
+  "structured": {
+    "http": 200,
+    "elapsed_ms": 332.46,
+    "answer": {
+      "request_id": "b5636104-b8f9-43b9-ab4c-54bc097a2b04",
+      "fixture": true,
+      "intent": {
+        "language": "fr",
+        "action": "answer",
+        "topics": [
+          "stock",
+          "packaging"
+        ],
+        "reference": "ECOLE-STY-1",
+        "label": "",
+        "pack_unit": "CARTON",
+        "requested_count": null,
+        "location_name": "Camion"
+      },
+      "route_mode": "rules",
+      "mode_used": "extractive",
+      "status": "answered",
+      "text": "Produit : Stylo BIC bleu fictif (ECOLE-STY-1).\n\nStock disponible : 75 Pièce.\n\nConditionnement : 20 Pièce.\n\nStock en conditionnements : 3 CARTON + 15 Pièce.",
+      "result": {
+        "request_id": "b5636104-b8f9-43b9-ab4c-54bc097a2b04",
+        "contract_version": "v2",
+        "fixture": true,
+        "status": "answered",
+        "parts": [
+          {
+            "topic": "stock",
+            "status": "available",
+            "evidence": {
+              "facts": [
+                {
+                  "evidence_id": "6170f5d1-edb4-455b-a93d-da08da984889",
+                  "snapshot_id": "858835ab-d8db-454a-8784-cf64cbf9c15c",
+                  "source": "business",
+                  "revision": "0",
+                  "observed_at": "2026-12-20T13:19:27.460837Z",
+                  "amount": "75.000000",
+                  "unit": "Pièce"
+                }
+              ],
+              "passages": []
+            },
+            "text": "Stock disponible : 75.000000 Pièce.",
+            "retrieval_mode": null,
+            "reason": null
+          },
+          {
+            "topic": "packaging",
+            "status": "available",
+            "evidence": {
+              "facts": [
+                {
+                  "evidence_id": "4f8f6f2b-bca6-4616-b5ee-4abac86a3cbb",
+                  "snapshot_id": "858835ab-d8db-454a-8784-cf64cbf9c15c",
+                  "source": "business",
+                  "revision": "1",
+                  "observed_at": "2026-12-20T13:19:27.460837Z",
+                  "amount": "20.000000",
+                  "unit": "Pièce"
+                }
+              ],
+              "passages": []
+            },
+            "text": "Conditionnement : 20.000000 Pièce.",
+            "retrieval_mode": null,
+            "reason": null
+          }
+        ],
+        "clarification": null,
+        "progress": null,
+        "product": {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        "conversion": {
+          "packaging_id": "00000000-0000-0000-0000-0000000000cc",
+          "location_id": "00000000-0000-0000-0000-00000000012f",
+          "snapshot_id": "858835ab-d8db-454a-8784-cf64cbf9c15c",
+          "pack_unit": "CARTON",
+          "whole_packs": 3,
+          "remainder": "15.000000"
+        }
+      },
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": "unavailable",
+      "conversation_id": "4dec2acd-f2fc-4199-905e-9609035df20e",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 3
+    }
+  },
+  "documented": {
+    "http": 200,
+    "elapsed_ms": 402.64,
+    "answer": {
+      "request_id": "78546215-594b-4052-9050-f000ad6ffcf2",
+      "fixture": true,
+      "intent": {
+        "language": "darija",
+        "action": "answer",
+        "topics": [
+          "returns"
+        ],
+        "reference": "ECOLE-STY-1",
+        "label": "",
+        "pack_unit": null,
+        "requested_count": null,
+        "location_name": null
+      },
+      "route_mode": "rules",
+      "mode_used": "extractive",
+      "status": "answered",
+      "text": "Lproduit: Stylo BIC bleu fictif (ECOLE-STY-1).\n\nChorot retour (extraits dyal siyasa li khddama):\n« Retour de convenance du stylo bleu : 8 jours calendaires après remise. » [stylo-bleu-653301230b@r1 #regle]\n« Retour du stylo bleu sur présentation du reçu de la même ligne d'achat. » [stylo-bleu-653301230b@r1 #preuve]\n« Retour du stylo bleu : carton extérieur ouvert admis si les lots restent scellés. » [stylo-bleu-653301230b@r1 #etat]\n« Retour du stylo bleu au comptoir de remise initial. » [stylo-bleu-653301230b@r1 #canal]\n« Retour du stylo bleu exclu si un sachet vendu en lot est ouvert. » [stylo-bleu-653301230b@r1 #exception]",
+      "result": {
+        "request_id": "78546215-594b-4052-9050-f000ad6ffcf2",
+        "contract_version": "v2",
+        "fixture": true,
+        "status": "answered",
+        "parts": [
+          {
+            "topic": "returns",
+            "status": "available",
+            "evidence": {
+              "facts": [],
+              "passages": [
+                {
+                  "evidence_id": "6c252f11-81cf-55e1-82cd-758450941493",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "regle:18-88",
+                  "excerpt": "Retour de convenance du stylo bleu : 8 jours calendaires après remise.",
+                  "fragment_id": "9698034fcc588c47e134f0268ff4421bd683b425dde16362d90538cc91a470e6",
+                  "edition": "r-653301230b",
+                  "section": "regle",
+                  "start": 18,
+                  "end": 88
+                },
+                {
+                  "evidence_id": "ca784eb6-d367-5640-9eea-472440ac4a6b",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "preuve:116-187",
+                  "excerpt": "Retour du stylo bleu sur présentation du reçu de la même ligne d'achat.",
+                  "fragment_id": "237056279644adf60cb393f3949b601e371e0e1d3f8cafcad07172e12757f669",
+                  "edition": "r-653301230b",
+                  "section": "preuve",
+                  "start": 116,
+                  "end": 187
+                },
+                {
+                  "evidence_id": "0dfa1510-ce9e-58a0-9e37-a5c2518aa826",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "etat:205-286",
+                  "excerpt": "Retour du stylo bleu : carton extérieur ouvert admis si les lots restent scellés.",
+                  "fragment_id": "684bb1271f953df462d79d85090e8da23293bfdafc32af49727d0ff6207f874a",
+                  "edition": "r-653301230b",
+                  "section": "etat",
+                  "start": 205,
+                  "end": 286
+                },
+                {
+                  "evidence_id": "e9b01c63-2ae0-5544-aefe-097b19e70c97",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "canal:306-357",
+                  "excerpt": "Retour du stylo bleu au comptoir de remise initial.",
+                  "fragment_id": "088fe559b9a2471330db6f3f076825d2a4309afbc268e2600e39ee364d3aa386",
+                  "edition": "r-653301230b",
+                  "section": "canal",
+                  "start": 306,
+                  "end": 357
+                },
+                {
+                  "evidence_id": "902d65ff-8f0b-505c-8c33-82eaf51a6de7",
+                  "source_id": "stylo-bleu-653301230b",
+                  "revision": "r1",
+                  "locator": "exception:387-451",
+                  "excerpt": "Retour du stylo bleu exclu si un sachet vendu en lot est ouvert.",
+                  "fragment_id": "39591a0e71e0e1f258166e4696e5c10a7940d9dc4dbc383589a707bdbdd77dcc",
+                  "edition": "r-653301230b",
+                  "section": "exception",
+                  "start": 387,
+                  "end": 451
+                }
+              ]
+            },
+            "text": "Retour de convenance du stylo bleu : 8 jours calendaires après remise.\nRetour du stylo bleu sur présentation du reçu de la même ligne d'achat.\nRetour du stylo bleu : carton extérieur ouvert admis si les lots restent scellés.\nRetour du stylo bleu au comptoir de remise initial.\nRetour du stylo bleu exclu si un sachet vendu en lot est ouvert.",
+            "retrieval_mode": "hybrid",
+            "reason": null
+          }
+        ],
+        "clarification": null,
+        "progress": null,
+        "product": {
+          "id": "00000000-0000-0000-0000-000000000068",
+          "label": "Stylo BIC bleu fictif",
+          "reference": "ECOLE-STY-1"
+        },
+        "conversion": null
+      },
+      "choices": [],
+      "discriminator": null,
+      "calculation": null,
+      "fallback_reason": "unavailable",
+      "conversation_id": "52522f9a-967f-4dc9-a09b-277b9fd0ec88",
+      "interrupted": false,
+      "stage": "complete",
+      "steps": 8,
+      "tool_calls": 1
+    }
+  }
+}

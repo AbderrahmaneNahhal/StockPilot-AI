@@ -1,0 +1,38 @@
+{
+  "mixed": {
+    "packaging": 12,
+    "stock": 25,
+    "whole_packs": 2,
+    "remainder": 1,
+    "verified_citations": 5
+  },
+  "document_only_structured_only_injection": true,
+  "clarifications": {
+    "product": true,
+    "location": true,
+    "packaging": true,
+    "other_session_refused": true,
+    "replay_refused": true
+  },
+  "permissions": {
+    "hidden_and_unknown": true,
+    "customer_denied": true,
+    "stock_object_acl": true,
+    "document_acl": true,
+    "conflict_abstention": true,
+    "zero_stock": true
+  },
+  "generation_unavailable": true,
+  "numeric_tampering_refused": true,
+  "lexical_fallback": true,
+  "citation_recheck": {
+    "valid": true,
+    "altered_excerpt_refused": true,
+    "changed_scope_refused": true,
+    "wrong_profile_refused": true,
+    "revocation_refused": true
+  },
+  "fixture_business_rows_unchanged": true,
+  "scientific_qualification": false,
+  "fixture_edition": "r-cc00486ea4"
+}

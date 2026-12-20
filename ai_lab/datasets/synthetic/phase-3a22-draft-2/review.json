@@ -1,0 +1,77 @@
+{
+  "state": "human_review_required",
+  "groups_by_partition": {
+    "development": [
+      "crayons",
+      "chemises",
+      "cahiers"
+    ],
+    "validation": [
+      "classeurs",
+      "stylos",
+      "agrafes"
+    ],
+    "test": [
+      "blocs-notes",
+      "ramettes",
+      "marqueurs"
+    ]
+  },
+  "documents": 83,
+  "reference_date": "2026-12-14",
+  "data_origin": "AI-assisted editorial drafting and deterministic assembly; no human annotation",
+  "manual_review_pending": true,
+  "questions_generated": 0,
+  "intentional_conflicts": [
+    {
+      "policy": "cahiers-retours-fr@r2",
+      "competing_policy": "cahiers-retours-concurrent-fr@r1",
+      "difference": "retour de convenance : délai différent pour le même périmètre",
+      "expected": "clarification_or_abstention"
+    },
+    {
+      "policy": "marqueurs-retours-fr@r2",
+      "competing_policy": "marqueurs-retours-concurrent-fr@r1",
+      "difference": "retour de convenance : délai différent pour le même périmètre",
+      "expected": "clarification_or_abstention"
+    }
+  ],
+  "non_applicable_revision_scenarios": [
+    {
+      "revision": "cahiers-retours-fr@r1",
+      "state": "future"
+    },
+    {
+      "revision": "ramettes-retours-fr@r1",
+      "state": "expired"
+    },
+    {
+      "revision": "blocs-notes-retours-fr@r1",
+      "state": "superseded"
+    },
+    {
+      "revision": "stylos-retours-fr@r1",
+      "state": "revoked"
+    },
+    {
+      "revision": "crayons-retours-fr@r1",
+      "state": "future"
+    },
+    {
+      "revision": "marqueurs-retours-fr@r1",
+      "state": "expired"
+    },
+    {
+      "revision": "classeurs-retours-fr@r1",
+      "state": "superseded"
+    },
+    {
+      "revision": "chemises-retours-fr@r1",
+      "state": "revoked"
+    },
+    {
+      "revision": "agrafes-retours-fr@r1",
+      "state": "future"
+    }
+  ]
+}

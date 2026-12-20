@@ -59,6 +59,20 @@ def create_app() -> FastAPI:
         from app.modules.ai_gateway.tools_routes import tool_router
 
         application.include_router(tool_router(settings.ai_answer_mode))
+    if settings.ai_agent_recipe_enabled and not settings.ai_conversation_recipe_enabled:
+        raise ValueError("Agent recipe requires conversation recipe.")
+    if settings.ai_conversation_recipe_enabled and not settings.ai_rag_recipe_enabled:
+        raise RuntimeError("L'assistant conversationnel exige la recette RAG isolée.")
+    if settings.ai_rag_recipe_enabled:
+        if settings.app_env != "test" or settings.ai_answer_mode != "http" or not settings.ai_tools_recipe_enabled:
+            raise RuntimeError("Le RAG extractif exige la recette HTTP isolée.")
+        from app.modules.ai_gateway.rag_routes import rag_router
+
+        application.include_router(rag_router(conversation_enabled=settings.ai_conversation_recipe_enabled))
+        if settings.ai_agent_recipe_enabled:
+            from app.modules.ai_gateway.agent_routes import agent_router
+
+            application.include_router(agent_router())
     if settings.documents_mode != "disabled":
         from app.modules.documents.routes import router as documents_router
 

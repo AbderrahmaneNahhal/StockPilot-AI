@@ -1,0 +1,10 @@
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:be3d4d956db624268f4d5cbe265b699a2b24c0c23e3fb24e578dcae5b06c89d5
+    gpus: all
+    environment:
+      CUDA_CACHE_PATH: /cuda-cache
+      CUDA_CACHE_MAXSIZE: "268435456"
+    volumes:
+      - ../../../.cache/phase3a3/cuda-cache:/cuda-cache
+    command: ["--model", "/models/${SPO_3A3_MODEL_FILE:-qwen2.5-1.5b-instruct-q4_k_m.gguf}", "--alias", "stockpilot-local", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "2048", "--parallel", "1", "--threads", "3", "--threads-batch", "3", "--n-gpu-layers", "99", "--metrics", "--no-webui"]

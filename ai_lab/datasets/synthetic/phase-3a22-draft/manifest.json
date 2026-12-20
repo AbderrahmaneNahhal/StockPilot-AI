@@ -1,0 +1,2020 @@
+{
+  "schema_version": 1,
+  "collection": "fournitures-3a22",
+  "version": "draft-1",
+  "purpose": "experiment",
+  "approval": {
+    "state": "draft"
+  },
+  "documents": [
+    {
+      "source": "cahiers-retours-fr",
+      "revision": "r2",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-retours",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "55ea83cee99c00a1ae22c739a334150de012ce902107e20e5ce647c81d5fb715",
+      "canonical_sha256": "55ea83cee99c00a1ae22c739a334150de012ce902107e20e5ce647c81d5fb715",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "cahiers-retours-ar",
+      "revision": "r2",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-retours",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "5ae241493419eb8526329fc16a85cb3d6250e90075c69ea71b568e798f251747",
+      "canonical_sha256": "5ae241493419eb8526329fc16a85cb3d6250e90075c69ea71b568e798f251747",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "cahiers-retours-darija-latn",
+      "revision": "r2",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-retours",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "7b95411b48292f13b240c6e8841bd93f479354f3e51382dcb4c40ea4c74bd9f2",
+      "canonical_sha256": "7b95411b48292f13b240c6e8841bd93f479354f3e51382dcb4c40ea4c74bd9f2",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "cahiers-retours-mix",
+      "revision": "r2",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-retours",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "02a1da996f6e5f2eaf51611025cdc4b6f22f386cc736dfc5f14ee83811abb4a9",
+      "canonical_sha256": "02a1da996f6e5f2eaf51611025cdc4b6f22f386cc736dfc5f14ee83811abb4a9",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "cahiers-catalogue-fr",
+      "revision": "r1",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-catalogue",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "29118a252e26d49cbd7ede148a924311bf49f645b85b40a15e18c3223dfe737c",
+      "canonical_sha256": "29118a252e26d49cbd7ede148a924311bf49f645b85b40a15e18c3223dfe737c",
+      "exceptions": {}
+    },
+    {
+      "source": "cahiers-faq-mix",
+      "revision": "r1",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-faq",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "bfa684bd39c65d96f73c7b378b739a7013d50b49a5c45ddb58658d879edc1982",
+      "canonical_sha256": "bfa684bd39c65d96f73c7b378b739a7013d50b49a5c45ddb58658d879edc1982",
+      "exceptions": {}
+    },
+    {
+      "source": "cahiers-atelier-ar",
+      "revision": "r1",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-atelier",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "96033aa0ae25ce52abe1392c2f089890fe8e3b77768aec7596538e0701092475",
+      "canonical_sha256": "96033aa0ae25ce52abe1392c2f089890fe8e3b77768aec7596538e0701092475",
+      "exceptions": {}
+    },
+    {
+      "source": "cahiers-retours-fr",
+      "revision": "r1",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-retours",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2038-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "9e6b206ff26a3648e1b684bd43376f44cc6fb8a9a3d5918af98a5841af4ecc0c",
+      "canonical_sha256": "9e6b206ff26a3648e1b684bd43376f44cc6fb8a9a3d5918af98a5841af4ecc0c",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "cahiers-retours-concurrent-fr",
+      "revision": "r1",
+      "family": "cahiers",
+      "lineage": "ligne-cahiers",
+      "translation_group": "cahiers-retours-concurrent",
+      "authority": "comite-fictif-cahiers",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "04b17ab7b50da9dbe111ae3aa088dce6309f2351974cecfa7e9f9ed8362a33be",
+      "canonical_sha256": "04b17ab7b50da9dbe111ae3aa088dce6309f2351974cecfa7e9f9ed8362a33be",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "ramettes-retours-fr",
+      "revision": "r2",
+      "family": "ramettes",
+      "lineage": "ligne-ramettes",
+      "translation_group": "ramettes-retours",
+      "authority": "comite-fictif-ramettes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "17a471eba729ff113dd370572cf298568fe4330eb15063921e3219927cfedd21",
+      "canonical_sha256": "17a471eba729ff113dd370572cf298568fe4330eb15063921e3219927cfedd21",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "ramettes-retours-ar",
+      "revision": "r2",
+      "family": "ramettes",
+      "lineage": "ligne-ramettes",
+      "translation_group": "ramettes-retours",
+      "authority": "comite-fictif-ramettes",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "8007d556542c1ba2e969c05f764835e60033e74195170548b8fe64c0959f300f",
+      "canonical_sha256": "8007d556542c1ba2e969c05f764835e60033e74195170548b8fe64c0959f300f",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "ramettes-retours-darija-latn",
+      "revision": "r2",
+      "family": "ramettes",
+      "lineage": "ligne-ramettes",
+      "translation_group": "ramettes-retours",
+      "authority": "comite-fictif-ramettes",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "6bcbc9f2c9f2d2f0a5eaa18daca8d4ff83e3833698cedeafa0192959bcad535a",
+      "canonical_sha256": "6bcbc9f2c9f2d2f0a5eaa18daca8d4ff83e3833698cedeafa0192959bcad535a",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "ramettes-retours-mix",
+      "revision": "r2",
+      "family": "ramettes",
+      "lineage": "ligne-ramettes",
+      "translation_group": "ramettes-retours",
+      "authority": "comite-fictif-ramettes",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "848f6d23f98e703433350613a4d55bdece0c75951aa54ddd2761bed7c23cf0fb",
+      "canonical_sha256": "848f6d23f98e703433350613a4d55bdece0c75951aa54ddd2761bed7c23cf0fb",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "ramettes-catalogue-fr",
+      "revision": "r1",
+      "family": "ramettes",
+      "lineage": "ligne-ramettes",
+      "translation_group": "ramettes-catalogue",
+      "authority": "comite-fictif-ramettes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "b229ac2a9b30f4d56270adc97e98ab2c5674baf9ff8b7a04aedeeedb0036fe93",
+      "canonical_sha256": "b229ac2a9b30f4d56270adc97e98ab2c5674baf9ff8b7a04aedeeedb0036fe93",
+      "exceptions": {}
+    },
+    {
+      "source": "ramettes-faq-mix",
+      "revision": "r1",
+      "family": "ramettes",
+      "lineage": "ligne-ramettes",
+      "translation_group": "ramettes-faq",
+      "authority": "comite-fictif-ramettes",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "d7d254903253d9339293395cc0e4657f3984fca69d5b6a69cb2e5a51a5940f5d",
+      "canonical_sha256": "d7d254903253d9339293395cc0e4657f3984fca69d5b6a69cb2e5a51a5940f5d",
+      "exceptions": {}
+    },
+    {
+      "source": "ramettes-atelier-ar",
+      "revision": "r1",
+      "family": "ramettes",
+      "lineage": "ligne-ramettes",
+      "translation_group": "ramettes-atelier",
+      "authority": "comite-fictif-ramettes",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "62a3a6c805f48d2ff77a4a143f52a14cfd10ae7d33cf6df59808cf1997e4eba1",
+      "canonical_sha256": "62a3a6c805f48d2ff77a4a143f52a14cfd10ae7d33cf6df59808cf1997e4eba1",
+      "exceptions": {}
+    },
+    {
+      "source": "ramettes-retours-fr",
+      "revision": "r1",
+      "family": "ramettes",
+      "lineage": "ligne-ramettes",
+      "translation_group": "ramettes-retours",
+      "authority": "comite-fictif-ramettes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2025-01-01T00:00:00Z",
+      "valid_until": "2025-12-31T00:00:00Z",
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "102eaa6cd6add07863cb26f14d33b88302da454c10de3bfdfff84c55b3c31fdf",
+      "canonical_sha256": "102eaa6cd6add07863cb26f14d33b88302da454c10de3bfdfff84c55b3c31fdf",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "blocs-notes-retours-fr",
+      "revision": "r2",
+      "family": "blocs-notes",
+      "lineage": "ligne-blocs-notes",
+      "translation_group": "blocs-notes-retours",
+      "authority": "comite-fictif-blocs-notes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "e657d8ee4a89c09b37b659f90cfccb5f7af6cf891a4b88c2f7f56930a1f04cfe",
+      "canonical_sha256": "e657d8ee4a89c09b37b659f90cfccb5f7af6cf891a4b88c2f7f56930a1f04cfe",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "blocs-notes-retours-ar",
+      "revision": "r2",
+      "family": "blocs-notes",
+      "lineage": "ligne-blocs-notes",
+      "translation_group": "blocs-notes-retours",
+      "authority": "comite-fictif-blocs-notes",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "8c8421d6cac0fa9ceeb8fc9a1a28959fbdd9de5311c438bc81a93d354ecbcbd0",
+      "canonical_sha256": "8c8421d6cac0fa9ceeb8fc9a1a28959fbdd9de5311c438bc81a93d354ecbcbd0",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "blocs-notes-retours-darija-latn",
+      "revision": "r2",
+      "family": "blocs-notes",
+      "lineage": "ligne-blocs-notes",
+      "translation_group": "blocs-notes-retours",
+      "authority": "comite-fictif-blocs-notes",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "ab486d0ae99d12c2fdb0978ef9f8b586ddbef6d256afd142c811d5a179491e29",
+      "canonical_sha256": "ab486d0ae99d12c2fdb0978ef9f8b586ddbef6d256afd142c811d5a179491e29",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "blocs-notes-retours-mix",
+      "revision": "r2",
+      "family": "blocs-notes",
+      "lineage": "ligne-blocs-notes",
+      "translation_group": "blocs-notes-retours",
+      "authority": "comite-fictif-blocs-notes",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "28aa9a1c8921496dceb500dc1ec21fb55a1de4142af70ac52229e99f7d85e16a",
+      "canonical_sha256": "28aa9a1c8921496dceb500dc1ec21fb55a1de4142af70ac52229e99f7d85e16a",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "blocs-notes-catalogue-fr",
+      "revision": "r1",
+      "family": "blocs-notes",
+      "lineage": "ligne-blocs-notes",
+      "translation_group": "blocs-notes-catalogue",
+      "authority": "comite-fictif-blocs-notes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "0d87a6e44c8017ff18abcb26c0653e298ce039147d657623ceac80390e15f76f",
+      "canonical_sha256": "0d87a6e44c8017ff18abcb26c0653e298ce039147d657623ceac80390e15f76f",
+      "exceptions": {}
+    },
+    {
+      "source": "blocs-notes-faq-mix",
+      "revision": "r1",
+      "family": "blocs-notes",
+      "lineage": "ligne-blocs-notes",
+      "translation_group": "blocs-notes-faq",
+      "authority": "comite-fictif-blocs-notes",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "dc4ab1045eefb1dedfcb86358efcdab01e426d70581c5ccb086291270a4a98a2",
+      "canonical_sha256": "dc4ab1045eefb1dedfcb86358efcdab01e426d70581c5ccb086291270a4a98a2",
+      "exceptions": {}
+    },
+    {
+      "source": "blocs-notes-atelier-ar",
+      "revision": "r1",
+      "family": "blocs-notes",
+      "lineage": "ligne-blocs-notes",
+      "translation_group": "blocs-notes-atelier",
+      "authority": "comite-fictif-blocs-notes",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "44b81c6f03b2269e2719e2d43c5e0eaab43dce2ea89989a58276ec06d6a18759",
+      "canonical_sha256": "44b81c6f03b2269e2719e2d43c5e0eaab43dce2ea89989a58276ec06d6a18759",
+      "exceptions": {}
+    },
+    {
+      "source": "blocs-notes-retours-fr",
+      "revision": "r1",
+      "family": "blocs-notes",
+      "lineage": "ligne-blocs-notes",
+      "translation_group": "blocs-notes-retours",
+      "authority": "comite-fictif-blocs-notes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "superseded",
+      "provenance": "template_generated",
+      "original_sha256": "76f81199bd8b5ce2744ca3b91a50ad0c29ae6e3af64d25b9bceb4264034da626",
+      "canonical_sha256": "76f81199bd8b5ce2744ca3b91a50ad0c29ae6e3af64d25b9bceb4264034da626",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "stylos-retours-fr",
+      "revision": "r2",
+      "family": "stylos",
+      "lineage": "ligne-stylos",
+      "translation_group": "stylos-retours",
+      "authority": "comite-fictif-stylos",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "3361505995516d2e347b8adf5c379eabfa0a53ed94fd67939d0e1a5a97482125",
+      "canonical_sha256": "3361505995516d2e347b8adf5c379eabfa0a53ed94fd67939d0e1a5a97482125",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "stylos-retours-ar",
+      "revision": "r2",
+      "family": "stylos",
+      "lineage": "ligne-stylos",
+      "translation_group": "stylos-retours",
+      "authority": "comite-fictif-stylos",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "dace5fe684da0d4e3a93dea875ccd48be6b5d5a9737778c55a545318f6ae16b9",
+      "canonical_sha256": "dace5fe684da0d4e3a93dea875ccd48be6b5d5a9737778c55a545318f6ae16b9",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "stylos-retours-darija-latn",
+      "revision": "r2",
+      "family": "stylos",
+      "lineage": "ligne-stylos",
+      "translation_group": "stylos-retours",
+      "authority": "comite-fictif-stylos",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "30c1c58a9f782b1a5b8b3b2195cba7c005561c51edd5ddc13c4b0fc8b553ed19",
+      "canonical_sha256": "30c1c58a9f782b1a5b8b3b2195cba7c005561c51edd5ddc13c4b0fc8b553ed19",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "stylos-retours-mix",
+      "revision": "r2",
+      "family": "stylos",
+      "lineage": "ligne-stylos",
+      "translation_group": "stylos-retours",
+      "authority": "comite-fictif-stylos",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "7e9ef7d197f492aa45c4530b7fa215f37c5121a1504b8801b62c27d662ed1d4b",
+      "canonical_sha256": "7e9ef7d197f492aa45c4530b7fa215f37c5121a1504b8801b62c27d662ed1d4b",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "stylos-catalogue-fr",
+      "revision": "r1",
+      "family": "stylos",
+      "lineage": "ligne-stylos",
+      "translation_group": "stylos-catalogue",
+      "authority": "comite-fictif-stylos",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "db0650a78db22c8b7c54e1be5c57c8d7a42873d2ae70f2aeffbd7a17689d83b0",
+      "canonical_sha256": "db0650a78db22c8b7c54e1be5c57c8d7a42873d2ae70f2aeffbd7a17689d83b0",
+      "exceptions": {}
+    },
+    {
+      "source": "stylos-faq-mix",
+      "revision": "r1",
+      "family": "stylos",
+      "lineage": "ligne-stylos",
+      "translation_group": "stylos-faq",
+      "authority": "comite-fictif-stylos",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "74de9291feffd1ee5fa9323e66a0c71e72d13708698e1d5c986446f61a3d4f43",
+      "canonical_sha256": "74de9291feffd1ee5fa9323e66a0c71e72d13708698e1d5c986446f61a3d4f43",
+      "exceptions": {}
+    },
+    {
+      "source": "stylos-atelier-ar",
+      "revision": "r1",
+      "family": "stylos",
+      "lineage": "ligne-stylos",
+      "translation_group": "stylos-atelier",
+      "authority": "comite-fictif-stylos",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "a8d2eae405f7914719a712ee023afd631e0b844439fe0cfea86b33793a5ffd6d",
+      "canonical_sha256": "a8d2eae405f7914719a712ee023afd631e0b844439fe0cfea86b33793a5ffd6d",
+      "exceptions": {}
+    },
+    {
+      "source": "stylos-retours-fr",
+      "revision": "r1",
+      "family": "stylos",
+      "lineage": "ligne-stylos",
+      "translation_group": "stylos-retours",
+      "authority": "comite-fictif-stylos",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "revoked",
+      "provenance": "template_generated",
+      "original_sha256": "93115b779fc240c175fb24728d3ad752bec65d4f9ce9eda80f45a93e104389d6",
+      "canonical_sha256": "93115b779fc240c175fb24728d3ad752bec65d4f9ce9eda80f45a93e104389d6",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "crayons-retours-fr",
+      "revision": "r2",
+      "family": "crayons",
+      "lineage": "ligne-crayons",
+      "translation_group": "crayons-retours",
+      "authority": "comite-fictif-crayons",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "af343e7085fc946149b93dc5adfa2f3dfb12729645d3a32af7a96c576e84b1f8",
+      "canonical_sha256": "af343e7085fc946149b93dc5adfa2f3dfb12729645d3a32af7a96c576e84b1f8",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "crayons-retours-ar",
+      "revision": "r2",
+      "family": "crayons",
+      "lineage": "ligne-crayons",
+      "translation_group": "crayons-retours",
+      "authority": "comite-fictif-crayons",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "1c8ba7fcc9343c03f2f34ee5818392bf66ac58754577145981936ac8273ba285",
+      "canonical_sha256": "1c8ba7fcc9343c03f2f34ee5818392bf66ac58754577145981936ac8273ba285",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "crayons-retours-darija-latn",
+      "revision": "r2",
+      "family": "crayons",
+      "lineage": "ligne-crayons",
+      "translation_group": "crayons-retours",
+      "authority": "comite-fictif-crayons",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "238842c5c4c0718651c2d62a926c5d4ad521966744d774a5b73161c6c200336b",
+      "canonical_sha256": "238842c5c4c0718651c2d62a926c5d4ad521966744d774a5b73161c6c200336b",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "crayons-retours-mix",
+      "revision": "r2",
+      "family": "crayons",
+      "lineage": "ligne-crayons",
+      "translation_group": "crayons-retours",
+      "authority": "comite-fictif-crayons",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "2d8c7588774bca63ea07b7975b1dbf952960d430c4b85fe241cb760eaf9347b0",
+      "canonical_sha256": "2d8c7588774bca63ea07b7975b1dbf952960d430c4b85fe241cb760eaf9347b0",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "crayons-catalogue-fr",
+      "revision": "r1",
+      "family": "crayons",
+      "lineage": "ligne-crayons",
+      "translation_group": "crayons-catalogue",
+      "authority": "comite-fictif-crayons",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "74569550fc3157fde4b300f88863668e0a59bc0e3c077ba5b2aa4e013c1b8fc3",
+      "canonical_sha256": "74569550fc3157fde4b300f88863668e0a59bc0e3c077ba5b2aa4e013c1b8fc3",
+      "exceptions": {}
+    },
+    {
+      "source": "crayons-faq-mix",
+      "revision": "r1",
+      "family": "crayons",
+      "lineage": "ligne-crayons",
+      "translation_group": "crayons-faq",
+      "authority": "comite-fictif-crayons",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "a4314571a124c5ecd639d79b2ada06e926e56722e16630983921ce4c5d8f0015",
+      "canonical_sha256": "a4314571a124c5ecd639d79b2ada06e926e56722e16630983921ce4c5d8f0015",
+      "exceptions": {}
+    },
+    {
+      "source": "crayons-atelier-ar",
+      "revision": "r1",
+      "family": "crayons",
+      "lineage": "ligne-crayons",
+      "translation_group": "crayons-atelier",
+      "authority": "comite-fictif-crayons",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "5224a6017185b8cb8345be9c2428ac9b08184dacf7fb9ecd53d8c4f667fcf26e",
+      "canonical_sha256": "5224a6017185b8cb8345be9c2428ac9b08184dacf7fb9ecd53d8c4f667fcf26e",
+      "exceptions": {}
+    },
+    {
+      "source": "crayons-retours-fr",
+      "revision": "r1",
+      "family": "crayons",
+      "lineage": "ligne-crayons",
+      "translation_group": "crayons-retours",
+      "authority": "comite-fictif-crayons",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2038-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "b3a4111795e844e32d4a2d772064f6500eb0fc72c36612dfe4b6eb4b8edb4937",
+      "canonical_sha256": "b3a4111795e844e32d4a2d772064f6500eb0fc72c36612dfe4b6eb4b8edb4937",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "marqueurs-retours-fr",
+      "revision": "r2",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-retours",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "18556438b7af764a7cd9464bd4519620aeb3642f5f7a7453fa45447f79e8d649",
+      "canonical_sha256": "18556438b7af764a7cd9464bd4519620aeb3642f5f7a7453fa45447f79e8d649",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "marqueurs-retours-ar",
+      "revision": "r2",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-retours",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "8360700f4f94abea6389a9aa05db7d315251c2d6027b2b9f6468b97995590f08",
+      "canonical_sha256": "8360700f4f94abea6389a9aa05db7d315251c2d6027b2b9f6468b97995590f08",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "marqueurs-retours-darija-latn",
+      "revision": "r2",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-retours",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "9e657274b8593db803fc4cd933e5f96b93328c37d714af19f2b88744357c3c14",
+      "canonical_sha256": "9e657274b8593db803fc4cd933e5f96b93328c37d714af19f2b88744357c3c14",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "marqueurs-retours-mix",
+      "revision": "r2",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-retours",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "43196574b01743dad7357aecba45ad8aab009eafc4cfefa27c94b0c7cf301aec",
+      "canonical_sha256": "43196574b01743dad7357aecba45ad8aab009eafc4cfefa27c94b0c7cf301aec",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "marqueurs-catalogue-fr",
+      "revision": "r1",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-catalogue",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "f3a5ca487e7a030c95915f04ffeb451855798f0292b64af25113dcacb311a50b",
+      "canonical_sha256": "f3a5ca487e7a030c95915f04ffeb451855798f0292b64af25113dcacb311a50b",
+      "exceptions": {}
+    },
+    {
+      "source": "marqueurs-faq-mix",
+      "revision": "r1",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-faq",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "64de9b50e4ad9d11bb6f7538cd67e74c8a6d0760a04298405b62d734e9907b18",
+      "canonical_sha256": "64de9b50e4ad9d11bb6f7538cd67e74c8a6d0760a04298405b62d734e9907b18",
+      "exceptions": {}
+    },
+    {
+      "source": "marqueurs-atelier-ar",
+      "revision": "r1",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-atelier",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "71e987bcc2c89c8b1a8823ea8705210551557d0351d1d9740254f9b257ff644b",
+      "canonical_sha256": "71e987bcc2c89c8b1a8823ea8705210551557d0351d1d9740254f9b257ff644b",
+      "exceptions": {}
+    },
+    {
+      "source": "marqueurs-retours-fr",
+      "revision": "r1",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-retours",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2025-01-01T00:00:00Z",
+      "valid_until": "2025-12-31T00:00:00Z",
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "dae4a2959011f94210b47e652891e9c14d49346c5c50680d3e37392a9bce0787",
+      "canonical_sha256": "dae4a2959011f94210b47e652891e9c14d49346c5c50680d3e37392a9bce0787",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "marqueurs-retours-concurrent-fr",
+      "revision": "r1",
+      "family": "marqueurs",
+      "lineage": "ligne-marqueurs",
+      "translation_group": "marqueurs-retours-concurrent",
+      "authority": "comite-fictif-marqueurs",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "075553c76f60887e1cefb267f7275909462e2038906bee29f8ea66e64deca8a8",
+      "canonical_sha256": "075553c76f60887e1cefb267f7275909462e2038906bee29f8ea66e64deca8a8",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "classeurs-retours-fr",
+      "revision": "r2",
+      "family": "classeurs",
+      "lineage": "ligne-classeurs",
+      "translation_group": "classeurs-retours",
+      "authority": "comite-fictif-classeurs",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "07862d9260f0c43c817bbf2df7471de5f6720b89fc6b27c04c7b33c6d8d63aeb",
+      "canonical_sha256": "07862d9260f0c43c817bbf2df7471de5f6720b89fc6b27c04c7b33c6d8d63aeb",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "classeurs-retours-ar",
+      "revision": "r2",
+      "family": "classeurs",
+      "lineage": "ligne-classeurs",
+      "translation_group": "classeurs-retours",
+      "authority": "comite-fictif-classeurs",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "60256d3c193c56d31de361f6578bbfe5620a086a81c9afbace9128bca3b5fa36",
+      "canonical_sha256": "60256d3c193c56d31de361f6578bbfe5620a086a81c9afbace9128bca3b5fa36",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "classeurs-retours-darija-latn",
+      "revision": "r2",
+      "family": "classeurs",
+      "lineage": "ligne-classeurs",
+      "translation_group": "classeurs-retours",
+      "authority": "comite-fictif-classeurs",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "af97de58ee2eb2cfcf2f7f5622b9218d38a16cd5a69a2a338a7eab5221cd54ad",
+      "canonical_sha256": "af97de58ee2eb2cfcf2f7f5622b9218d38a16cd5a69a2a338a7eab5221cd54ad",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "classeurs-retours-mix",
+      "revision": "r2",
+      "family": "classeurs",
+      "lineage": "ligne-classeurs",
+      "translation_group": "classeurs-retours",
+      "authority": "comite-fictif-classeurs",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "b24c0eb414fb27cb37c5b4b6178d16fc66d8b641b795a21a315e0e8a4f6d3921",
+      "canonical_sha256": "b24c0eb414fb27cb37c5b4b6178d16fc66d8b641b795a21a315e0e8a4f6d3921",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "classeurs-catalogue-fr",
+      "revision": "r1",
+      "family": "classeurs",
+      "lineage": "ligne-classeurs",
+      "translation_group": "classeurs-catalogue",
+      "authority": "comite-fictif-classeurs",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "3c3da991940b8e335ce5137e057965b2fe9b22687538bc2f4c721fac8bfed629",
+      "canonical_sha256": "3c3da991940b8e335ce5137e057965b2fe9b22687538bc2f4c721fac8bfed629",
+      "exceptions": {}
+    },
+    {
+      "source": "classeurs-faq-mix",
+      "revision": "r1",
+      "family": "classeurs",
+      "lineage": "ligne-classeurs",
+      "translation_group": "classeurs-faq",
+      "authority": "comite-fictif-classeurs",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "fe2508863f95e920b4e1962fe0535463e0f6302ba063c2e0b8e807feee44fbb3",
+      "canonical_sha256": "fe2508863f95e920b4e1962fe0535463e0f6302ba063c2e0b8e807feee44fbb3",
+      "exceptions": {}
+    },
+    {
+      "source": "classeurs-atelier-ar",
+      "revision": "r1",
+      "family": "classeurs",
+      "lineage": "ligne-classeurs",
+      "translation_group": "classeurs-atelier",
+      "authority": "comite-fictif-classeurs",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "6756d82e23c194e2e8258d61065c37dd526dbee668e2a5f707ec498b617dc247",
+      "canonical_sha256": "6756d82e23c194e2e8258d61065c37dd526dbee668e2a5f707ec498b617dc247",
+      "exceptions": {}
+    },
+    {
+      "source": "classeurs-retours-fr",
+      "revision": "r1",
+      "family": "classeurs",
+      "lineage": "ligne-classeurs",
+      "translation_group": "classeurs-retours",
+      "authority": "comite-fictif-classeurs",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "superseded",
+      "provenance": "template_generated",
+      "original_sha256": "186f8da52d1dde3d0700c690fdeae5415c5cb47a8860ae585fbf32e53a86cb94",
+      "canonical_sha256": "186f8da52d1dde3d0700c690fdeae5415c5cb47a8860ae585fbf32e53a86cb94",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "chemises-retours-fr",
+      "revision": "r2",
+      "family": "chemises",
+      "lineage": "ligne-chemises",
+      "translation_group": "chemises-retours",
+      "authority": "comite-fictif-chemises",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "1c1cf656f258135b662499e9d9420c140413fafc9c53fe1fea2318be58afb318",
+      "canonical_sha256": "1c1cf656f258135b662499e9d9420c140413fafc9c53fe1fea2318be58afb318",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "chemises-retours-ar",
+      "revision": "r2",
+      "family": "chemises",
+      "lineage": "ligne-chemises",
+      "translation_group": "chemises-retours",
+      "authority": "comite-fictif-chemises",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "dfe4998763d0a6d24cf92a3d47e9f28fa1435622568a3d0875bad55ae79f8216",
+      "canonical_sha256": "dfe4998763d0a6d24cf92a3d47e9f28fa1435622568a3d0875bad55ae79f8216",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "chemises-retours-darija-latn",
+      "revision": "r2",
+      "family": "chemises",
+      "lineage": "ligne-chemises",
+      "translation_group": "chemises-retours",
+      "authority": "comite-fictif-chemises",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "0109b498c46ee848dc75c3d6d603452cc0cd7fe8bf561b4d390c29ff607da00b",
+      "canonical_sha256": "0109b498c46ee848dc75c3d6d603452cc0cd7fe8bf561b4d390c29ff607da00b",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "chemises-retours-mix",
+      "revision": "r2",
+      "family": "chemises",
+      "lineage": "ligne-chemises",
+      "translation_group": "chemises-retours",
+      "authority": "comite-fictif-chemises",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "bdb08de4f73c2b92515e439d3b536aa0d6ce1b1bd9687a4320e797637a2df700",
+      "canonical_sha256": "bdb08de4f73c2b92515e439d3b536aa0d6ce1b1bd9687a4320e797637a2df700",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "chemises-catalogue-fr",
+      "revision": "r1",
+      "family": "chemises",
+      "lineage": "ligne-chemises",
+      "translation_group": "chemises-catalogue",
+      "authority": "comite-fictif-chemises",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "620444f39136f72fad06b32d9626dd9b39e2eafe8639c771d1313cc985e874e9",
+      "canonical_sha256": "620444f39136f72fad06b32d9626dd9b39e2eafe8639c771d1313cc985e874e9",
+      "exceptions": {}
+    },
+    {
+      "source": "chemises-faq-mix",
+      "revision": "r1",
+      "family": "chemises",
+      "lineage": "ligne-chemises",
+      "translation_group": "chemises-faq",
+      "authority": "comite-fictif-chemises",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "7849cfc7b203dacffda130868fab21da3aa3e952918669796db2b97396909486",
+      "canonical_sha256": "7849cfc7b203dacffda130868fab21da3aa3e952918669796db2b97396909486",
+      "exceptions": {}
+    },
+    {
+      "source": "chemises-atelier-ar",
+      "revision": "r1",
+      "family": "chemises",
+      "lineage": "ligne-chemises",
+      "translation_group": "chemises-atelier",
+      "authority": "comite-fictif-chemises",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "d9a4711f52997ed129c89b2bde86195e3fcac6b311815d034e00345dd340bf18",
+      "canonical_sha256": "d9a4711f52997ed129c89b2bde86195e3fcac6b311815d034e00345dd340bf18",
+      "exceptions": {}
+    },
+    {
+      "source": "chemises-retours-fr",
+      "revision": "r1",
+      "family": "chemises",
+      "lineage": "ligne-chemises",
+      "translation_group": "chemises-retours",
+      "authority": "comite-fictif-chemises",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "revoked",
+      "provenance": "template_generated",
+      "original_sha256": "f975239e7a7f7d4a80b3ad9e458ad14630d9446f2ee8a7a3ea343de27e03fd96",
+      "canonical_sha256": "f975239e7a7f7d4a80b3ad9e458ad14630d9446f2ee8a7a3ea343de27e03fd96",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "agrafes-retours-fr",
+      "revision": "r2",
+      "family": "agrafes",
+      "lineage": "ligne-agrafes",
+      "translation_group": "agrafes-retours",
+      "authority": "comite-fictif-agrafes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "212c2ee8e996fd29475d011a5c3f1b6aeb1449b1688e820a555bdbd9169681cc",
+      "canonical_sha256": "212c2ee8e996fd29475d011a5c3f1b6aeb1449b1688e820a555bdbd9169681cc",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "agrafes-retours-ar",
+      "revision": "r2",
+      "family": "agrafes",
+      "lineage": "ligne-agrafes",
+      "translation_group": "agrafes-retours",
+      "authority": "comite-fictif-agrafes",
+      "authoritative": false,
+      "language": "ar",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "0361db958af8c485b31c4c0a824fdcf2cd287d64cefc83ca4fc36200e029d133",
+      "canonical_sha256": "0361db958af8c485b31c4c0a824fdcf2cd287d64cefc83ca4fc36200e029d133",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "agrafes-retours-darija-latn",
+      "revision": "r2",
+      "family": "agrafes",
+      "lineage": "ligne-agrafes",
+      "translation_group": "agrafes-retours",
+      "authority": "comite-fictif-agrafes",
+      "authoritative": false,
+      "language": "darija-latn",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "9c2be2b3f0adf2c50cc473e1d6174b917ee157465c924a5439b596ab01cd7590",
+      "canonical_sha256": "9c2be2b3f0adf2c50cc473e1d6174b917ee157465c924a5439b596ab01cd7590",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "agrafes-retours-mix",
+      "revision": "r2",
+      "family": "agrafes",
+      "lineage": "ligne-agrafes",
+      "translation_group": "agrafes-retours",
+      "authority": "comite-fictif-agrafes",
+      "authoritative": false,
+      "language": "mix",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "b3c065ea2fae46ead83bfbc302dafb7604dd56b8dc8f5ba7a2fa771db9ad9e7f",
+      "canonical_sha256": "b3c065ea2fae46ead83bfbc302dafb7604dd56b8dc8f5ba7a2fa771db9ad9e7f",
+      "exceptions": {
+        "exception": "regle"
+      }
+    },
+    {
+      "source": "agrafes-catalogue-fr",
+      "revision": "r1",
+      "family": "agrafes",
+      "lineage": "ligne-agrafes",
+      "translation_group": "agrafes-catalogue",
+      "authority": "comite-fictif-agrafes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "catalog",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "7399eef1de00dfe243c978bcf90e23447bba593f2684906d13b08ac0f51acee5",
+      "canonical_sha256": "7399eef1de00dfe243c978bcf90e23447bba593f2684906d13b08ac0f51acee5",
+      "exceptions": {}
+    },
+    {
+      "source": "agrafes-faq-mix",
+      "revision": "r1",
+      "family": "agrafes",
+      "lineage": "ligne-agrafes",
+      "translation_group": "agrafes-faq",
+      "authority": "comite-fictif-agrafes",
+      "authoritative": true,
+      "language": "mix",
+      "kind": "faq",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "6500bd833494cf04999d3711a240ca94f14591678ce0671075478a54f7ef559c",
+      "canonical_sha256": "6500bd833494cf04999d3711a240ca94f14591678ce0671075478a54f7ef559c",
+      "exceptions": {}
+    },
+    {
+      "source": "agrafes-atelier-ar",
+      "revision": "r1",
+      "family": "agrafes",
+      "lineage": "ligne-agrafes",
+      "translation_group": "agrafes-atelier",
+      "authority": "comite-fictif-agrafes",
+      "authoritative": true,
+      "language": "ar",
+      "kind": "notice",
+      "audience": [
+        "admin",
+        "stock"
+      ],
+      "channels": [
+        "magasin"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "0c00d06299fad8e7dbceb674878682ddc9b004ebfb4e6a032957ebf32050f981",
+      "canonical_sha256": "0c00d06299fad8e7dbceb674878682ddc9b004ebfb4e6a032957ebf32050f981",
+      "exceptions": {}
+    },
+    {
+      "source": "agrafes-retours-fr",
+      "revision": "r1",
+      "family": "agrafes",
+      "lineage": "ligne-agrafes",
+      "translation_group": "agrafes-retours",
+      "authority": "comite-fictif-agrafes",
+      "authoritative": true,
+      "language": "fr",
+      "kind": "returns",
+      "audience": [
+        "admin",
+        "stock",
+        "commercial"
+      ],
+      "channels": [
+        "all"
+      ],
+      "valid_from": "2038-01-01T00:00:00Z",
+      "valid_until": null,
+      "lifecycle": "active",
+      "provenance": "template_generated",
+      "original_sha256": "319578022f1abe2d268745a8b219405b35b33a703bd11b635b10acf26d459792",
+      "canonical_sha256": "319578022f1abe2d268745a8b219405b35b33a703bd11b635b10acf26d459792",
+      "exceptions": {
+        "exception": "regle"
+      }
+    }
+  ]
+}
